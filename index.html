@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>18Ni 试验台 · 马氏体时效钢</title>
+<style>:root{--ink:#152f40;--muted:#566c78;--teal:#05766b;--blue:#245684;--amber:#b55b13;--line:#dce4e6;--slate:#163345;--light:#ecf5f4;--bg:#f2f5f6;--gold:#ffbe76}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button,summary{cursor:pointer}
+button{border:0;background:none;padding:0}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f2a550;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.3;letter-spacing:.01em}h2{font-size:17px;line-height:1.6}h3{font-size:14px}sub{font-size:.69em}
+.shell{max-width:1300px;padding:0 40px;margin:auto}
+header{background:#122f40;color:white}
+.bar,.actions,.brand,nav,.heading,.row,.fields,.summary,.legend,.choices,.headnote,.probe,.check,footer{display:flex;align-items:center}
+.bar,.row,.heading,footer{justify-content:space-between;gap:12px}
+.brand{font-weight:670;font-size:18px;letter-spacing:.5px;gap:10px;line-height:1.25;white-space:nowrap}
+.brand small{display:block;font-size:10.5px;color:#b0c9cf;font-weight:450;letter-spacing:2px;margin-top:4px}
+nav{align-self:stretch;gap:28px}
+nav button{height:76px;border-bottom:3px solid transparent;color:#c7d6dd;white-space:nowrap;padding:3px 3px 0;font-weight:520}
+nav .active,nav button:hover{border-bottom-color:var(--gold);color:white}
+.actions{gap:18px;font-size:13px}
+.actions button:hover{color:var(--gold)}
+.actions .save{border:1px solid #6c8492;border-radius:7px;padding:7px 12px}
+.heading{margin:29px 0 23px;align-items:end}
+.eyebrow{font-size:12px;letter-spacing:1px;font-weight:640;color:var(--teal);margin-bottom:6px}
+.headnote,.muted,.small,.legend,footer,.subtag,.inputlabel,.fields label,.check,.probe{color:var(--muted);font-size:13px}
+.dot,.mark{display:inline-block;width:8px;height:8px;background:var(--teal);border-radius:50%;margin-right:7px}
+.grid{display:grid;grid-template-columns:302px minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 6px #1f405004;min-width:0}
+.controls{padding:22px 23px}
+.bigpane{padding:22px 27px 21px}
+.compact{padding:21px 26px}
+.stack{display:grid;grid-template-columns:100%;gap:18px;min-width:0}
+.muted{margin-top:2px}
+.link,a,summary{color:var(--teal);font-size:13px;text-decoration:none;font-weight:550}
+.link:hover,a:hover,summary:hover{text-decoration:underline}
+.fields{gap:13px;align-items:flex-start}
+.fields label,.inputlabel{display:block;flex:1;margin-top:13px;min-width:0;font-size:12.5px;font-weight:520}
+.inputlabel{margin-top:17px}
+input,select{background:#fcfdfd;color:var(--ink);border:1px solid #cdd8dc;font-size:15px;font-weight:560;border-radius:7px;padding:7px 9px;width:100%;height:39px;outline:none;margin:5px 0 0}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #067d7315}
+input:invalid:not(:placeholder-shown){border-color:#bd623a}
+input::placeholder{color:#90a1a9;font-weight:400}
+input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:var(--teal)}
+#cos label{font-weight:650;font-size:13px}
+#cos input{font-size:19px;height:44px}
+.cA,#cos input#a,#cos label:first-child{color:var(--teal)}
+.cB,#cos input#b,#cos label:last-child{color:var(--amber)}
+#cos input#a{background:#f3faf8;border-color:#a6d5cc}
+#cos input#b{background:#fff9f3;border-color:#e9caae}
+.small,.subtag{font-size:12px}
+.small{margin-top:12px;line-height:1.8}
+#iron{font-weight:510}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0 16px}
+.primary{font-size:14px;font-weight:550;padding:9px 16px;border-radius:7px;background:var(--teal);color:#fff;width:100%;margin-top:18px;display:flex;justify-content:space-between}
+.primary:hover{background:#015951}
+.tag{display:inline-block;border-radius:6px;padding:3px 9px;background:#eaf4f2;color:#116d66;font-size:12px;font-weight:550}
+.summary{border:1px solid var(--line);margin:18px 0 22px;border-radius:10px;overflow:hidden;align-items:stretch}
+.summary>div{flex:1;padding:16px 20px;min-width:0}
+.summary>div:first-child{border-right:1px solid var(--line)}
+.summary b{font-size:13px;font-weight:580}
+.val{font-size:34px;letter-spacing:-1px;font-weight:660;line-height:1.3;margin-top:5px;white-space:nowrap}
+.val small{letter-spacing:0;font-size:12px;font-weight:500;margin-left:5px;color:var(--muted)}
+.summary .diff{background:var(--slate);color:white;flex:1.15}
+.diff .val small,.diff b{color:#d7e5eb}
+.diff b em{color:var(--gold);margin-left:9px;font-style:normal}
+.legend{gap:12px;flex-wrap:wrap;font-size:12px}
+.legend span{display:inline-flex;align-items:center}
+.legend i{display:inline-block;width:17px;height:3px;margin-right:6px;background:var(--blue)}
+.plot{position:relative;line-height:0;margin-top:9px;min-width:0}
+.plot svg{width:100%;height:auto;overflow:visible;cursor:crosshair}
+svg text{font-family:inherit;font-variant-numeric:tabular-nums}
+.probe{gap:14px;background:#f4f8f8;border-radius:7px;padding:9px 14px;font-size:12.5px;flex-wrap:wrap}
+.probe b{color:var(--blue);font-size:14px}
+.probe input[type=range]{width:100px;flex:1;height:18px;cursor:pointer;accent-color:var(--blue);padding:0;margin:0;border:0}
+.note,.error{background:#fff6e9;color:#815020;padding:11px 14px;font-size:12.5px;border-radius:8px;margin-top:15px;line-height:1.7}
+.error{background:#fff2f1;color:#ae341a}
+.empty{font-size:13px;color:var(--muted);padding:14px 0 4px}
+.choices{gap:6px;margin:9px 0 15px}
+.choices button{flex:1;border:1px solid var(--line);border-radius:6px;padding:4px;color:var(--muted);font-size:12.5px}
+.choices button.chosen,.choices button:hover{color:var(--teal);background:#ecf6f3;border-color:#a3cfc4}
+#numerics{margin:10px 0;font-size:12px;color:var(--muted)}
+#numerics .row{padding:3px 0}
+#numerics strong{color:var(--ink)}
+#ageSummary{display:flex;gap:20px;align-items:center;margin:9px 0 18px;flex-wrap:wrap}
+#ageSummary .val{margin:0;color:var(--teal)}
+#context{color:var(--muted);margin-top:7px;font-size:13.5px}
+.condition{margin-bottom:20px}
+.check{gap:6px;font-size:12px}
+.tablewrap{overflow:auto;margin-top:12px}
+table{border-collapse:collapse;font-size:13px;width:100%;text-align:right;white-space:nowrap}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted);font-size:12px;font-weight:550;background:#f3f7f8}
+td small{font-size:11px;color:var(--muted);margin-left:7px}
+#ledger .tablewrap,#raw .tablewrap{max-height:370px}
+#ledger th,#raw th{position:sticky;top:0}
+#ledger .row+div{margin-top:5px}
+details{margin-top:15px}
+#refs .compact{padding:25px 30px}
+article p,.controls p:not(.muted){color:var(--muted);line-height:1.85;margin-top:10px}
+article p{max-width:1000px}
+.formula{color:#1b5556;background:#eff7f6;padding:15px 20px;border-radius:8px;font-size:16px;font-weight:570;margin:15px 0;overflow-wrap:anywhere}
+footer{padding:23px 0 30px;font-size:12px}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:12px 23px;background:var(--slate);color:#fff;border-radius:8px;box-shadow:0 4px 24px #132e4250;z-index:4;max-width:90%}
+@media(max-width:1050px){.shell{padding:0 23px}nav{gap:15px}.grid{grid-template-columns:269px minmax(0,1fr);gap:14px}.controls{padding:18px}.summary>div{padding:15px 13px}.val{font-size:29px}.bigpane,.compact{padding:18px}.diff b em{margin-left:3px}}
+@media(max-width:850px){.bar{flex-wrap:wrap;gap:0;padding-top:14px}.actions{margin-left:auto}nav{order:3;width:100%;justify-content:space-between;margin-top:3px}nav button{height:46px}.grid{grid-template-columns:1fr}.heading{margin:20px 0 14px}h1{font-size:24px}.controls{display:grid;grid-template-columns:1fr}.headnote{display:none}#compare .controls .muted{display:none}#mainFields,#processFields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.controls hr{margin:13px 0}.inputlabel,.fields label{margin-top:9px}.summary>div{padding:13px 17px}.chartTitle{flex-wrap:wrap}}
+@media(max-width:575px){.shell{padding:0 13px}.bar{padding-top:13px}.brand{font-size:16px;gap:6px}.brand svg{width:28px}.brand small{font-size:9px}.actions{font-size:12px;gap:10px}.actions .save{padding:5px 8px}nav{gap:8px}nav button{font-size:13px}.val{font-size:25px}h1{font-size:22px}.controls,.bigpane,.compact,#refs .compact{padding:15px}.summary{flex-wrap:wrap}.summary>div{padding:12px 13px}.summary .diff{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between}.diff .val{margin-top:0}.val small{font-size:11px}#mainFields,#processFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.probe{gap:7px;padding:9px}.probe input[type=range]{flex:1 0 100%;order:3}.formula{font-size:14px;padding:10px}.legend{font-size:11px;gap:9px}td,th{padding:8px}footer{font-size:10px}.row{flex-wrap:wrap}}
+#mainFields,#processFields{display:block}
+#mainFields .fields,#processFields .fields{display:flex}
+#ledger td:first-child{white-space:normal;word-break:break-word;min-width:65px}
+#ledger details{margin:0;white-space:normal;min-width:54px}
+#ledger details[open]{width:160px}
+@media(min-width:576px) and (max-width:850px){#mainFields,#processFields{display:flex}#mainFields .fields,#processFields .fields{flex:1}}
+#cChart text[font-weight="650"]{paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+#toast{pointer-events:none}
+</style></head><body>
+<header><div class="shell bar">
+ <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11ZM4 11l16 9 16-9M20 20v18M12 7l16 9v18M12 34V16L28 7" stroke="#85c4bf" stroke-width="1.7" fill="none"/><circle cx="20" cy="20" r="4.4" fill="#ffbd76"/></svg><div>18Ni 试验台<small>马氏体时效钢</small></div></div>
+ <nav id="nav"><button data-page="compare" class="active">成分对比</button><button data-page="age">时效曲线</button><button data-page="lab">试验校准</button><button data-page="refs">模型依据</button></nav>
+ <div class="actions"><button id="open" title="打开本工具保存的 JSON 文件">打开项目</button><input type="file" id="file" accept=".json,application/json" hidden><button id="save" class="save">保存项目 ↓</button></div>
+</div></header>
+<main class="shell">
+ <section id="compare">
+  <div class="heading"><div><div class="eyebrow">01　/　成分对比</div><h1>钴含量对屈服强度的影响</h1></div><div class="headnote"><span class="dot"></span> 单变量对照　·　铁补足余量</div></div>
+  <div class="grid">
+   <aside class="panel controls">
+    <div class="row"><h2>合金成分</h2><button class="link" id="reset">恢复默认</button></div>
+    <p class="muted">质量分数（%）</p>
+    <div id="cos" class="fields"></div>
+    <div class="fields" id="mainFields"></div>
+    <div class="small" id="iron"></div>
+    <hr><div class="row"><h3>共同试验条件</h3><span class="subtag">用于匹配实测</span></div>
+    <div class="fields" id="processFields"></div>
+    <p class="small">Ni、Al 和热处理条件用于筛选你的试验记录。成分公式只使用 Co、Mo、Ti。</p>
+    <button class="primary" data-page="lab">录入同条件试验 <span>→</span></button>
+   </aside>
+   <div class="stack">
+    <div class="panel bigpane">
+     <div id="problem" class="error" role="alert" hidden></div>
+     <div id="results">
+      <div class="row"><h2>屈服强度 R<sub>p0.2</sub></h2><span class="tag">经验式初算</span></div>
+      <div id="summary" class="summary"></div>
+      <div class="row chartTitle"><h3>钴含量与屈服强度</h3><div id="legend" class="legend"></div></div>
+      <div id="cChart" class="plot"></div>
+      <div id="probe" class="probe"></div>
+      <div class="note" id="scope"></div>
+     </div>
+    </div>
+    <div class="panel compact"><div class="row"><h2>当前工艺的试验对照</h2><button data-page="lab" class="link">试验校准 →</button></div><div id="comparison"></div></div>
+   </div>
+  </div>
+ </section>
+ <section id="age" hidden>
+  <div class="heading"><div><div class="eyebrow">02　/　时效曲线</div><h1>参考钢的时效硬化与软化</h1></div><span class="headnote">NASA CR-135288　·　图 1</span></div>
+  <div class="grid">
+   <aside class="panel controls">
+    <h2>参考钢板 <span class="tag">固定成分</span></h2>
+    <p>Ni 18.53%　Co 8.63%<br>Mo 4.77%　Ti 0.65%　Al 0.12%</p>
+    <p class="small">815 ℃ 固溶后空冷。此页独立于成分对比，不随 A、B 两组变化。</p><hr>
+    <label class="inputlabel" for="ageT">时效温度（℃）</label><input id="ageT" type="number" min="426.7" max="537.8" step="any" value="482.2">
+    <div id="temps" class="choices"><button>426.7</button><button class="chosen">482.2</button><button>537.8</button></div>
+    <label class="inputlabel" for="ageH">保温时间（h）</label><input id="ageH" type="number" min="0.16" max="234" step="any" value="3">
+    <div id="hours" class="choices"><button>1</button><button class="chosen">3</button><button>6</button><button>12</button><button>24</button></div>
+    <div class="small">共用读图区间为 0.16–234 h。温度介于两条曲线之间时，对同一时刻的硬度进行线性内插。</div>
+    <hr><h3>计算检查</h3><div id="numerics"></div>
+   </aside>
+   <div class="stack">
+    <div class="panel bigpane"><h2>洛氏硬度 · HRC</h2><div id="ageSummary"></div>
+    <div class="legend" id="ageLegend"></div><div class="plot" id="aChart"></div>
+    <div class="small">横轴采用对数刻度。点击图中任意位置选时刻，圆点为原图约读值，空心菱形为留出的检验点。</div></div>
+    <div class="panel compact"><h2>留点检验</h2><div id="quality"></div>
+     <p class="small">每条曲线按时间排序，从第 3 个点起每隔 5 个点留出一个。误差衡量同一炉钢的曲线复现能力，不能视作新炉次精度。</p>
+     <details><summary>查看拟合参数与全部读图点</summary><div id="raw"></div></details>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="lab" hidden>
+  <div class="heading"><div><div class="eyebrow">03　/　试验校准</div><h1>用自己的炉次做对照</h1></div><span class="headnote">本地计算　·　数据不上传</span></div>
+  <div class="panel compact condition"><div class="row"><h2>当前成分与工艺</h2><button class="link" data-page="compare">修改条件 →</button></div><div id="context"></div></div>
+  <div class="grid">
+   <aside class="panel controls"><h2>新增试验</h2>
+    <p class="small">除 Co 和时效时间外，沿用上方条件。不同加工路线或取样方向请分别保存项目。</p>
+    <form id="add">
+     <label class="inputlabel">炉号<input required id="heat" maxlength="45" placeholder="输入实际炉号" autocomplete="off"></label>
+     <div class="fields"><label>Co（%）<input type="number" required step="any" min="0" max="15" id="rCo"></label><label>时效（h）<input type="number" required step="any" min=".01" max="1000" id="rH"></label></div>
+     <div id="quick" class="choices"></div>
+     <label class="inputlabel">测量项目<select id="kind"><option value="ys">屈服强度 · MPa</option><option value="uts">抗拉强度 · MPa</option><option value="hrc">洛氏硬度 · HRC</option></select></label>
+     <label class="inputlabel">实测值<input id="measured" type="number" step="any" required min=".01" max="4000" placeholder="输入实测值"></label>
+     <button class="primary" type="submit">加入试验记录 <span>＋</span></button>
+    </form>
+    <p class="small">记录只保留在当前页面。关闭前请点「保存项目」，下次打开 JSON 文件即可继续。</p>
+   </aside>
+   <div class="stack">
+    <div class="panel compact"><div class="row"><h2>实测与内插结果</h2><span class="tag" id="timeTag"></span></div><div id="matched"></div><div id="validation"></div></div>
+    <div class="panel compact"><div class="row"><h2>项目记录 <span id="total"></span></h2><label class="check"><input type="checkbox" id="filter">仅当前条件</label></div>
+    <div id="ledger"></div><div class="row"><span class="small">同炉重复样先求均值，再按炉次等权平均。</span><button id="undo" hidden class="link">撤销删除</button></div></div>
+   </div>
+  </div>
+ </section>
+ <section id="refs" hidden>
+  <div class="heading"><div><div class="eyebrow">04　/　模型依据</div><h1>数据来源与计算边界</h1></div><span class="headnote">18Ni 试验台　/　v0.1.0</span></div>
+  <div class="stack">
+   <article class="panel compact"><h2>01　屈服强度经验式</h2>
+    <div class="formula">R<sub>p0.2</sub> (MPa) = 6.894757 × (15.1 + 9.1 Co + 28.3 Mo + 80.1 Ti)</div>
+    <p>元素以质量百分数输入，例如含钴 10% 输入 10。每增加 1 个百分点 Co，模型固定增加约 62.74 MPa。该式没有 Co 与 Mo 的交互项，也未包含时效时间、温度或初始组织。输入框范围用于防止录入错误，原始拟合范围未核实。</p>
+    <p>在 18Ni–5Mo 与 18Ni–2Mo–2Ti–0.1Al 两个不同体系，文献汇总的加 8% Co 强度增量分别约为 520 和 216 MPa，公式都给出约 502 MPa。因此不能把斜率视为通用材料常数。</p>
+    <p><a target="_blank" rel="noopener" href="https://www.jstage.jst.go.jp/article/tetsutohagane1955/58/12/58_12_1663/_pdf#page=3">添野、黑田（1972），第 1665 页，转引文献 16 ↗</a>　 <a target="_blank" rel="noopener" href="https://www.jstage.jst.go.jp/article/tetsutohagane1955/74/10/74_10_2025/_pdf#page=4">Hosomi 等（1988），表 2 ↗</a></p>
+   </article>
+   <article class="panel compact"><h2>02　10% 与 5% Co 的原始拉伸对照</h2>
+    <p>添野、黑田的 11 号和 9 号细丝，均为 18Ni–5Mo–0.1Mn，未加 Ti、Al。820 ℃ 固溶 1 h 后水冷，375 ℃ 时效 10,000 min。按原文图 2 读得以下约数。</p>
+    <div class="tablewrap"><table><thead><tr><th>对照指标</th><th>10% Co</th><th>5% Co</th><th>降钴后变化</th></tr></thead><tbody>
+    <tr><td>抗拉强度 R<sub>m</sub>（kgf/mm²）</td><td>约 184</td><td>约 162</td><td>约 −22</td></tr>
+    <tr><td>抗拉强度 R<sub>m</sub>（MPa）</td><td>约 1,800</td><td>约 1,590</td><td>约 −210</td></tr></tbody></table></div>
+    <p>这组试验能直接比较相同条件下的抗拉强度。配方、试样和时效制度都与默认方案不同，不能用抗拉强度差核验含钛钢的屈服强度差。MPa 栏按两端读数分别换算至十位后作差。</p>
+    <p><a target="_blank" rel="noopener" href="https://www.jstage.jst.go.jp/article/tetsutohagane1955/58/12/58_12_1663/_pdf#page=3">原文表 1、图 2 ↗</a></p>
+   </article>
+   <article class="panel compact"><h2>03　两份外部拉伸试验</h2><p>两组均在约 482 ℃ 时效 3 h。表中强度单位为 MPa，偏差按计算减实测。点击报告编号可查原表。</p><div id="checks"></div>
+    <p>CR-135288 表 I 取复验值，表 III 取 268.8 ksi。NOR 68-58 表 I 取 09821 炉，表 IV 取两个横向试样平均值 267.0 ksi。两者的成分和试样不同，无法独立验证 10% 与 5% Co 之间的差值。两点绝对偏差的平均值不能用作误差限。</p>
+   </article>
+   <article class="panel compact"><h2>04　参考钢板的硬度响应模型</h2>
+    <div class="formula">H(t) = 30 + A · X₁(t) − B · X₂(t)　　　 dX/ds = 1 − X　　 s = (t / τ)ⁿ</div>
+    <p>从同一炉钢的 3 条等温曲线手工读取 92 个近似点。初始硬度按正文取约 30 HRC。X 为无量纲响应量，不代表实际析出相分数。第一项拟合硬化，第二项拟合软化。426.7 ℃ 下原图无明显下降段，仅拟合硬化。</p>
+    <p>使用解析式 X = 1 − exp(−s) 和有界 Nelder–Mead 搜索最小化训练点残差平方和。曲线查询以四阶龙格－库塔法积分，无量纲变量 s 的步长上限为 0.125，减半复算。积分误差与试验预测误差分别报告。此模型未调用商业热力学数据库，也没有求解多元析出相的尺寸和成分。</p>
+    <p><a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/api/citations/19780008207/downloads/19780008207.pdf#page=10">Psioda 与 Low（1977），NASA CR-135288 图 1 ↗</a>　<a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/citations/19780008207">报告索引 ↗</a></p>
+   </article>
+   <article class="panel compact"><h2>05　如何校准自己的材料</h2>
+    <p>用相同的原料控制、加工、冷却、取样和试验方法，在一个项目里保存可比的炉次。可先录入 5%、7.5%、10% Co 在同一时效制度下的拉伸结果。建议使用独立重复炉次。首版仅按录入的 Ni、Mo、Ti、Al、固溶温度和时间、时效温度精确匹配，微量杂质和其他差异需由试验设计控制。</p>
+    <p>每个 Co 含量先按时效时间的对数分段线性内插，再按 Co 含量线性内插。优先显示实测均值。一个点只能回查该点，超出时间或成分覆盖范围不外推。校验时按同一 Co 与时间整组留出，不把重复试样分到两边。</p>
+    <p>当前工具用于筛选试验方案。尚未建立可验证的断裂韧度、延伸率、疲劳寿命或冲击功模型。请用独立试验核验关键性能。</p>
+   </article>
+  </div>
+ </section>
+ <footer><span>18Ni 试验台　v0.1.0</span><span id="status">本地离线运行　·　项目需手动保存</span></footer>
+ </main><div id="toast" role="status" hidden></div>
+ <script>(function(){'use strict';
+// Psioda & Low, NASA CR-135288. Fig. 1, manually read from the logarithmic time axis.
+// Approximate pairs [h, HRC]. Solution baseline ≈30 HRC (text p.7) is not a fit point.
+const series = [
+ { temp:426.7, decay:false, points:[[0.15,39.7],[0.32,41.8],[0.49,43],[0.64,44.1],[0.82,45.7],[0.96,45.7],[1.1,46.7],[1.6,47.3],[2,47.8],[2.5,48.2],[2.95,49.5],[3.4,49.9],[4.1,50],[4.6,50.6],[5.6,51],[6.5,51.3],[7.4,52],[9.8,52.9],[13.6,53.5],[17,54],[22,54.4],[29,55],[37,55.4],[45,55.6],[52,55.8],[78,55.9],[93,56],[110,56.1],[138,56.1],[178,56.1],[234,56.1]] },
+ { temp:482.2, decay:true, points:[[0.16,47.5],[0.32,49.2],[0.48,50.1],[0.65,51.1],[0.82,51.8],[1.1,52.7],[1.6,53.1],[1.9,53.4],[2.5,53.9],[2.85,54.0],[3.4,54.5],[4.8,54.5],[5.5,54.9],[7.5,54.9],[9.4,55],[12.7,55],[19.8,55],[24,54.8],[30,54.6],[46,54.2],[56,54],[76,53.6],[98,53.4],[131,52.9],[170,52.3],[221,52.1],[329,51.7]] },
+ { temp:537.8, decay:true, points:[[0.028,38.9],[0.046,45.9],[0.061,46.9],[0.08,47.4],[0.11,47.9],[0.14,48.8],[0.16,49.9],[0.34,50.9],[0.49,51.4],[0.65,51.8],[0.82,52.3],[1.1,52.2],[1.3,52.2],[1.6,52],[2,52.1],[2.5,51.7],[3,50.6],[3.4,50.7],[5.2,50.4],[6.5,49.9],[7.8,49.8],[10.8,48.9],[14,48.3],[18,47.8],[24,47.6],[42,47.1],[64,46.6],[95,45.9],[131,45.4],[161,45],[209,44.8],[276,44.7],[332,44.4],[439,44.1]] }
+];
+// Check analysis in Table I / ksi at room temperature in Table III, 482°C × 3 h.
+const reference={ni:18.53,co:8.63,mo:4.77,ti:0.65,al:0.12,ys:268.8,uts:278.9};
+const checks=[
+  {...reference,name:'CR-135288',edition:'I、III',url:'https://ntrs.nasa.gov/api/citations/19780008207/downloads/19780008207.pdf#page=31'},
+  {name:'NOR 68-58',edition:'I、IV',ni:18.10,co:7.52,mo:4.78,ti:.37,al:.05,ys:267,uts:269.5,url:'https://ntrs.nasa.gov/api/citations/19690001307/downloads/19690001307.pdf#page=29'}
+];
+
+const KSI = 6.894757293168;
+const defaults={a:10,b:5,ni:18,mo:5,ti:0.7,al:0.10,sol:816,hold:1,temp:482,h:3};
+const conditions=['ni','mo','ti','al','sol','hold','temp'];
+const bounds={a:[0,15],b:[0,15],ni:[17,19],mo:[0,8],ti:[0,2],al:[0,1],sol:[700,1000],hold:[.01,48],temp:[300,650],h:[.01,1000]};
+const metrics={ys:['屈服强度','MPa',0,4000],uts:['抗拉强度','MPa',0,4500],hrc:['洛氏硬度','HRC',0,70]};
+function inRange(x,[lo,hi]) {return Number.isFinite(x)&&x>=lo&&x<=hi}
+function checkConfig(c){
+  if(!c || Object.entries(bounds).some(([k,b])=>!inRange(c[k],b))) throw Error('有输入超出范围，请核对成分和工艺。');
+  if(c.a===c.b) throw Error('两组 Co 含量相同，请设置不同的含量。');
+}
+function yieldModel(co,mo,ti){return (15.1+9.1*co+28.3*mo+80.1*ti)*KSI}
+const nasaError=yieldModel(reference.co,reference.mo,reference.ti)-reference.ys*KSI;
+function compare(c) {
+ checkConfig(c);
+ const a=yieldModel(c.a,c.mo,c.ti), b=yieldModel(c.b,c.mo,c.ti);
+ return {a,b,d:b-a,p:100*(b-a)/a};
+}
+// The experimental ledger never mixes different chemistry and treatment contexts.
+function validateRow(r){
+ if(!r || !conditions.every(k=>inRange(r[k],bounds[k]))||!inRange(r.co,bounds.a)||!inRange(r.h,bounds.h)
+   ||typeof r.kind!=='string'||!Object.hasOwn(metrics,r.kind)||!inRange(r.v,metrics[r.kind].slice(2))||r.v<=0
+   ||typeof r.id!=='string'||r.id.length>45 || !r.id.trim()) throw Error('试验行不合法，请检查炉号、成分、工艺及数值范围。');
+}
+function readProject(obj){
+ if(obj?.schema!=='lab18-1'||!Array.isArray(obj.rows)||obj.rows.length>2000) throw Error('请选择本工具导出的项目文件（最多 2000 行试验）。');
+ checkConfig(obj.config); obj.rows.forEach(validateRow);
+ return {config:Object.fromEntries(Object.keys(bounds).map(k=>[k,obj.config[k]])),rows:obj.rows.map(r=>Object.fromEntries([...conditions,'co','h','id','v','kind'].map(k=>[k,r[k]])))};
+}
+function sameBase(r,c){return conditions.every(k=>r[k]===c[k])}
+function match(rows,c,kind){return rows.filter(r=>sameBase(r,c)&&r.kind===kind)}
+function mean(a){return a.reduce((t,y)=>t+y,0)/a.length}
+function between(points,x,log=false){
+ const at=points.find(p=>p.x===x);
+ if(at) return at;
+ const u=points.findIndex(p=>p.x>x);
+ if(u<1) return null;
+ const l=points[u-1],r=points[u],f=log?Math.log:z=>z;
+ return {x,v:l.v+(r.v-l.v)*(f(x)-f(l.x))/(f(r.x)-f(l.x)), mode:log?'时间内插':(l.mode==='时间内插'||r.mode==='时间内插'?'时间与钴内插':'钴含量内插')};
+}
+// First average replicates within a heat, then give each heat equal weight.
+function groups(rows){
+ const g=new Map();
+ for(const r of rows){
+   const key=JSON.stringify([r.co,r.h]);
+   if(!g.has(key)) g.set(key,{co:r.co,h:r.h,heats:new Map()});
+   const heats=g.get(key).heats, id=r.id.trim();
+   if(!heats.has(id)) heats.set(id,[]);
+   heats.get(id).push(r.v);
+ }
+ return [...g.values()].map(({co,h,heats})=>({co,h,v:mean([...heats.values()].map(mean)),n:heats.size}));
+}
+function atTime(g,h){
+ const byCo=new Map();
+ for(const p of g){
+   if(!byCo.has(p.co)) byCo.set(p.co,[]);
+   byCo.get(p.co).push({x:p.h,v:p.v,n:p.n,mode:'实测'});
+ }
+ const line=[];
+ for(const [co,pts] of byCo){
+   const z=between(pts.sort((a,b)=>a.x-b.x),h,true);
+   if(z) line.push({...z,x:co});
+ }
+ return line.sort((a,b)=>a.x-b.x);
+}
+function calibrated(line,co){return between(line,co)}
+function audit(rows,c){
+ const ys=groups(match(rows,c,'ys')), tested=ys.filter(g=>g.h===c.h);
+ const e=tested.map(g=>yieldModel(g.co,c.mo,c.ti)-g.v);
+ // Leave a complete (Co,h) group out, including its replicate measurements.
+ const held=ys.flatMap(g=>{
+  const z=calibrated(atTime(ys.filter(p=>p!==g),g.h),g.co);
+  return z?[z.v-g.v]:[];
+ });
+ const mae=a=>a.length?mean(a.map(Math.abs)):null;
+ return {n:e.length,mae:mae(e),nCV:held.length,cv:mae(held)};
+}
+// Reduced empirical isothermal response: H = 30 + A*X_h - B*X_s,
+// X = 1 - exp(-s), s=(t/tau)^n. X is a response variable, not a phase fraction.
+function empirical(p,t,progress=s=>-Math.expm1(-s)){
+ const m=progress((t/p[1])**p[2]);
+ return 30+p[0]*m-(p.length===6?p[3]*progress((t/p[4])**p[5]):0);
+}
+// In dimensionless exposure coordinates the ODE is dX/ds=1-X.
+// Beyond s=40 the remainder is below IEEE double precision at X≈1.
+function integrate(p,t,step=.125){
+ if(!inRange(step,[.0001,1])||!inRange(t,[0,1000])) throw Error('积分参数超出范围。');
+ let count=0;
+ const value=empirical(p,t,s=>{
+   s=Math.min(s,40);
+   const n=Math.ceil(s/step),h=n?s/n:0;
+   let x=0;
+   for(let j=0;j<n;j++){
+    const k1=1-x,k2=1-x-h*k1/2,k3=1-x-h*k2/2,k4=1-x-h*k3;
+    x+=h*(k1+2*k2+2*k3+k4)/6;
+   }
+   count+=n;return x;
+ });
+ return {value,count};
+}
+// Bounded Nelder–Mead search in log parameters. Fit on training points only.
+function fit(s) {
+ const train=s.points.filter((_,i)=>i%5!==2),test=s.points.filter((_,i)=>i%5===2);
+ const starts=s.decay?[[25,.15,.30,5,140,1],[25,.08,.20,12,40,.55],[23,.04,.48,9,28,.5],[26,.22,.3,4,97,1.2]]:[[26,1,.35]];
+ const limits=[[20,32],[.001,30],[.1,2],[.1,18],[1,1000],[.1,2.5]];
+ const loss=p=>train.reduce((sum,[t,v])=>sum+(empirical(p,t)-v)**2,0);
+ function search(start){
+   const size=start.length;
+   function vertex(raw) {
+     const x=raw.map((v,j)=>Math.min(Math.log(limits[j][1]),Math.max(Math.log(limits[j][0]),v)));
+     const p=x.map(Math.exp);
+     return {x,p,err:loss(p)};
+   }
+   function along(a,b,k){return vertex(a.map((v,j)=>v+k*(b[j]-v)))}
+   const origin=start.map(Math.log);
+   const simplex=[vertex(origin),...origin.map((v,j)=>vertex(origin.map((r,k)=>j===k?r+.12:r)))];
+   let i=0;
+   for(;i<1800;i++){
+     simplex.sort((a,b)=>a.err-b.err);
+     const best=simplex[0],worst=simplex[size];
+     if(worst.err-best.err<1e-10) break;
+     const center=origin.map((_,j)=>mean(simplex.slice(0,-1).map(v=>v.x[j])));
+     const reflected=along(center,worst.x,-1);
+     if(reflected.err<best.err){
+        const expanded=along(center,worst.x,-2);
+        simplex[size]=expanded.err<reflected.err?expanded:reflected;
+     }else if(reflected.err<simplex[size-1].err) simplex[size]=reflected;
+     else {
+        const mid=reflected.err<worst.err?reflected:worst, contraction=along(center,mid.x,.5);
+        if(contraction.err<mid.err) simplex[size]=contraction;
+        else for(let k=1;k<=size;k++) simplex[k]=along(best.x,simplex[k].x,.5);
+     }
+   }
+   return {...simplex.sort((a,b)=>a.err-b.err)[0],i};
+ }
+ const best=starts.map(search).sort((a,b)=>a.err-b.err)[0];
+ const errors=test.map(([t,v])=>Math.abs(empirical(best.p,t)-v));
+ return {...s,...best,train,test,mae:mean(errors),worst:Math.max(...errors)};
+}
+function temperature(models,temp,h,step=.125){
+ if(!inRange(temp,[models[0].temp,models.at(-1).temp])||!inRange(h,[.16,234])) throw Error('超出三组参考曲线的共用区间。');
+ const hi=models.findIndex(d=>d.temp>=temp),lo=models[hi].temp===temp?hi:hi-1;
+ const a=models[lo],b=models[hi],w=hi===lo?0:(temp-a.temp)/(b.temp-a.temp);
+ const l=integrate(a.p,h,step),r=lo===hi?l:integrate(b.p,h,step);
+ return {value:l.value*(1-w)+r.value*w,count:l.count+(lo===hi?0:r.count), exact:lo===hi,lo,hi,w};
+}
+
+'use strict';
+const $=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel));
+const show=(id,v)=>$(id).innerHTML=v, txt=(id,v)=>$(id).textContent=v;
+const escape=s=>String(s).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=(n,d=0)=>((Math.abs(n)<.5*10**-d)?'':n>0?'+':'−')+fmt(Math.abs(n),d);
+const table=(head,rows)=>'<div class="tablewrap"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(q=>'<td>'+q+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const colors=['#245684','#06766c','#ba6018'], blue=colors[0],teal=colors[1],orange=colors[2];
+const key=(color,label)=>`<span><i style="background:${color}"></i>${label}</span>`;
+let page='compare',rows=[],config={...defaults},removed=null,dirty=false,timer,models=null,probeX=7.5;
+const val=id=>$(id).valueAsNumber;
+function toast(s){txt('toast',s);$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3200)}
+function changed(v=true){dirty=v;txt('status',v?'项目有改动　·　请手动保存':'本地离线运行　·　项目需手动保存')}
+function go(p){
+ if(p==='lab'&&!config){toast('请先修正成分或工艺输入。');return}
+ page=p;
+ for(const s of all('main section'))s.hidden=s.id!==p;
+ for(const b of all('nav button')){b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-pressed',b.dataset.page===p)}
+ if(p==='compare') recalc();
+ if(p==='age') ageView();
+ if(p==='lab') { $('rH').value=config.h;$('rCo').value=config.a;labView() }
+ window.scrollTo(0,0);
+}
+all('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function plain(x,y,v,color='#576e7b',anchor='middle',weight=450,size=12){
+ return `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}">${v}</text>`;
+}
+const path=(x1,y1,x2,y2,stroke,width=1,dash='')=>`<path d="M${x1},${y1}L${x2},${y2}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash}" fill="none"/>`;
+function graph(id,label,x0,x1,y0,y1,xt,yt,xunit,yunit,log=false){
+ const W=Math.max(300,Math.floor($(id).getBoundingClientRect().width)),H=W<520?254:266,L=51,R=W-21,T=34,B=H-43;
+ const X=x=>L+(R-L)*(log?Math.log(x/x0)/Math.log(x1/x0):(x-x0)/(x1-x0));
+ const Y=y=>B-(y-y0)/(y1-y0)*(B-T);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">`;
+ s+=plain(L-8,16,yunit,'#576e7b','end',540,11);
+ for(const y of yt) s+=path(L,Y(y),R,Y(y),'#dee7ea')+plain(L-8,Y(y)+4,fmt(y),'#5f7380','end');
+ for(const x of xt)if(x>=x0&&x<=x1)s+=path(X(x),B,X(x),B+4,'#9eb1ba')+plain(X(x),B+18,x);
+ s+=path(L,B,R,B,'#b2c2c9')+plain((L+R)/2,H-2,xunit,'#526a77','middle',500);
+ const line=(coords,col,w=2.6,dash='')=>`<polyline points="${coords.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" fill="none" stroke-dasharray="${dash}"/>`;
+ function point(x,y,col,r=5,tip='',diamond=false){
+   const a=X(x),b=Y(y);
+   return `<g><title>${tip}</title>`+(diamond?`<rect x="${a-r}" y="${b-r}" width="${r*2}" height="${r*2}" fill="white" stroke="${col}" stroke-width="1.5" transform="rotate(45 ${a} ${b})"/>`:`<circle cx="${a}" cy="${b}" r="${r}" stroke="white" stroke-width="1.3" fill="${col}"/>`)+'</g>';
+ }
+ function render(body,fn){
+   show(id,s+body+'</svg>');
+   $(id).onclick=e=>{
+     const rect=$(id).querySelector('svg').getBoundingClientRect();
+     const ratio=Math.min(1,Math.max(0,((e.clientX-rect.left)*W/rect.width-L)/(R-L)));
+     fn(log?x0*(x1/x0)**ratio:x0+ratio*(x1-x0));
+   };
+ }
+ return {X,Y,L,R,T,B,W,H,line,point,render};
+}
+const fields={a:'A　Co',b:'B　Co',ni:'Ni　镍',mo:'Mo　钼',ti:'Ti　钛',al:'Al　铝',sol:'固溶温度 ℃',hold:'固溶时间 h',temp:'时效温度 ℃',h:'时效时间 h'};
+function field(k){
+ const [l,r]=bounds[k];
+ return `<label>${fields[k]}<input id="${k}" type="number" min="${l}" max="${r}" required step="any" title="输入范围 ${l}–${r}"></label>`;
+}
+show('cos',['a','b'].map(field).join(''));
+show('mainFields','<div class="fields">'+['mo','ti'].map(field).join('')+'</div><div class="fields">'+['ni','al'].map(field).join('')+'</div>');
+show('processFields','<div class="fields">'+['sol','hold'].map(field).join('')+'</div><div class="fields">'+['temp','h'].map(field).join('')+'</div>');
+function fill(c){for(const [k,v] of Object.entries(c)) $(k).value=v;probeX=(c.a+c.b)/2;recalc()}
+function recalc(){
+ const c=Object.fromEntries(Object.keys(fields).map(k=>[k,val(k)]));
+ try{checkConfig(c)}catch(e){
+  config=null;$('results').hidden=true;$('problem').hidden=false;txt('iron','');txt('comparison','请修正输入。');
+  const bad=Object.keys(fields).find(k=>!inRange(c[k],bounds[k]));
+  txt('problem',bad?fields[bad]+' 的输入范围为 '+bounds[bad].join('–')+'。':e.message);return;
+ }
+ config=c;$('problem').hidden=true;$('results').hidden=false;
+ const iron=100-c.ni-c.mo-c.ti-c.al;
+ txt('iron',`名义 Fe　A ${fmt(iron-c.a,2)}%　/　B ${fmt(iron-c.b,2)}%`);
+ const z=compare(c);
+ show('summary',`<div><b class="cA">A 组　${c.a}% Co</b><div class="val">${fmt(z.a)}<small>MPa</small></div></div>
+ <div><b class="cB">B 组　${c.b}% Co</b><div class="val">${fmt(z.b)}<small>MPa</small></div></div>
+ <div class="diff"><b>差值 B − A <em>${signed(z.p,1)}%</em></b><div class="val">${signed(z.d)}<small>MPa</small></div></div>`);
+ txt('scope','模型未计入温度和时间，不能据此判断时效是否充分。'+(Math.min(c.a,c.b)<=5?'5% 或更低 Co 的适用性尚未验证。':'此配比的误差需用同工艺试验核验。'));
+ const line=atTime(groups(match(rows,c,'ys')),c.h);
+ show('legend',key(blue,'成分经验式')+(line.length?key('#8657a7','本项目数据'):''));
+ comparisonChart(c,z,line);
+ show('comparison',currentTable(c,true));
+}
+function comparisonChart(c,z,line){
+ const x0=Math.max(0,Math.floor(Math.min(c.a,c.b,...line.map(p=>p.x)))-1),x1=Math.min(15,Math.ceil(Math.max(c.a,c.b,...line.map(p=>p.x)))+1);
+ const F=x=>yieldModel(x,c.mo,c.ti),min=Math.min(F(x0),...line.map(p=>p.v)),max=Math.max(F(x1),...line.map(p=>p.v));
+ const step=[50,100,150,200,250,500,1000].find(q=>(max-min)/q<=5)||1000;
+ const y0=Math.floor(min/step)*step,y1=Math.ceil(max/step)*step;
+ const stride=Math.max(1,Math.ceil((x1-x0)/($('cChart').clientWidth<490?5:10)));
+ const xt=Array.from({length:Math.ceil((x1-x0+1)/stride)},(_,i)=>x0+i*stride);
+ const g=graph('cChart','Co 含量与屈服强度',x0,x1,y0,y1,xt,Array.from({length:Math.round((y1-y0)/step)+1},(_,i)=>y0+step*i),'Co 质量分数（%）','MPa');
+ let body=g.line([[x0,F(x0)],[x1,F(x1)]],blue);
+ if(line.length){
+   body+=g.line(line.map(p=>[p.x,p.v]),'#8657a7',2,'5 4');
+   for(const p of line)body+=g.point(p.x,p.v,'#8657a7',5,p.mode+' '+p.x+'% Co　'+fmt(p.v)+' MPa',p.mode!=='实测');
+ }
+ if(!inRange(probeX,[x0,x1]))probeX=(c.a+c.b)/2;
+ const [px,py]=[g.X(probeX),g.Y(F(probeX))];
+ body+=path(px,g.T,px,g.B,'#91aab7',1,'3 4')+g.point(probeX,F(probeX),blue,4.5);
+ for(const [x,y,label,color] of [[c.a,z.a,'A',teal],[c.b,z.b,'B',orange]]){
+   const ix=g.X(x),iy=g.Y(y),right=x<=(x0+x1)/2,near=Math.abs(g.X(c.a)-g.X(c.b))<95;
+   const align=right?'start':'end',shift=right?9:-9,sy=near?(label==='A'?-19:19):(right?(line.length?-20:20):-16);
+   body+=path(ix,iy,ix,g.B,color,1,'4 3')+g.point(x,y,color,6)+plain(ix+shift,Math.min(g.B-5,iy+sy),label+'  '+fmt(y),color,align,650,13);
+ }
+ g.render(body,x=>{probeX=Math.round(x*100)/100;comparisonChart(c,z,line)});
+ if(!$('sweep'))show('probe','<span>查询钴含量</span><input type="range" id="sweep" aria-label="查询钴含量" step="0.01"><span id="readX"></span><b id="readY"></b>');
+ const input=$('sweep');input.min=x0;input.max=x1;input.value=probeX;
+ txt('readX',fmt(probeX,2)+'% Co');const local=calibrated(line,probeX);
+ txt('readY','公式 '+fmt(F(probeX))+' MPa'+(local?'　'+local.mode+' '+fmt(local.v)+' MPa':''));
+ input.oninput=()=>{probeX=val('sweep');comparisonChart(c,z,line)};
+}
+for(const k of Object.keys(fields))$(k).oninput=()=>{changed();if(k==='a'||k==='b')probeX=(val('a')+val('b'))/2;recalc()};
+$('reset').onclick=()=>{fill(defaults);changed();toast('已恢复默认条件，试验记录保留。')};
+
+function ageView(){
+ if(!models){
+  models=series.map(fit);
+  show('quality',table(['温度 ℃','拟合 / 留出','平均绝对误差 HRC','最大偏差绝对值 HRC'],models.map(m=>[m.temp,m.train.length+' / '+m.test.length,fmt(m.mae,2),fmt(m.worst,2)])));
+  show('raw',table(['温度 ℃','A','τ₁ (h)','n₁','B','τ₂ (h)','n₂','迭代次数'],models.map(m=>[m.temp,...Array.from({length:6},(_,i)=>m.p[i]===undefined?'—':fmt(m.p[i],4)),m.i]))+table(['温度 ℃','时间 h','图读 HRC','拟合 HRC','用途'],models.flatMap(m=>m.points.map(([t,v],i)=>[m.temp,t,v,fmt(empirical(m.p,t),1),i%5===2?'留出':'拟合']))));
+ }
+ const t=val('ageT'),h=val('ageH');
+ for(const id of ['temps','hours'])for(const b of all('#'+id+' button'))b.classList.toggle('chosen',Number(b.textContent)===(id==='temps'?t:h));
+ let z;
+ try{z=temperature(models,t,h)}
+ catch(e){for(const id of ['ageLegend','aChart','numerics'])show(id,'');txt('ageSummary',e.message);return}
+ const v=z.value,half=temperature(models,t,h,.0625),delta=Math.abs(v-half.value);
+ show('ageSummary',`<div class="val">≈ ${fmt(Math.round(v*2)/2,1)}<small>HRC</small></div><div><b>${t} ℃　×　${h} h</b><div class="muted">${z.exact?'等温响应模型':'在相邻温度之间内插'}　·　按 0.5 HRC 显示</div></div>`);
+ show('numerics',`<div class="row">四阶积分步数<strong>${z.count}</strong></div><div class="row">步长减半差值<strong>${delta<.0001?'&lt; 0.0001':fmt(delta,5)} HRC</strong></div><div class="small">仅检查数值积分是否稳定。读图、模型和材料误差需另行评估。</div>`);
+ show('ageLegend',models.map((m,i)=>key(colors[i],m.temp+' ℃')).join('')+(z.exact?'':key('#755198','内插 '+t+' ℃')));
+ const ticks=$('aChart').clientWidth<490?[.2,1,3,10,50,200]:[.2,.5,1,3,10,30,100,200];
+ const g=graph('aChart','参考钢板的等温硬度响应曲线',.16,234,30,60,ticks,[30,35,40,45,50,55,60],'保温时间（h）','HRC',true);
+ const xs=Array.from({length:160},(_,i)=>i===159?234:.16*(234/.16)**(i/159));
+ let body='';
+ for(const [i,m] of models.entries()){
+   const selected=t===m.temp;
+   body+='<g opacity="'+(selected?1:.66)+'">'+g.line(xs.map(x=>[x,integrate(m.p,x).value]),colors[i],selected?3.2:2);
+   for(const [j,[x,y]] of m.points.entries())if(x>=.16&&x<=234) body+=g.point(x,y,colors[i],j%5===2?3:3.2,m.temp+' ℃ · '+x+' h · 图读 '+y+' HRC',j%5===2);
+   body+='</g>';
+ }
+ if(!z.exact)body+=g.line(xs.map(x=>[x,temperature(models,t,x).value]),'#755198',2.6,'5 3');
+ const col=z.exact?colors[z.lo]:'#755198',sym=g.X(h);
+ body+=path(sym,g.T,sym,g.B,col,1.5,'4 3')+g.point(h,v,col,6)+plain(Math.max(g.L+32,Math.min(g.R-29,sym)),g.T-13,fmt(h,2)+' h',col,'middle',640);
+ g.render(body,x=>{$('ageH').value=Number(x.toFixed(2));changed();ageView()});
+}
+for(const [id,k] of [['temps','ageT'],['hours','ageH']]){
+ $(k).oninput=()=>{changed();ageView()};
+ for(const btn of all('#'+id+' button'))btn.onclick=()=>{$(k).value=btn.textContent;changed();ageView()};
+}
+function currentTable(c,short=false){
+ const result=[];
+ for(const [kind,[name,unit]] of Object.entries(metrics)){
+   const selected=match(rows,c,kind);
+   if(!selected.length)continue;
+   const line=atTime(groups(selected),c.h),a=calibrated(line,c.a),b=calibrated(line,c.b);
+   const d=kind==='hrc'?1:0;
+   function field(z){return z?fmt(z.v,d)+'<small>'+z.mode+(z.n?' · '+z.n+' 炉':'')+'</small>':'未覆盖'}
+   result.push([name+' / '+unit,field(a),field(b),a&&b?signed(b.v-a.v,d):'—']);
+ }
+ if(result.length===0)return '<p class="empty">尚无匹配记录。先录入 '+c.a+'% 和 '+c.b+'% Co 在 '+c.temp+' ℃ × '+c.h+' h 下的拉伸试验，即可核对初算差值。</p>';
+ return table(['性能','A · '+c.a+'% Co','B · '+c.b+'% Co','B − A'],result)+(short?'':'<div class="small">实测值优先。缺失点先按对数时间内插，再按 Co 线性内插。若显示「未覆盖」，请补充该含量在目标时刻或前后两侧的试验。</div>');
+}
+function context(c){return `Ni ${c.ni}%　Mo ${c.mo}%　Ti ${c.ti}%　Al ${c.al}%　｜　固溶 ${c.sol} ℃ × ${c.hold} h　｜　时效 ${c.temp} ℃`}
+function labView(){
+ const c=config;txt('context',context(c));txt('timeTag',c.h+' h');
+ show('quick',[c.a,Number(((c.a+c.b)/2).toFixed(4)),c.b].map((x,i)=>`<button type="button" data-co="${x}">${['A','中点','B'][i]} ${x}%</button>`).join(''));
+ for(const b of all('[data-co]')) b.onclick=()=>{$('rCo').value=b.dataset.co};
+ show('matched',currentTable(c));
+ const q=audit(rows,c);
+ const ys=atTime(groups(match(rows,c,'ys')),c.h),a=calibrated(ys,c.a),b=calibrated(ys,c.b);
+ let s='';
+ if(q.n)s+='当前时刻有 '+q.n+' 个 Co 组，成分公式相对各组实测均值的平均绝对偏差为 '+fmt(q.mae)+' MPa。';
+ if(a?.mode==='实测'&&b?.mode==='实测')s+=' 两组实测差值与公式差值相差 '+signed((b.v-a.v)-compare(c).d)+' MPa（实测减公式）。';
+ if(q.nCV)s+=' 全部时刻共 '+q.nCV+' 个屈服强度组可做整组留出检验，内插平均绝对偏差为 '+fmt(q.cv)+' MPa。';
+ else s+=' 在同一时刻补齐 A、B 和中间含量的屈服强度后，可留出中间组检验内插误差。';
+ show('validation','<div class="note">'+s+'</div>');
+ txt('total','· '+rows.length);
+ const entries=rows.map((r,i)=>[r,i]).reverse().filter(([r])=>!$('filter').checked||sameBase(r,c));
+ show('ledger',entries.length?table(['炉号','Co %','时效 ℃ / h','实测','条件','操作'],entries.map(([r,i])=>[escape(r.id),r.co,r.temp+' / '+r.h,metrics[r.kind][0]+' '+r.v+' '+metrics[r.kind][1],`<details><summary>${sameBase(r,c)?'相符':'其他'}</summary>${context(r)}</details>`,`<button class="link" data-del="${i}">删除</button>`])):'<p class="empty">没有符合条件的记录。</p>');
+ for(const b of all('[data-del]')) b.onclick=()=>{const n=Number(b.dataset.del);removed={n,row:rows.splice(n,1)[0]};changed();labView()};
+ $('undo').hidden=!removed;
+}
+$('undo').onclick=()=>{if(removed){rows.splice(removed.n,0,removed.row);removed=null;changed();labView()}};
+$('filter').onchange=labView;
+$('kind').onchange=()=>{$('measured').max=metrics[$('kind').value][3]};
+$('add').onsubmit=e=>{
+ e.preventDefault();if(rows.length>=2000){toast('单项目最多 2000 行。');return}
+ const r={id:$('heat').value.trim(),co:val('rCo'),h:val('rH'),kind:$('kind').value,v:val('measured')};
+ for(const k of conditions)r[k]=config[k];
+ try{validateRow(r)}catch(e){toast(e.message);return}
+ rows.push(r);$('measured').value='';changed();labView();toast('已加入 '+r.id+' 的试验记录。');
+};
+function external(){
+ show('checks',table(['报告','Ni %','Co %','Mo %','Ti %','Al %','公式','实测屈服','偏差','实测抗拉'],checks.map(m=>{
+ const e=yieldModel(m.co,m.mo,m.ti);
+ return [`<a href="${m.url}" rel="noopener" target="_blank">${m.name} ↗</a>`,m.ni,m.co,m.mo,m.ti,m.al,fmt(e),fmt(m.ys*KSI),signed(e-m.ys*KSI),fmt(m.uts*KSI)];
+ }))+'<div class="note">两组屈服强度的平均绝对偏差约为 '+fmt(mean(checks.map(m=>Math.abs(yieldModel(m.co,m.mo,m.ti)-m.ys*KSI))))+' MPa。两组钴含量都在 7.5% 以上，尚缺 5% Co 同成分对照。</div>');
+}
+$('save').onclick=()=>{
+ if(!config){toast('先修正成分输入再保存。');return}
+ if(!inRange(val('ageT'),[426.7,537.8])||!inRange(val('ageH'),[.16,234])){toast('请先修正时效曲线参数。');return}
+ const file={schema:'lab18-1',config,rows,age:[val('ageT'),val('ageH')]};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='18Ni_试验项目_'+config.a+'Co_'+config.b+'Co_'+Date.now()+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),40000);
+ changed(false);toast('已请求下载项目，请确认 JSON 文件保存在本机。');
+};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const f=$('file').files[0];$('file').value='';if(!f)return;
+ try{
+  if(f.size>3e6)throw Error('项目文件超过 3 MB。');
+  const data=JSON.parse(await f.text()),clean=readProject(data);
+  if(dirty&&!confirm('打开项目会替换当前页面未保存的改动，继续吗？'))return;
+  rows=clean.rows;removed=null;$('filter').checked=false;$('add').reset();$('kind').onchange();
+  $('ageT').value=inRange(data.age?.[0],[426.7,537.8])?data.age[0]:482.2;
+  $('ageH').value=inRange(data.age?.[1],[.16,234])?data.age[1]:3;
+  fill(clean.config);go('compare');changed(false);toast('项目已打开，共 '+rows.length+' 条试验记录。');
+ }catch(e){toast(e instanceof SyntaxError?'文件格式有误，请使用本工具保存的 JSON。':e.message)}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+let resizeTimer;
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(page==='compare')recalc();if(page==='age')ageView()},100)});
+fill(defaults);external();
+
+
+})();</script>
+</body></html>
