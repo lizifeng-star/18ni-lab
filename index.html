@@ -319,13 +319,162 @@ input.coMove{padding:0;margin:8px 0 0;width:100%;background:transparent;accent-c
  .kx-measure span{font-size:11px}.kx-measure small{font-size:9px}
  #nav button{font-size:11px}.kx-player{gap:4px}
 }
+
+#fPreset{font-size:13px;padding:6px 8px;color:var(--teal);background:#f6fbfa;margin-top:10px}
+#fComp{font-size:12px;line-height:1.7}
+#forge .choices button{font-size:12px;white-space:nowrap}
+#forge .choices button:last-child{flex:1.65}
+#forge details{border-top:1px solid var(--line);padding:11px 0 8px}
+#forge summary{font-size:13px;font-weight:600;color:var(--ink)}
+#forge summary:hover{color:var(--teal)}
+#forge .small,#forge p{font-size:12px;line-height:1.75}
+#forge article p{font-size:13.5px;line-height:1.85;margin-bottom:11px}
+#forge article summary{font-size:14px}
+#forge article h2{margin-bottom:4px}
+#forge .formula{font-size:14px}
+#forge .kx-controls .choices{margin-bottom:10px}
+#forge .kx-controls .small{margin-top:6px}
+.f-pairs{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:6px}
+.f-pairs label{font-size:12px;color:var(--muted)}
+.f-pairs input{height:31px;margin-top:3px;padding:4px 7px}
+#fIssue{color:#b84c0c}
+#fMark{color:var(--teal)}
+#fWarn{font-size:12px;padding:10px 12px;background:#fff2df;color:#884a0e;margin-top:10px}
+.f-rod,.f-ball{display:inline-block;width:16px;height:5px;border-radius:3px;background:linear-gradient(#fff3b4,#ffa629);margin:0 3px 2px 0;transform:rotate(-22deg)}
+.f-ball{height:9px;width:9px;background:radial-gradient(circle at 30% 20%,#dcffff,#28c8e8 60%,#03739e);border-radius:50%;margin:0 3px 0 0}
+#fClock{font-size:13px;color:#cbe2f1}
+#fPlay{color:#113445;background:#85dfcb;padding:5px 10px;border-radius:6px;min-width:65px}
+#fTime{flex:1;min-width:35px;height:22px;margin:0;accent-color:#81e5cc;cursor:pointer;border:0;background:transparent;padding:0}
+#fSpeed,#fCurve{width:auto;margin:0;padding:3px 5px;font-size:12px;color:white;background:#12344a;height:29px;border:1px solid #69808c}
+#fCurve{color:var(--ink);border-color:#ccdbe0;background:#f4f8f9;font-size:12px}
+#fLine{touch-action:pan-y}
+#fBars svg{cursor:default}
+#fResult{font-size:13px}
+.f-split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-split .compact{padding:16px 18px}
+.f-split .row{min-height:29px}
+#fKeys b{font-weight:600}
+.f-actions{flex-wrap:wrap;justify-content:flex-end;gap:15px;padding:0 4px}
+.f-actions button{font-size:12px}
+#fState,#fVerification{scroll-margin-top:15px}
+#fNumbers table td:first-child,#fTests table td:first-child{font-weight:600}
+#fNumbers table td:nth-child(3){font-weight:600;color:var(--teal)}
+#fNumbers tr:nth-child(n+3){background:#f9fbfc}
+#forge article .tablewrap{margin-bottom:12px}
+#forge [aria-invalid=true]{border-color:#c45113;background:#fff5ec}
+#forge .kx-body[aria-busy=true]{opacity:.54;pointer-events:none}
+#forge input:disabled{opacity:.65}
+#forge .kx-read span{font-variant-numeric:tabular-nums}
+#fError{font-size:12px;padding:8px}
+@media(max-width:1120px){#nav{gap:12px}.f-split .compact{padding:13px}#forge .f-split h2{font-size:15px}#forge .choices{flex-wrap:wrap}}
+@media(max-width:950px){#fInputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#fPreset{width:auto;max-width:100%}.f-pairs{grid-template-columns:repeat(4,1fr)}#forge .kx-controls details{padding:6px 0;margin-top:2px}#forge .kx-controls .choices{max-width:340px}#forge .kx-controls{padding:12px 16px}#nav{gap:7px}#nav button{font-size:12px}}
+@media(max-width:705px){.f-split{grid-template-columns:1fr}#fInputs{grid-template-columns:1fr 1fr;gap:2px 14px}#forge .kx-set label{font-size:12px}.f-pairs{grid-template-columns:1fr 1fr}#fJump{font-size:11px}#fClock{margin:auto;font-size:12px}#fPlay{min-width:44px;padding:4px 7px}#fSpeed{padding:0 3px}#forge .kx-player{gap:7px}#forge .kx-controls .choices{margin-bottom:6px}#forge .kx-lab{padding:5px}#forge .kx-lab span{font-size:10px}#forge article p{font-size:12px}.f-actions{justify-content:flex-start;gap:10px}#fWarn{margin-top:4px;padding:6px 8px}#forge .kx-read span{font-size:11.5px}}
+@media(max-width:575px){#nav{gap:1px}#nav button{padding:2px;font-size:11.5px}#fJump{display:none}#forge .kx-controls{padding:11px 13px}#forge .kx-controls .small,#fWarn{font-size:11px}#forge summary{font-size:12px}#forge .kx-controls details{padding:5px 0}#fPreset{height:30px;margin-top:4px;padding:2px 4px}#forge .heading{margin:16px 0}#forge .kx-measure small{font-size:10px}#fTensile summary{color:var(--teal)}}
+@media(max-width:380px){#nav button{font-size:10.5px;padding:1px}#forge .kx-measure span{font-size:10px}#forge .kx-measure small{font-size:9px}#forge .kx-lab{font-size:10px}#forge .kx-lab span{font-size:9px}#forge .kx-player{gap:4px}#forge .kx-read{gap:1px 3px}#forge .kx-set label{font-size:10.5px}#forge .kx-lab{white-space:normal;flex-wrap:wrap}#forge .kx-read .kx-measure{grid-template-columns:1fr 1.3fr 1fr}}
+#fKeys{gap:4px;justify-content:flex-start}
+#fKeys span:last-of-type i{height:0;border-top:2px dashed #bd5f18;background:none!important}
+#fKeys span:first-child{margin-right:5px}
+#forge .kx-controls input[type=number]{appearance:textfield;-moz-appearance:textfield}
+#forge .kx-controls input::-webkit-inner-spin-button,#forge .kx-controls input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:400px){#forge .kx-set input[type=number]{padding:3px;font-size:12px}#forge .kx-lab{min-height:29px}}
 </style></head><body>
 <header><div class="shell bar">
  <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11ZM4 11l16 9 16-9M20 20v18M12 7l16 9v18M12 34V16L28 7" stroke="#85c4bf" stroke-width="1.7" fill="none"/><circle cx="20" cy="20" r="4.4" fill="#ffbd76"/></svg><div>18Ni 试验台<small>马氏体时效钢</small></div></div>
- <nav id="nav"><button data-page="precip" class="active">析出仿真</button><button data-page="compare">成分对比</button><button data-page="age">时效曲线</button><button data-page="lab">试验校准</button><button data-page="refs">模型依据</button></nav>
+ <nav id="nav"><button data-page="forge" class="active">锻轧钢</button><button data-page="precip">增材钢</button><button data-page="compare">成分对比</button><button data-page="age">时效曲线</button><button data-page="lab">试验校准</button><button data-page="refs">模型依据</button></nav>
  <div class="actions"><button id="open" title="打开本工具保存的 JSON 文件">打开项目</button><input type="file" id="file" accept=".json,application/json" hidden><button id="save" class="save">保存项目 ↓</button></div>
 </div></header>
 <main class="shell">
+ <section id="forge" hidden>
+ <div class="heading">
+  <div><div class="eyebrow">真空双熔　/　CALPHAD + KWN</div><h1>锻轧 18Ni 钢的析出与强化</h1></div>
+  <button class="link" id="fJump">查看实测对照与误差 ↓</button>
+ </div>
+ <div class="kx-layout">
+  <aside class="panel controls kx-controls">
+   <div class="row"><h2>时效条件</h2><button id="fReset" class="link">恢复默认</button></div>
+   <select id="fPreset" aria-label="载入锻轧钢工况">
+    <option value="manual">自定义工况</option><option value="default">锻板基材 · 10% 与 5% Co</option>
+    <option value="plate">复算锻板 · 8.63% Co</option><option value="bar">复算热轧棒 · 8.74% Co</option>
+    <option value="rolled">复算热轧板 · 9.35% Co</option>
+   </select>
+   <div id="fComp" class="small"></div>
+   <div id="fInputs"></div>
+   <div class="choices"><button id="fSwap">交换 A / B</button><button id="fImport">带入成分对比页参数</button></div>
+   <div id="fError" class="error" role="alert" hidden></div>
+   <details id="fChem"><summary>基材成分 · wt%</summary><div class="f-pairs" id="fElements"></div><div class="small">两组共用，余量 Fe。默认采用锻板复验成分，单独改变 Co。</div></details>
+   <details id="fOptions"><summary>界面能、位错与扩散</summary><div class="f-pairs" id="fRates"></div><div class="small">界面能单位 J/m²，位错密度单位 10¹⁵ m⁻²。扩散倍率同时作用于两类相。均为敏感性参数。</div></details>
+   <details id="fTensile"><summary>用本炉拉伸数据校准</summary>
+    <div class="small">预填值为文献锻板示例。使用本页基材和动力学参数，输入同一炉次固溶后、时效后的室温拉伸值，强度单位 MPa。改变基材或动力学参数后自动回到文献标定。</div>
+    <div class="f-pairs" id="fAnchor"></div>
+    <div class="choices"><button id="fApply">应用本炉标定</button><button id="fClear">恢复文献值</button></div>
+    <div class="small" role="alert" id="fIssue"></div>
+   </details>
+   <div class="note" id="fWarn"></div>
+   <div class="small" id="fMark"></div>
+  </aside>
+  <div class="kx-body">
+   <div class="kx-instrument">
+    <div class="kx-line"><div class="kx-phases" id="fPhases"><button data-f="-1">两相合计</button><button data-f="0">η · Ni₃Ti</button><button data-f="1">μ · Fe₇Mo₆</button></div><span id="fClock"></span></div>
+    <div class="kx-fields">
+     <div class="kx-lens"><div class="kx-lab"><b id="fLabel0"></b><span id="fCount0"></span></div><canvas id="fView0" role="img" aria-label="A 组 KWN 粒群投影"></canvas></div>
+     <div class="kx-read" id="fRead"></div>
+     <div class="kx-lens"><div class="kx-lab"><b id="fLabel1"></b><span id="fCount1"></span></div><canvas id="fView1" role="img" aria-label="B 组 KWN 粒群投影"></canvas></div>
+    </div>
+    <div class="kx-legend"><span><i class="f-rod"></i> η 相　<i class="f-ball"></i> μ 相　·　100 × 100 × 10 nm 投影</span><span>粒径按等体积球折算，强度按两相合计</span></div>
+    <div class="transport kx-player"><button id="fPlay">▶ 播放</button><button id="fStart">↺ 重播</button><input type="range" min="0" max="120" value="120" id="fTime" aria-label="锻轧钢保温时刻"><select id="fSpeed" aria-label="动画速度"><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="2">2.0×</option><option value="4">4.0×</option></select><label class="auto"><input type="checkbox" id="fAuto">调参后播放</label></div>
+   </div>
+   <div id="fResult" class="kx-status" aria-live="polite"></div>
+   <div class="f-split">
+    <div class="panel compact"><div class="row"><h2>粒径分布</h2><span class="small" id="fAt"></span></div><div id="fBars" class="plot"></div><div class="small">横轴为等效直径。纵轴为每个直径区间的数密度，单位 10²³ m⁻³。</div></div>
+    <div class="panel compact"><div class="row"><h2>时效曲线</h2><select id="fCurve" aria-label="锻轧钢曲线指标"></select></div><div id="fLine" class="plot"></div><div class="small legend" id="fKeys"></div></div>
+   </div>
+   <div class="row f-actions"><button class="link" id="fSeries">导出时效数据 ↓</button><button class="link" id="fPSD">导出当前粒径分布 ↓</button><button class="link" id="fStress">检查参数敏感性</button><button class="link" id="fConverge">步长减半复算</button></div>
+   <div id="fConv" class="small" hidden></div>
+   <article class="panel compact" id="fStressReport" hidden>
+    <div class="row"><h2>哪些假设影响降钴估算</h2><button id="fDismiss" class="link">收起</button></div>
+    <p id="fStressText"></p><div id="fStressTable"></div>
+    <p>分别调整一个参数，其他输入和强度标尺保持不变。只显示落在允许范围内的组合。差值为 B 减 A，按未取整数值计算。此处用于辨认敏感参数，不能解释成误差范围或置信区间。</p>
+   </article>
+  </div>
+ </div>
+ <article class="panel compact kx-after" id="fState">
+  <div class="row"><h2>基体与析出相</h2><span id="fNow" class="tag"></span></div>
+  <div id="fNumbers"></div><p id="fBalance"></p><p id="fDiag"></p>
+  <p>正驱动力有利于析出。颗粒大于临界半径时趋于长大，小于临界半径时可能回溶。平均直径 D₁₀ 按颗数加权，D₃₀ 由总体积和总颗数折算。临界半径无正解时显示横线。</p>
+ </article>
+ <article class="panel compact kx-after" id="fVerification">
+  <div class="row"><h2>实测对照与误差</h2><span class="tag">固定文献工况</span></div>
+  <p>下表始终使用内置参数，与上面的调参结果分开。偏差为计算减实测，单位 MPa。锻板定标只用固溶态和 482.2 ℃ × 3 h 两点，其余为开发时查看过的对照，未做盲测。</p>
+  <div id="fTests"></div>
+  <p><a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/api/citations/19780008207/downloads/19780008207.pdf#page=31">Psioda 与 Low，表 I、III ↗</a>　VIM＋VAR 后压锻、锤锻，约 815 ℃ 固溶空冷。537.8 ℃ × 3 h 的实测奥氏体约 4.2 vol%，本计算未包含逆转奥氏体。</p>
+  <p><a target="_blank" rel="noopener" href="https://www.scielo.br/j/mr/a/K4sBsJyjnyDMRcgFSR9mxKx/?format=pdf&amp;lang=en#page=5">Lima Filho 等，表 1、2 ↗</a>　异炉真空双熔热锻、热轧板，820 ℃ × 1 h 水冷后时效。实测屈服 2052 ± 28.8，抗拉 2067 ± 31.6 MPa。三组对照都没有控制其余成分仅改变 Co。</p>
+  <details><summary>热轧棒的硬度、数密度及另一种钢的粒径对照</summary>
+   <p><a target="_blank" rel="noopener" href="https://www.mdpi.com/1996-1944/10/1/8">Jägle 等，图 1、表 1 和 3 ↗</a>　真空双熔 V720 热轧棒，820 ℃ × 0.5 h 快速空冷，480 ℃ 时效。富 Ti 相的实测组成含 Mo、Fe、Co，与纯 Ni₃Ti 端元有差别。硬度为图读近似值，0 与 480 min 确定标尺，中间点用于检查硬化过程。</p>
+   <p id="fHvText"></p><div id="fHard"></div>
+   <p><a target="_blank" rel="noopener" href="https://doi.org/10.1051/jphyscol:1989869">Sha 等，图 4 ↗</a>　商业 C300 钢，Ni 18.5%、Co 9%、Mo 4.8%、Ti 0.6%、Al 0.1%，816 ℃ 水冷后在 510 ℃ 时效。场离子显微镜的局部放大会使表观粒径偏大，冶炼路线未确认，仅比较 μ 相的尺寸量级。</p><div id="fFIM"></div>
+  </details>
+ </article>
+ <article class="panel compact kx-after" id="fMethod">
+  <div class="row"><h2>计算依据与适用范围</h2><button class="link" id="fDatabase">导出数据库子集 ↓</button></div>
+  <p>适用起点为真空感应熔炼（VIM）、真空自耗重熔（VAR）、热锻或热轧、约 815–820 ℃ 充分固溶冷却后的过饱和马氏体。假定初始无析出物。未计算熔炼、偏析、锻轧变形、固溶残留、升温过程或冷作强化，不能用来确定验收值。</p>
+  <details open><summary>CALPHAD · 过饱和基体与化学驱动力</summary>
+   <p><a target="_blank" rel="noopener" href="https://www.matcalc.at/index.php/databases/open-databases">TU Wien MatCalc 开放钢库 ↗</a>　E. Povoden-Karadeniz、A. Jacob。mc_fe 2.062 热力学库及 2.016 扩散库经裁剪、单位换算和离散化。衍生数据按 <a target="_blank" rel="noopener" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>、单项内容按 <a target="_blank" rel="noopener" href="https://opendatacommons.org/licenses/dbcl/1-0/">DbCL 1.0</a> 提供。上方可下载完整衍生数据与原始文件校验值。</p>
+   <p>先将质量分数换算为摩尔量，再按守恒关系逐步更新基体。用单一 BCC_A2 近似马氏体，保留六元素理想混合、二元和三元相互作用与磁性项。对固定化学计量端元计算 ΔG = Σ zᵢ μᵢᵅ − Gᵝ，按每摩尔原子计。400–550 ℃ 每 5 K 一组系数，区间内线性插值。未做多相全平衡、析出相成分优化或多组元界面局部平衡求解。</p>
+   <p id="fCheck"></p><div id="fThermo"></div>
+  </details>
+  <details><summary>KWN · 形核、长大、溶解和质量守恒</summary>
+   <p>按<a target="_blank" rel="noopener" href="https://kawin.org/docs/04-precipitation/kwnmodel/">移动粒径组 KWN 方法 ↗</a> 在每个时步加入新粒群。球形临界半径 r* = 2γVₘ / ΔG，形核能垒 ΔG* = 4πγr*²/3。用 J = (N₀ − N) Z β* exp(−ΔG*/kT − τ/t) 估计形核率。Vₘ 统一取 7.15×10⁻⁶ m³/mol，位错位点数按 ρ/b 估算，b = 0.249 nm。默认界面能和位点密度均为有效参数。</p>
+   <p>各组按 d(r²)/dt = 2D (x − xᵣ)/(z − x) 更新。界面浓度 xᵣ 由局部驱动力、曲率和理想稀溶质近似求得，最大取析出相中该元素摩尔分数 z。η 用 Ti 浓度及 Ni、Ti 中较慢的扩散率，μ 用 Mo。对基体浓度做隐式修正，半径小于 0.15 nm 的粒群回溶。形核、长大与回溶共同产生粗化，不预设分布形状。输出时合并至 0.1 nm 区间并保持总颗数和总体积。</p>
+   <p>采用扩散库的稀释极限 D₀、Q。参考<a target="_blank" rel="noopener" href="https://www.sciencedirect.com/science/article/pii/S0925838804012563">时效表观活化能 ↗</a>，以 482.2 ℃ 为基点，将有效温度斜率按 132/204 缩放。为近似 V720 早期硬化和 8 h 富 Ti 相数密度，η 扩散乘 2.8、有效位点乘 1.25，孕育时间取 0.1/(2β*Z²)。这些是经验调整，未完整求解多元迁移率矩阵。</p>
+   <p>动画放慢时效初段，按非等间隔的 121 个时刻播放，曲线横轴为线性时间。画面按各相数密度和粒径分位投影，η 相画成等体积长径比 4.5 的棒，μ 相画成等体积球。位置和方向为示意，颗粒中心数按 10⁻²² m³ 折算取整，超过 600 颗时抽样。单幅画面不代表显微照片或独立颗粒轨迹。</p>
+  </details>
+  <details><summary>力学性能 · 从粒径分布到屈服与抗拉估计</summary>
+   <p>每相采用位错切过与绕过阻力的较小值。阻力平方取 Σ fⱼdⱼ/dc 和 Σ fⱼ[ln(1 + dⱼ/0.498) dc / (dⱼ ln(1 + dc/0.498))]² 中较小者，直径单位 nm。η、μ 的假定交叉直径为 7、12 nm，两相阻力平方按 1 和 0.7 加权后开方。此简化关系用于时效强化的相对变化。</p>
+   <p>归一化强化量 s = 当前阻力 / 定标时效阻力。屈服强度由固溶值加 s 倍时效增量，抗拉强度用屈服值加按 s 对数插值的抗拉与屈服之差。两者共用同一强化量。Co 通过基体自由能与质量平衡影响析出，未单独计算固溶强化、逆转奥氏体、晶粒和损伤。没有适用于 5% 与 10% Co 差值的精度保证。</p>
+  </details>
+ </article>
+</section>
+
  <section id="precip" hidden>
  <div class="heading"><div><div class="eyebrow">18Ni300　/　增材钢直接时效</div><h1>析出相演变与强度对比</h1></div><button class="link" id="jumpMethod">查看计算依据和检验误差 ↓</button></div>
  <div class="kx-layout">
@@ -407,7 +556,8 @@ input.coMove{padding:0;margin:8px 0 0;width:100%;background:transparent;accent-c
     <hr><div class="row"><h3>共同试验条件</h3><span class="subtag">用于匹配实测</span></div>
     <div class="fields" id="processFields"></div>
     <p class="small">Ni、Al 和热处理条件用于筛选你的试验记录。成分公式只使用 Co、Mo、Ti。</p>
-    <button class="primary" id="kFeed">按本页钴含量与时效做析出仿真 →</button>
+    <button class="primary" id="fFeed">带入成分与时效做锻轧钢仿真 →</button>
+    <button class="link" id="kFeed" style="margin-top:10px">带入钴含量与时效做增材钢仿真 →</button>
     <button class="link" data-page="lab" style="margin-top:12px">录入同条件试验 <span>→</span></button>
    </aside>
    <div class="stack">
@@ -475,10 +625,11 @@ input.coMove{padding:0;margin:8px 0 0;width:100%;background:transparent;accent-c
   </div>
  </section>
  <section id="refs" hidden>
-  <div class="heading"><div><div class="eyebrow">04　/　模型依据</div><h1>数据来源与计算边界</h1></div><span class="headnote">18Ni 试验台　/　v0.3.0</span></div>
+  <div class="heading"><div><div class="eyebrow">04　/　模型依据</div><h1>数据来源与计算边界</h1></div><span class="headnote">18Ni 试验台　/　v0.4.0</span></div>
   <div class="stack">
    <article class="panel compact"><h2>动画怎样对应你的操作</h2>
-    <p><button class="link" data-page="precip">析出仿真页</button>使用增材钢参考数据。请在该页底部查看微观测点、迁移假设及留点检验。下文说明其余模块。</p>
+    <p><button class="link" data-page="forge">锻轧钢页</button>底部提供 CALPHAD + KWN 的计算依据、验证和数据库下载。</p>
+    <p><button class="link" data-page="precip">增材钢页</button>使用增材钢参考数据。请在该页底部查看微观测点、迁移假设及留点检验。下文说明其余模块。</p>
     <p>改成分会重新对比两根试样。加载共用一把应力标尺，试样各自在公式估算的屈服值处停止。夹具位移仅为演示，不能据此读取应变。切换到热处理炉可以查看固溶、转运冷却、时效和出炉。步长按演示需要压缩，画面不用于判断实际温度场或冷却速度。</p>
     <p>时效页使用固定的 8.63% Co 参考钢。从约 30 HRC 的固溶态直接切换到 0.16 h，再沿对数时间推进。每帧按同一硬度模型求值。板条与析出相为定性示意，未计算粒径、数量或真实相分数。可点击任一阶段暂停查看、拖动时间轴或调整倍速。</p>
    </article>
@@ -512,7 +663,7 @@ input.coMove{padding:0;margin:8px 0 0;width:100%;background:transparent;accent-c
    </article>
   </div>
  </section>
- <footer><span>18Ni 试验台　v0.3.0</span><span id="status">本地离线运行　·　项目需手动保存</span></footer>
+ <footer><span>18Ni 试验台　v0.4.0</span><span id="status">本地离线运行　·　项目需手动保存</span></footer>
  </main><div id="toast" role="status" hidden></div>
  <button id="focusMotion" hidden>↑ 查看动画</button>
  <div id="sim" class="sim" hidden aria-label="操作联动动画">
@@ -857,6 +1008,418 @@ function makeKineticRun(options){
  return {params,pa,pb,refU,at,pair};
 }
 
+
+// Modified MatCalc database subset. ODbL v1.0 / DbCL v1.0.
+const mcSteel={"source":"MatCalc TU Wien, E. Povoden-Karadeniz & A. Jacob. Derived 6-element subset of mc_fe 2.062 / dilute BCC diffusion from 2.016.","url":"https://www.matcalc.at/index.php/databases/open-databases","license":"https://opendatacommons.org/licenses/odbl/1-0/","contents":"https://opendatacommons.org/licenses/dbcl/1-0/","sha256":{"mc_fe_v2062.tdb":"aa02077eac3f602dd7479cbeafb09b450e282716752b3ae2b1fc3a57d9c64865","mc_fe_v2016.ddb":"92c3f6b9652a8c1d163bdf7c92cd694d6e9932b1e15022a98535176cbacab7ad"},"elements":["AL","CO","FE","MO","NI","TI"],"masses":[26.98154,58.933,55.847,95.94,58.69,47.88],"basis":"T=400..550 degC every 5 K. 1 value constant, 2 linear endpoints. J/mol atoms vs nonmagnetic BCC. f=0.4. BCC rows [term,element indexes,order,values]. D0 in m2/s, Q in J/mol.","rows":[["L",[0,2],0,[-101426.73928,-96628.41928]],["L",[0,2],1,[3089.2]],["L",[0,3],0,[-58171.25,-54421.25]],["L",[0,4],0,[-179456.346802,-173800.308802]],["L",[0,5],0,[-106003.25285,-100009.10285]],["L",[0,5],1,[4890.0]],["L",[0,5],2,[400.0]],["L",[1,2],0,[-10971.69441835,-10922.3092024,-10873.59684187,-10825.55094434,-10778.16524196,-10731.4335878,-10685.34995242,-10639.90842053,-10595.10318775,-10550.92855756,-10507.37893829,-10464.44884025,-10422.13287297,-10380.42574251,-10339.32224891,-10298.81728364,-10258.90582729,-10219.58294715,-10180.84379506,-10142.68360516,-10105.09769187,-10068.08144781,-10031.63034188,-9995.73991736,-9960.40579007,-9925.6236466,-9891.3892426,-9857.69840112,-9824.547011,-9791.9310253,-9759.84645984]],["L",[1,2],2,[3626.03088242,3619.10585932,3612.28220523,3605.55771053,3598.93022939,3592.39767743,3585.95802958,3579.60931794,3573.34962981,3567.17710576,3561.08993777,3555.08636751,3549.16468458,3543.32322495,3537.56036937,3531.87454187,3526.26420833,3520.72787509,3515.26408766,3509.87142941,3504.54852034,3499.29401594,3494.10660601,3488.98501364,3483.92799407,3478.93433377,3474.00284941,3469.13238693,3464.3218207,3459.57005256,3454.87601106]],["L",[1,3],0,[10113.92055,11253.47055]],["L",[1,3],1,[-19208.67]],["L",[1,4],0,[2000.0]],["L",[2,3],0,[30664.73585,29293.58585]],["L",[2,3],1,[-4215.1106,-5073.7106]],["L",[2,4],0,[-1823.149069,-2016.238069]],["L",[2,4],1,[1634.25,884.25]],["L",[2,5],0,[-51356.775,-49631.775]],["L",[2,5],1,[-1122.85,-972.85]],["L",[2,5],2,[7958.025,8483.025]],["L",[3,4],0,[46422.0]],["L",[3,5],0,[-3400.20181,-4911.81181]],["L",[3,5],1,[-35083.022,-30265.022]],["L",[3,5],2,[-15172.4]],["L",[4,5],0,[-89273.8072,-87457.0072]],["L",[4,5],1,[-32315.0]],["L",[0,2,4],0,[-87812.9,-82712.9]],["L",[0,2,4],1,[-27740.465,-27905.465]],["L",[0,2,4],2,[-132472.95,-116422.95]],["L",[1,2,3],0,[-4330.65,-11980.65]],["L",[1,2,3],1,[-4330.65,-11980.65]],["L",[1,2,3],2,[-4330.65,-11980.65]],["L",[2,3,4],0,[-35743.0]],["L",[2,4,5],0,[-70000.0]],["TC",[1],0,[1450.0]],["BMAGN",[1],0,[1.35]],["TC",[2],0,[1043.0]],["BMAGN",[2],0,[2.22]],["TC",[4],0,[575.0]],["BMAGN",[4],0,[0.85]],["TC",[0,2],1,[504.0]],["TC",[1,2],0,[590.0]],["BMAGN",[1,2],0,[1.406]],["BMAGN",[1,2],1,[-0.6617]],["TC",[1,4],0,[556.0]],["TC",[1,4],1,[-288.0]],["BMAGN",[1,4],0,[0.474]],["TC",[1,3],0,[-3700.0]],["BMAGN",[1,3],0,[-3.445]],["TC",[1,2,3],0,[1e-08]],["BMAGN",[1,2,3],0,[1e-08]],["TC",[2,3],0,[335.0]],["TC",[2,3],1,[526.0]],["TC",[4,5],0,[-575.0]],["BMAGN",[4,5],0,[-0.85]]],"phases":["ETA,NI:TI","MU_PHASE,FE:MO:MO","LAVES_PHASE,FE:MO"],"formation":[[-40218.93633244,-40160.02618257,-40101.14043875,-40042.27919266,-39983.44253281,-39924.63054458,-39865.84331034,-39807.08090952,-39748.3434187,-39689.63091168,-39630.94345959,-39572.28113091,-39513.64399159,-39455.03210509,-39396.44553246,-39337.88433239,-39279.3485613,-39220.83827336,-39162.35352059,-39103.89435288,-39045.46081806,-38987.05296195,-38928.67082842,-38870.31445942,-38811.98389504,-38753.67917355,-38695.40033146,-38637.14740352,-38578.92042282,-38520.71942079,-38462.54442724],[-4238.27151303,-4239.18087569,-4240.09583573,-4241.01622607,-4241.94188204,-4242.87264139,-4243.80834413,-4244.74883261,-4245.69395136,-4246.64354711,-4247.59746873,-4248.55556715,-4249.51769539,-4250.48370843,-4251.45346326,-4252.42681876,-4253.40363572,-4254.38377675,-4255.36710629,-4256.35349057,-4257.34279754,-4258.33489686,-4259.32965987,-4260.32695956,-4261.32667052,-4262.32866892,-4263.3328325,-4264.33904049,-4265.34717365,-4266.35711419,-4267.36874575],[-4405.61933518,-4403.93997466,-4402.26754424,-4400.60183703,-4398.9426492,-4397.28977981,-4395.64303083,-4394.00220704,-4392.36711597,-4390.73756785,-4389.11337557,-4387.49435457,-4385.88032286,-4384.27110092,-4382.66651166,-4381.06638037,-4379.4705347,-4377.87880454,-4376.29102208,-4374.70702166,-4373.12663981,-4371.54971516,-4369.97608841,-4368.40560231,-4366.83810159,-4365.27343295,-4363.711445,-4362.15198823,-4360.594915,-4359.04007947,-4357.4873376]],"arrhenius":{"NI":[1.8e-05,204000],"TI":[0.000276,218000],"MO":[6.9e-05,218000]},"pyCheck":[[400,5,12800.17107,5928.72043,4342.4153],[400,8.63,13706.92745,6292.95677,4462.13962],[400,10,14050.47459,6418.41625,4493.8295],[482.2,5,10293.74251,4550.74166,3421.34059],[482.2,8.63,11212.94132,4842.42709,3482.38523],[482.2,10,11560.27984,4944.03086,3494.71254],[537.8,5,8495.19014,3549.46474,2739.28551],[537.8,8.63,9435.86013,3787.59724,2757.03345],[537.8,10,9790.11482,3871.85185,2755.27528],[550,5,8086.4806,3320.53255,2581.83097],[550,8.63,9033.74098,3546.38699,2589.65081],[550,10,9390.1245,3626.70193,2584.69359]]};
+
+const forgeChem={
+ plate:{ni:18.53,mo:4.77,ti:.65,al:.12,co:8.63},
+ bar:{ni:18.3,mo:5.03,ti:.68,al:.077,co:8.74},
+ rolled:{ni:18.4,mo:5.04,ti:.76,al:.10,co:9.35},
+ c300:{ni:18.8,mo:4.75,ti:.75,al:.12,co:8.5}
+};
+const forgeR=8.3145;
+const forgeZ=[[0,0,0,0,.75,.25],[0,0,7/13,6/13,0,0],[0,0,2/3,1/3,0,0]];
+function forgeMoles({ni,mo,ti,al,co}){
+ const atoms=[al,co,100-ni-mo-ti-al-co,mo,ni,ti].map((w,i)=>w/mcSteel.masses[i]);
+ if(!atoms.every(x=>Number.isFinite(x)&&x>0))throw Error('成分无效');
+ const total=atoms.reduce((s,x)=>s+x);
+ return atoms.map(q=>q/total);
+}
+// Work per mole of atoms. The pure nonmagnetic BCC reference terms cancel
+// exactly against the reference subtracted from the stoichiometric endmembers.
+function makeCalphad(temp){
+ if(!Number.isFinite(temp)||temp<400||temp>550)throw Error('数据库子集覆盖 400–550 ℃');
+ const T=temp+273.15,RT=T*forgeR,s=(temp-400)/150;
+ function interp(values){
+   if(values.length===1)return values[0];
+   const u=s*(values.length-1),i=Math.min(values.length-2,Math.floor(u));
+   return values[i]+(u-i)*(values[i+1]-values[i]);
+ }
+ const form=mcSteel.formation.map(interp);
+ const params=mcSteel.rows.map(([label,e,order,y])=>{
+    const copies=e.length===3?mcSteel.rows.filter(r=>r[0]===label&&String(e)===String(r[1])).length:1;
+    return {i:e[0],j:e[1],k:e[2],p:e[order],order,ternary:copies>1,term:label==='TC'?1:label==='BMAGN'?2:0,v:interp(y)};
+ });
+ const D=Object.fromEntries(Object.entries(mcSteel.arrhenius).map(([k,[d,q]])=>[k,d*Math.exp(-q/RT)]));
+ const A=518/1125+(11692/15975)*1.5;
+ function excess(x){
+   let g=0,tc=0,b=0;
+   for(let a=0;a<params.length;a++){
+     const r=params[a],u=x[r.i];let y=r.v*u;
+     if(r.j!==undefined){
+       const v=x[r.j];y*=v;
+       if(r.k!==undefined){
+         y*=x[r.k];
+         if(r.ternary)y*=x[r.p]+(1-u-v-x[r.k])/3;
+       }else if(r.order)y*=r.order===1?u-v:(u-v)*(u-v);
+     }
+     if(!r.term)g+=y;else if(r.term===1)tc+=y;else b+=y;
+   }
+   // Inden-Hillert-Jarl magnetic contribution, BCC p = 0.4.
+   const t=T/(Math.abs(tc)+1e-9);
+   const f=t<1?1-(79/(56*t)+474/497*1.5*(t**3/6+t**9/135+t**15/600))/A:
+    -(t**-5/10+t**-15/315+t**-25/1500)/A;
+   return g+RT*Math.log1p(Math.abs(b))*f;
+ }
+ // dG/ds at x + s*(z-x). Separate the ideal term for dilute Ti.
+ const plus=new Float64Array(6),minus=new Float64Array(6);
+ function driving(x,includeLaves=false){
+   const base=excess(x),res=[],step=1e-5;
+   for(let k=0;k<(includeLaves?3:2);k++){
+     const z=forgeZ[k];let ideal=0;
+     for(let j=0;j<6;j++){
+       if(z[j])ideal+=z[j]*Math.log(Math.max(x[j],1e-30));
+       const d=step*(z[j]-x[j]);plus[j]=x[j]+d;minus[j]=x[j]-d;
+     }
+     res.push(base+(excess(plus)-excess(minus))/(2*step)+RT*ideal-form[k]);
+   }
+   return res;
+ }
+ return {driving,D,RT,T};
+}
+function thermodynamicCheck(){
+ return mcSteel.pyCheck.map(([temp,co,...ref])=>{
+   const calc=makeCalphad(temp).driving(forgeMoles({...forgeChem.plate,co}),true);
+   return {temp,co,ref,calc,error:Math.max(...ref.map((x,i)=>Math.abs(x-calc[i])))};
+ });
+}
+
+// KWN in moving size classes. Length nm, time s. Internally N is in 10^23/m³.
+// Sphere-equivalent volume, equal atomic volumes for mass balance.
+const forgeDefaults={a:10,b:5,ni:18.53,mo:4.77,ti:.65,al:.12,temp:482.2,h:3,
+ gTi:.20,gMo:.14,rho:1,transport:1};
+const forgeRange={a:[5,10],b:[5,10],ni:[17,19],mo:[4,5.5],ti:[.35,.90],al:[.02,.2],temp:[425,540],h:[.05,24],
+ gTi:[.16,.25],gMo:[.10,.18],rho:[.3,3],transport:[.2,3]};
+function validForge(o){
+ if(!o||Object.entries(forgeRange).some(([k,[a,b]])=>!Number.isFinite(o[k])||o[k]<a||o[k]>b))throw Error('请检查锻轧钢仿真参数范围。');
+ return Object.fromEntries(Object.keys(forgeRange).map(k=>[k,o[k]]));
+}
+const kwVm=7.15e-6,kwKB=1.380649e-23,kwAtom=kwVm/6.02214076e23,kwV=4*Math.PI/3*1e-4;
+const forgeFit={act:132/204,mTi:2.8,mMo:1,nTi:1.25,nMo:1,tau:.1};
+// Diffusion-controlled CNT with an effective heterogeneous site population.
+// Mole-fraction solubility from the local tangent, one rate-controlling species.
+// Same composition applies to all size classes in a population.
+function kwPhase(db,kind,o,fit){
+ const ti=!kind,gamma=ti?o.gTi:o.gMo,element=ti?5:3,z=forgeZ[kind][element];
+ const kT=kwKB*db.T,cap=2*gamma*kwVm*1e9;
+ const transport=fit.act===1?1:Math.exp((1-fit.act)*(ti?204000:218000)*(1/db.RT-1/(8.3145*755.35)));
+ const D=(ti?Math.min(db.D.NI,db.D.TI)*fit.mTi:db.D.MO*fit.mMo)*o.transport*transport;
+ const sites=o.rho*1e15/2.49e-10*1e-23*(ti?fit.nTi:fit.nMo);
+ const sizes=[]; let vol=0,n=0,flux=0;
+ function birth(x,dg,time){
+   if(dg<=0||n>=sites)return 0;
+   const rc=cap/dg,r=rc*1e-9,barrier=4*Math.PI*gamma*r*r/(3*kT);
+   if(barrier>100)return 0;
+   const Z=kwAtom*Math.sqrt(gamma/kT)/(2*Math.PI*r*r);
+   const beta=4*Math.PI*r*r*D*x/(2.87e-10)**4;
+   const tau=fit.tau/(2*beta*Z*Z);
+   return Z*beta*Math.exp(-barrier-tau/time);
+ }
+ // Backward correction for the shared solute level prevents negative matrix
+ // composition when many cohorts approach saturation simultaneously.
+ function step(matrix,dg,time,dt,other){
+   const x=matrix[element],J=birth(x,dg,time+dt*.5);
+   let born=J>0?(sites-n)*(-Math.expm1(-dt*J)):0;
+   const limit=x*(1-other-vol)+z*vol;
+   if(born>1e-12){
+     const r=cap/dg+1e9*Math.sqrt(kT/(8*Math.PI*gamma));
+     born=Math.max(0,Math.min(born,.5*(limit/z-vol)/(kwV*r**3)));
+     if(born>1e-12)sizes.push({r,n:born,b:0});
+   }
+   flux=born/dt;
+   if(!sizes.length)return;
+   const scale=2e18*D*dt/(z-x),rt=z*db.RT;
+   let f0=0,df0=0;
+   for(const a of sizes){
+     const xe=Math.min(z,x*Math.exp(Math.min(40,(cap/a.r-dg)/rt)));
+     a.b=a.r*a.r-scale*xe;
+     const r=Math.sqrt(Math.max(0,a.b+scale*x));
+     f0+=kwV*a.n*r*r*r;df0+=1.5*kwV*a.n*r*scale;
+   }
+   let m=x-((z-x)*f0+x*(1-other)-limit)/(1-other-f0+(z-x)*df0);
+   let low=0,high=limit/(1-other);
+   for(let iter=0;iter<22;iter++){
+     m=Math.max(low,Math.min(high,m));
+     let v=0,der=0;
+     for(const a of sizes){
+       const r=Math.sqrt(Math.max(0,a.b+scale*m));
+       v+=kwV*a.n*r*r*r;der+=1.5*kwV*a.n*r*scale;
+     }
+     const err=(z-m)*v+m*(1-other)-limit;
+     if(Math.abs(err)<1e-12)break;
+     if(err>0)high=m;else low=m;
+     const pred=m-err/(1-other-v+(z-m)*der);
+     m=pred>low&&pred<high?pred:.5*(low+high);
+   }
+   vol=0;n=0;let i=0;
+   for(const a of sizes){
+     const r=Math.sqrt(Math.max(0,a.b+scale*m));
+     if(r<.15)continue;
+     a.r=r;vol+=kwV*a.n*r*r*r;n+=a.n;sizes[i++]=a;
+   }
+   sizes.length=i;
+   if(vol>limit/z+1e-9)throw Error('溶质平衡未收敛，请缩小时间步。');
+ }
+ function read(dg){
+   const grouped=new Map();
+   for(const a of sizes){
+     const k=Math.floor(2*a.r/.1);
+     if(!grouped.has(k))grouped.set(k,{n:0,m3:0});
+     const b=grouped.get(k);b.n+=a.n;b.m3+=a.n*(2*a.r)**3;
+   }
+   // Snapshots only. Preserve count and volume; never feed bins back to the solver.
+   const bins=Array.from(grouped.values(),b=>({d:Math.cbrt(b.m3/b.n),n:b.n*1e23})).sort((a,b)=>a.d-b.d);
+   return {...kwStats(bins),bins,dg,rc:dg>0?cap/dg:null,flux:flux*1e23,D,sites:sites*1e23};
+ }
+ return {step,read,get f(){return vol}};
+}
+function kwStats(bins){
+ let n=0,m3=0,m1=0,cut=0,loop=0;
+ for(const {n:w,d} of bins){
+   n+=w;m1+=w*d;m3+=w*d**3;
+   const f=w*Math.PI/6*(d*1e-9)**3;
+   cut+=f*d;
+   loop+=f*(Math.log1p(d/.498)/d)**2;
+ }
+ return {n,d:n?Math.cbrt(m3/n):0,meanD:n?m1/n:0,f:Math.PI/6*m3*1e-27,cut,loop};
+}
+function runForge(p,co,times,refine=1,fit=forgeFit){
+ const db=makeCalphad(p.temp),initial=forgeMoles({...p,co});
+ const phases=[0,1].map(k=>kwPhase(db,k,p,fit));
+ const x=initial.slice();
+ function balance(){
+   const fa=phases[0].f,fb=phases[1].f;
+   for(let i=0;i<6;i++){
+     x[i]=(initial[i]-fa*forgeZ[0][i]-fb*forgeZ[1][i])/(1-fa-fb);
+     if(!(x[i]>=0))throw Error('基体溶质不足');
+   }
+ }
+ let t=0,steps=0;
+ return times.map(h=>{
+   if(!(h>=0&&h<=24&&h*3600>=t))throw Error('时刻须在 0–24 h 之间按升序排列');
+   const target=h*3600;
+   while(t<target){
+     const dt=Math.min(target-t,(t+8)*.012/refine);
+     const g=db.driving(x);
+     phases[0].step(x,g[0],t,dt,phases[1].f);
+     balance();
+     phases[1].step(x,g[1],t,dt,phases[0].f);
+     balance();steps++;t+=dt;
+   }
+   const g=db.driving(x,true),parts=phases.map((p,k)=>p.read(g[k]));
+   const total=kwStats(parts.flatMap(y=>y.bins));
+   return {h,steps,x:x.slice(),parts,total,laves:g[2]};
+ });
+}
+
+// V720 conventional bar: approximate digitization of Fig 1, HV10. Times in minutes.
+const v720Curve=[[0,310],[5,401],[10,462],[20,485],[40,511],[60,533],[120,552],[180,560],[300,575],[480,589]];
+const plateAnchors={co:8.63,temp:482.2,h:3,y0:104.1*KSI,u0:145.2*KSI,y1:268.8*KSI,u1:278.9*KSI};
+function validAnchor(a){
+ if(a===null||a===undefined)return null;
+ const keys=Object.keys(plateAnchors);
+ if(!keys.every(k=>Number.isFinite(a[k]))||a.co<5||a.co>10||a.h<.05||a.h>24||a.temp<425||a.temp>540||
+   a.y0<200||a.u0<=a.y0||a.y1<=a.y0||a.u1<=a.u0||a.u1<=a.y1||a.u1>4000)throw Error('校准输入无效，须满足抗拉高于屈服，时效后两项均提高。');
+ return Object.fromEntries(keys.map(k=>[k,a[k]]));
+}
+// Two normalized obstacle laws. 7/12 nm and 0.7 are effective assumptions.
+// No independent UTS mechanism: log-interpolate the tensile reserve versus score.
+function forgeScore(row){
+ return Math.sqrt(row.parts.reduce((sum,{cut,loop},i)=>{
+   const dc=i?12:7;
+   return sum+(i?.7:1)*Math.min(cut/dc,loop*(dc/Math.log1p(dc/.498))**2);
+ },0));
+}
+function forgeTimes(h){return Array.from({length:121},(_,i)=>h*(i/120)**1.55)}
+let plateScale;
+function makeForgeScale(p,anchor=null){
+ if(!anchor&&plateScale)return plateScale;
+ const a=validAnchor(anchor)||plateAnchors;
+ const input=anchor?{...p,temp:a.temp}:{...forgeDefaults,temp:a.temp};
+ const scale=forgeScore(runForge(input,a.co,forgeTimes(a.h)).at(-1));
+ if(scale<.05)throw Error('校准点强化量过小，请换用接近充分时效的实测点。');
+ const fn=row=>{
+   const level=forgeScore(row)/scale;
+   const ys=a.y0+(a.y1-a.y0)*level;
+   const uts=ys+(a.u0-a.y0)*((a.u1-a.y1)/(a.u0-a.y0))**level;
+   return {...row,level,ys,uts};
+ };
+ if(!anchor)plateScale=fn;
+ return fn;
+}
+function runForgePair(options,anchor=null,refine=1){
+ const p=validForge(options),map=makeForgeScale(p,anchor),times=forgeTimes(p.h);
+ return [p.a,p.b].map(co=>runForge(p,co,times,refine).map(map));
+}
+function forgeValidation(){
+ const ref=makeForgeScale(forgeDefaults);
+ const tensile=[
+   ['锻板 · 固溶态','plate',482.2,0,plateAnchors.y0,plateAnchors.u0,true],
+   ['锻板 · 定标','plate',482.2,3,plateAnchors.y1,plateAnchors.u1,true],
+   ['锻板 · 同炉对照','plate',426.7,3,225.1*KSI,239.1*KSI,false],
+   ['锻板 · 同炉对照','plate',537.8,3,246.3*KSI,259.8*KSI,false],
+   ['热轧板 · 异炉对照','rolled',480,3,2052,2067,false]
+ ].map(([name,route,temp,h,ys,uts,anchor])=>{
+   const mat=forgeChem[route];
+   const calc=ref(runForge({...forgeDefaults,...mat,temp},mat.co,forgeTimes(h)).at(-1));
+   return {name,temp,h,ys,uts,anchor,calc};
+ });
+ const bar=forgeChem.bar;
+ const barAt=runForge({...forgeDefaults,...bar,temp:480},bar.co,v720Curve.map(([m])=>m/60));
+ const peak=forgeScore(barAt.at(-1));
+ const hv=v720Curve.map(([min,value],i)=>({min,value,pred:310+279*forgeScore(barAt[i])/peak,used:[0,5,20,60,180,480].includes(min)}));
+ const other=hv.filter(r=>!r.used);
+ return {tensile,hv,mae:other.reduce((s,r)=>s+Math.abs(r.pred-r.value),0)/other.length,bar:barAt.at(-1)};
+}
+// Sha et al., Fig. 4. Apparent FIM dimensions for scale only; no refit.
+function forgeFIM(){
+ const hrs=[.5,1,2,4,8],measured=[12.1,13.4,14.3,16.5,20.3];
+ return runForge({...forgeDefaults,temp:510,ni:18.5,mo:4.8,ti:.6,al:.1},9,hrs)
+   .map(({h,parts},i)=>[h,measured[i],parts[1].meanD]);
+}
+
+// A 100 × 100 × 10 nm slab. The particle count refers to centers in the
+// slab. Projection, overlaps and edge clipping do not measure phase fraction.
+function paintForge(canvas,groups,selected=-1){
+  const limit=600,side=100,aspect=4.5;
+  const bins=[0,1].map(k=>selected===-1||selected===k?
+    (groups[k]||[]).filter(b=>b.d>0&&Number.isFinite(b.d)&&b.n>0&&Number.isFinite(b.n)).sort((a,b)=>a.d-b.d):[]);
+  const totals=bins.map(set=>set.reduce((n,b)=>n+b.n,0));
+  const density=totals[0]+totals[1],count=Math.round(density*1e-22),shown=Math.min(limit,count);
+  const result={count,shown,sampled:count>shown};
+  const w=canvas.getBoundingClientRect().width;
+  if(!(w>0))return result;
+  const px=Math.min(1440,Math.max(1,Math.round(w*Math.min(2.5,window.devicePixelRatio||1))));
+  if(canvas.width!==px||canvas.height!==px)canvas.width=canvas.height=px;
+  const ctx=canvas.getContext('2d');
+  const field=paintForge.field||(paintForge.field=createForgeField(limit));
+  const eta=Math.round(shown*(density?totals[0]/density:0));
+  // Assign equal-probability strata to a stable low-discrepancy order of
+  // sites. Adding one center only shifts existing ranks by at most one.
+  for(let k=0;k<2;k++){
+    const size=k?shown-eta:eta,set=bins[k];
+    const order=field.sites[k];
+    let j=0,cumulative=set[0]?.n||0,rank=0;
+    for(const p of order){
+      if(p.index>=size){p.d=0;continue}
+      const t=(rank+.5)*totals[k]/size;
+      rank++;
+      while(j+1<set.length&&cumulative<t)cumulative+=set[++j].n;
+      p.d=set[j].d;
+    }
+  }
+  ctx.save();
+  ctx.setTransform(px/w,0,0,px/w,0,0);
+  ctx.drawImage(field.matrix,0,0,w,w);
+  const scale=w/side;
+  // Equate π d³/6 and π h² L/4, with L/h = 4.5. Rod axes lie
+  // in the projection plane. Angle variants and depth are illustrative.
+  const rodFactor=Math.cbrt(2/(3*aspect));
+  for(const p of field.depth){
+    if(!p.d)continue;
+    const d=p.d*scale;
+    ctx.globalAlpha=.59+.41*p.z;
+    if(p.phase){
+      ctx.drawImage(field.sphere,p.x*w-d/2,p.y*w-d/2,d,d);
+    }else{
+      const h=d*rodFactor,L=h*aspect;
+      ctx.save();ctx.translate(p.x*w,p.y*w);ctx.rotate(p.angle);
+      ctx.drawImage(field.rod,-L/2,-h/2,L,h);ctx.restore();
+    }
+  }
+  ctx.globalAlpha=1;
+  const x=Math.min(w*.06,15),y=w-Math.min(w*.07,16),len=20*scale;
+  const shade=ctx.createLinearGradient(0,y-21,0,w);
+  shade.addColorStop(0,'rgba(3,18,31,0)');shade.addColorStop(.77,'rgba(3,18,31,.83)');
+  ctx.fillStyle=shade;ctx.fillRect(0,y-21,w,w-y+21);
+  ctx.fillStyle='#f6fffe';ctx.fillRect(x,y-1,len,2);
+  ctx.fillRect(x,y-4,1.4,8);ctx.fillRect(x+len-1.4,y-4,1.4,8);
+  ctx.font='600 '+Math.min(12,Math.max(9,w*.041))+'px -apple-system,BlinkMacSystemFont,sans-serif';
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('20 nm',x+len+7,y);
+  ctx.restore();
+  return result;
+}
+
+function createForgeField(limit){
+  let state=0x18c03000;
+  const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+  const surface=(w,h=w)=>{
+    const el=document.createElement('canvas');el.width=w;el.height=h;return el;
+  };
+  const s=768,matrix=surface(s),g=matrix.getContext('2d');
+  // The laths belong to the background only. Their spacing is schematic.
+  function packet(vertices,angle,tint){
+    g.save();g.beginPath();
+    for(const [x,y] of vertices)g.lineTo(s*x,s*y);
+    g.closePath();g.clip();g.translate(s/2,s/2);g.rotate(angle);
+    g.fillStyle='#163547';g.fillRect(-560,-560,1120,1120);
+    for(let y=-560;y<560;){
+      const h=17+random()*55;
+      g.save();g.translate(0,y);g.rotate((random()-.5)*.049);
+      const grad=g.createLinearGradient(0,0,0,h);
+      grad.addColorStop(0,'#64818c');grad.addColorStop(.035,'#344f61');
+      grad.addColorStop(.36,'#203e50');grad.addColorStop(1,'#0b1c2d');
+      g.fillStyle=grad;g.fillRect(-580,0,1160,h+18);
+      g.fillStyle='rgba(4,17,26,'+random()*.38+')';g.fillRect(-580,0,1160,h+18);
+      for(let j=0;j<3*h;j++){
+        const x=random()*1150-620,t=random()*h,len=48+random()*310;
+        g.fillStyle=random()<.53?'rgba(151,212,225,.11)':'rgba(3,19,28,.41)';
+        g.beginPath();g.moveTo(x,t);g.lineTo(x+len*.25,t+random()*1.8);
+        g.lineTo(x+len,t+(random()-.5)*6);g.fill();
+      }
+      g.restore();y+=h*.88;
+    }
+    g.fillStyle=tint;g.fillRect(-560,-560,1120,1120);g.restore();
+  }
+  packet([[0,0],[1,0],[1,1],[0,1]],-.62,'rgba(2,24,34,.12)');
+  packet([[0,0],[.6,0],[.34,.1],[.23,.18],[0,.29]],.8,'rgba(6,38,53,.25)');
+  packet([[1,.21],[.88,.34],[.72,.61],[.48,1],[1,1]],.66,'rgba(5,20,38,.32)');
+  const shade=g.createRadialGradient(.43*s,.39*s,32,.5*s,.5*s,.7*s);
+  shade.addColorStop(0,'rgba(39,122,147,.05)');shade.addColorStop(1,'rgba(2,13,25,.62)');
+  g.fillStyle=shade;g.fillRect(0,0,s,s);
+  for(let i=0;i<27000;i++){
+    g.fillStyle=random()<.5?'rgba(180,231,237,.14)':'rgba(1,8,18,.36)';
+    g.fillRect(random()*s,random()*s,.55+random(),.55+random());
+  }
+  const sphere=surface(72),m=sphere.getContext('2d');
+  const light=m.createRadialGradient(23,19,1,36,36,36);
+  light.addColorStop(0,'#f3ffff');light.addColorStop(.24,'#aefcff');
+  light.addColorStop(.52,'#35d4ec');light.addColorStop(.86,'#087899');light.addColorStop(1,'#5ae6ff');
+  m.fillStyle=light;m.beginPath();m.arc(36,36,36,0,2*Math.PI);m.fill();
+  const rod=surface(216,48),r=rod.getContext('2d');
+  const side=r.createLinearGradient(0,0,0,48);
+  side.addColorStop(0,'#f9b94a');side.addColorStop(.22,'#fff9c1');
+  side.addColorStop(.5,'#ffbc42');side.addColorStop(.82,'#dd7318');side.addColorStop(1,'#8d4416');
+  r.fillStyle=side;r.beginPath();r.ellipse(8,24,8,24,0,0,2*Math.PI);r.fill();
+  r.fillRect(8,0,200,48);r.beginPath();r.ellipse(208,24,8,24,0,0,2*Math.PI);r.fill();
+  r.fillStyle='#ec8b29';r.beginPath();r.ellipse(208,24,6.5,21,0,0,2*Math.PI);r.fill();
+
+  const sites=[[],[]],depth=[];
+  for(let i=0;i<limit;i++){
+    let u=0;
+    for(let b=i+1,step=.5;b;b>>=1,step*=.5)u+=(b&1)*step;
+    for(let phase=0;phase<2;phase++){
+      let best=-1,p;
+      for(let test=0;test<4;test++){
+        const x=random(),y=random(),z=random();
+        let nearest=Infinity;
+        for(const q of depth){
+          nearest=Math.min(nearest,(x-q.x)**2+(y-q.y)**2+.01*(z-q.z)**2);
+          if(nearest<best)break;
+        }
+        if(nearest>best){best=nearest;p={index:i,x,y,z,phase,u}}
+      }
+      const angle=p.x+2*p.y<.58?.8:p.x+.66*p.y>1.14?.66:-.62;
+      p.angle=angle+(random()-.5)*.36+(random()<.32?1.16:0);
+      if(p.angle>Math.PI/2)p.angle-=Math.PI;
+      sites[phase].push(p);depth.push(p);
+    }
+  }
+  for(const list of sites)list.sort((a,b)=>a.u-b.u);
+  depth.sort((a,b)=>a.z-b.z);
+  return {matrix,sphere,rod,sites,depth};
+}
 
 // Fixed-depth projection. Only centers within the slab count. Particles can
 // overlap in projection or be clipped by the window, so area is NOT a phase assay.
@@ -1419,13 +1982,13 @@ function toast(s){txt('toast',s);$('toast').hidden=false;clearTimeout(timer);tim
 function changed(v=true){dirty=v;txt('status',v?'项目有改动　·　请手动保存':'本地离线运行　·　项目需手动保存')}
 function go(p){
  if(p==='lab'&&!config){toast('请先修正成分或工艺输入。');return}
- if(page==='precip')kineticPanel.pause();page=p;
+ if(page==='precip')kineticPanel.pause();if(page==='forge')forgePanel.pause();page=p;
  for(const s of all('main section'))s.hidden=s.id!==p;
  for(const b of all('nav button')){b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-pressed',b.dataset.page===p)}
  if(p==='compare') recalc();
  if(p==='age') ageView();
  if(p==='lab') { $('rH').value=config.h;$('rCo').value=config.a;labView() }
- motion.page();if(p==='precip')kineticPanel.render();window.scrollTo(0,0);
+ motion.page();if(p==='precip')kineticPanel.render();if(p==='forge')forgePanel.render();window.scrollTo(0,0);
 }
 all('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function plain(x,y,v,color='#576e7b',anchor='middle',weight=450,size=12){
@@ -1613,9 +2176,10 @@ $('save').onclick=()=>{
  if(!config){toast('先修正成分输入再保存。');return}
  if(!inRange(val('ageT'),[426.7,537.8])||!inRange(val('ageH'),[.16,234])){toast('请先修正时效曲线参数。');return}
  if(!kineticPanel.params){toast('请先修正析出仿真参数。');return}
- const file={schema:'lab18-1',config,rows,precip:kineticPanel.params,openPage:page==='precip'?'precip':'compare',age:[val('ageT'),val('ageH')]};
+ if(!forgePanel.params){toast('请先修正锻轧钢参数。');return}
+ const file={forge:forgePanel.params,forgeAnchor:forgePanel.anchor,schema:'lab18-1',config,rows,precip:kineticPanel.params,openPage:page==='forge'?'forge':page==='precip'?'precip':'compare',age:[val('ageT'),val('ageH')]};
  const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
- const a=document.createElement('a');a.href=url;a.download='18Ni_试验项目_'+config.a+'Co_'+config.b+'Co_'+Date.now()+'.json';
+ const a=document.createElement('a');a.href=url;const source=page==='forge'?file.forge:page==='precip'?file.precip:config;a.download='18Ni_试验项目_'+source.a+'Co_'+source.b+'Co_'+Date.now()+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),40000);
  changed(false);toast('已请求下载项目，请确认 JSON 文件保存在本机。');
 };
@@ -1625,11 +2189,13 @@ $('file').onchange=async()=>{
  try{
   if(f.size>3e6)throw Error('项目文件超过 3 MB。');
   const data=JSON.parse(await f.text()),clean=readProject(data),scenario=checkKinetic(data.precip??kineticDefaults);
+  const inputs=validForge(data.forge??forgeDefaults),anchor=validAnchor(data.forgeAnchor);
+  if(anchor)makeForgeScale(inputs,anchor);
   if(dirty&&!confirm('打开项目会替换当前页面未保存的改动，继续吗？'))return;
   rows=clean.rows;removed=null;$('filter').checked=false;$('add').reset();$('kind').onchange();
   $('ageT').value=inRange(data.age?.[0],[426.7,537.8])?data.age[0]:482.2;
   $('ageH').value=inRange(data.age?.[1],[.16,234])?data.age[1]:3;
-  kineticPanel.load(scenario);fill(clean.config);go(data.openPage==='precip'?'precip':'compare');changed(false);toast('项目已打开，共 '+rows.length+' 条试验记录。');
+  forgePanel.load(inputs,anchor);kineticPanel.load(scenario);fill(clean.config);go(data.openPage==='forge'?'forge':data.openPage==='precip'?'precip':'compare');changed(false);toast('项目已打开，共 '+rows.length+' 条试验记录。');
  }catch(e){toast(e instanceof SyntaxError?'文件格式有误，请使用本工具保存的 JSON。':e.message)}
 };
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
@@ -2088,7 +2654,311 @@ const kineticPanel=(()=>{
 })();
 
 $('kFeed').onclick=()=>{go('precip');kineticPanel.fromCompare()};
-fill(defaults);external();go(location.hash==='#compare'?'compare':'precip');
+
+const forgePanel=(()=>{
+ let opts={...forgeDefaults},anchor=null,series=null,idx=120,phase=-1,invalid=false,pending=0,raf=0,auto=0,stamp=0,pos=0;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),names=['A','B'],shades=['#00786d','#bd5f18'];
+ $('fAuto').checked=!reduced.matches;
+ const labels={a:'A · Co %',b:'B · Co %',temp:'时效温度 ℃',h:'保温时间 h',ni:'Ni 镍',mo:'Mo 钼',ti:'Ti 钛',al:'Al 铝',gTi:'η 界面能',gMo:'μ 界面能',rho:'位错密度',transport:'扩散倍率'};
+ const anchorNames={co:'Co %',temp:'时效温度 ℃',h:'保温时间 h',y0:'固溶屈服',u0:'固溶抗拉',y1:'时效屈服',u1:'时效抗拉'};
+ const manual=Object.keys(anchorNames),keys=Object.keys(labels);
+ const measures=[['d','等效直径 D₃₀','nm',2],['n','数密度','10²³ m⁻³',2],['f','体积分数','vol %',2],['sol','基体余 Ti','at %',3],['ys','屈服强度','MPa',0],['uts','抗拉强度','MPa',0]];
+ const curves=measures.concat([['mo','基体余 Mo','at %',2],['eta','η 驱动力','kJ/mol',2],['mu','μ 驱动力','kJ/mol',2]]);
+ const group=r=>phase<0?r.total:r.parts[phase];
+ const metric=(r,k)=>k==='d'?group(r).d:k==='n'?group(r).n/1e23:k==='f'?100*group(r).f:k==='sol'?100*r.x[5]:k==='mo'?100*r.x[3]:k==='eta'||k==='mu'?r.parts[k==='eta'?0:1].dg/1000:r[k];
+ const txtNum=(x,d=2)=>x==null?'—':(x>0&&x<.5*10**(-d)?'<'+(10**-d).toFixed(d):fmt(x,d));
+ const word=(id,s)=>{if($(id).textContent!==s)txt(id,s)};
+ const fld=k=>{
+  const [min,max]=forgeRange[k];
+  const number='<label>'+labels[k]+'<input type="number" id="fi-'+k+'" step="any" min="'+min+'" max="'+max+'" title="'+min+'–'+max+'" required></label>';
+  if(keys.indexOf(k)>=4)return number;
+  return '<div class="kx-set k-'+k+'">'+number+'<input type="range" id="fs-'+k+'" aria-label="'+labels[k]+' 滑条" min="'+min+'" max="'+max+'" step="'+(k==='h'?.05:.1)+'"><div class="kx-end"><span>'+min+'</span><span>'+max+'</span></div></div>';
+ };
+ show('fInputs',keys.slice(0,4).map(fld).join(''));
+ show('fElements',keys.slice(4,8).map(fld).join(''));
+ show('fRates',keys.slice(8).map(fld).join(''));
+ show('fAnchor',manual.map(k=>'<label>'+anchorNames[k]+'<input id="fa-'+k+'" type="number" step="any"></label>').join(''));
+ show('fRead',measures.map(([k,title,unit])=>'<div class="kx-measure"><span id="f0-'+k+'"></span><small id="fm-'+k+'">'+title+'<i>'+unit+'</i></small><span id="f1-'+k+'"></span></div>').join(''));
+ show('fCurve',curves.map(([k,label,unit])=>'<option value="'+k+'">'+label+' · '+unit+'</option>').join(''));
+ $('fCurve').value='ys';
+ function writeAnchor(){
+   for(const k of manual)$('fa-'+k).value=anchor?.[k]??+plateAnchors[k].toFixed(3);
+   txt('fIssue','');
+ }
+ function fillAll(){
+   keys.forEach((k,i)=>{
+     $('fi-'+k).value=opts[k];$('fi-'+k).removeAttribute('aria-invalid');
+     if(i<4)$('fs-'+k).value=opts[k];
+   });
+   $('fError').hidden=true;invalid=false;
+ }
+ function pause(){
+   clearTimeout(auto);cancelAnimationFrame(raf);raf=stamp=0;
+   word('fPlay','▶ 播放');
+ }
+ function seek(n){pause();idx=Math.max(0,Math.min(120,Math.round(n)));draw()}
+ function tick(now){
+   if(!stamp)stamp=now;
+   pos+=Math.min(now-stamp,100)*Number($('fSpeed').value)*.012;stamp=now;
+   const next=Math.min(120,Math.floor(pos));
+   if(next!==idx){idx=next;draw()}
+   if(idx===120)pause();else raf=requestAnimationFrame(tick);
+ }
+ function play(restart){
+   pause();if(invalid||!series||page!=='forge')return;
+   if(restart||idx===120)idx=0;
+   pos=idx;word('fPlay','Ⅱ 暂停');draw();raf=requestAnimationFrame(tick);
+ }
+ function prepare(){
+   const {ni,mo,ti,al,a,b,temp,h}=opts;
+   txt('fComp','Ni '+ni+'% · Mo '+mo+'% · Ti '+ti+'% · Al '+al+'%　余量 Fe');
+   txt('fLabel0','A · '+a+'% Co');txt('fLabel1','B · '+b+'% Co');
+   const outside=['Co ≥ 3%',...(ti>=.5?['Ti ≥ 0.5%']:[]),...(mo>=5?['Mo ≥ 5%']:[])];
+   txt('fWarn','数据库外推 · '+outside.join('、')+' 超出推荐范围。未单列富 Mo 的 Ni₃(Mo,Ti)，不能据此验收。');
+   txt('fMark',anchor?'本炉标定已生效 · '+anchor.co+'% Co，'+anchor.temp+' ℃ × '+anchor.h+' h。':'强度按真空双熔锻板的固溶态和时效态标定。');
+   const [u,v]=series.map(r=>r[120]);
+   const risk=temp>=520||h>8||Math.max(u.level,v.level)>1.35;
+   $('fResult').dataset.warn=risk;
+   txt('fResult',h+' h 结束时　B − A　屈服 '+signed(v.ys-u.ys)+' MPa　抗拉 '+signed(v.uts-u.uts)+' MPa。'+(temp>=520||h>8?'高温或长时未计逆转奥氏体，过时效误差可能较大。':risk?'强化量远超定标点，请复核。':'差值按未取整数值计算，尚缺控钴对照试验。'));
+   txt('fKeys','');show('fKeys',key(shades[0],'A · '+a+'% Co')+'　'+key(shades[1],'B · '+b+'% Co')+'　点曲线定位');
+   $('fConv').hidden=true;$('fStressReport').hidden=true;
+ }
+ function fail(msg){
+   invalid=true;pause();$('fError').hidden=false;txt('fError',msg);
+   $('forge').querySelector('.kx-body').hidden=true;$('fState').hidden=true;
+ }
+ function solve(animate=false){
+   clearTimeout(pending);pending=0;pause();idx=120;
+   try{
+    series=runForgePair(opts,anchor);
+    invalid=false;$('fError').hidden=true;
+    $('forge').querySelector('.kx-body').hidden=false;$('fState').hidden=false;
+    prepare();plotLine();draw();
+    if(animate&&$('fAuto').checked)auto=setTimeout(()=>play(true),850);
+   }catch(e){fail(e.message)}
+   $('forge').querySelector('.kx-body').removeAttribute('aria-busy');
+ }
+ function render(){
+   if(invalid)return;
+   if(!series||pending)solve();else{prepare();plotLine();draw()}
+ }
+ function load(data,cal=null,preset='manual',dirty=false){
+   pause();clearTimeout(pending);pending=0;opts=validForge(data);anchor=validAnchor(cal);series=null;
+   idx=120;phase=-1;$('fPreset').value=preset;
+   fillAll();writeAnchor();$('fCurve').value='ys';
+   if(dirty)changed();
+   if(page==='forge')solve(dirty);
+ }
+ function edit(k,drag){
+   pause();clearTimeout(pending);pending=0;changed();
+   if(drag)$('fi-'+k).value=$('fs-'+k).value;
+   const input=Object.fromEntries(keys.map(name=>[name,val('fi-'+name)]));
+   let bad;
+   for(const [i,name] of keys.entries()){
+     const valid=inRange(input[name],forgeRange[name]);
+     $('fi-'+name).setAttribute('aria-invalid',String(!valid));
+     if(!valid)bad??=name;
+     else if(i<4)$('fs-'+name).value=input[name];
+   }
+   if(bad){fail(labels[bad]+' 范围为 '+forgeRange[bad].join('–')+'。');return}
+   if(anchor&&keys.slice(4).some(j=>opts[j]!==input[j])){
+     anchor=null;writeAnchor();toast('基材或动力学参数改变，已恢复文献拉伸标定。');
+   }
+   opts=input;invalid=false;$('fPreset').value='manual';$('fError').hidden=true;
+   $('forge').querySelector('.kx-body').setAttribute('aria-busy','true');
+   pending=setTimeout(()=>solve(true),drag?48:100);
+ }
+ keys.forEach((k,i)=>{
+   $('fi-'+k).oninput=()=>edit(k,false);
+   if(i<4)$('fs-'+k).oninput=()=>edit(k,true);
+ });
+ function chartBox(id,max,min=0){
+   const el=$(id),W=Math.max(236,Math.floor(el.clientWidth)),H=186,L=43,R=W-12,T=12,B=H-32;
+   const gap=(max-min)||1,power=10**Math.floor(Math.log10(gap/4));
+   const step=([1,2,2.5,5,10].find(v=>v*power>=gap/4)||10)*power;
+   const lo=Math.floor(min/step)*step,hi=Math.max(lo+step,Math.ceil(max/step)*step);
+   const X=q=>L+q*(R-L),Y=q=>B-(q-lo)/(hi-lo)*(B-T);
+   let svg='<svg role="img" aria-label="'+(id==='fLine'?'两组时效曲线':'两组数密度直方图')+'" viewBox="0 0 '+W+' '+H+'">';
+   for(let j=0;j<=Math.round((hi-lo)/step);j++){
+     const v=lo+j*step;
+     svg+=path(L,Y(v),R,Y(v),'#e0e9ed')+plain(L-5,Y(v)+4,Number(v.toPrecision(5)),'#556b77','end',450,10);
+   }
+   return {L,R,T,B,W,X,Y,svg};
+ }
+ function plotLine(){
+   if(!series||page!=='forge')return;
+   const k=$('fCurve').value;
+   const vals=series.map(lines=>lines.map(r=>metric(r,k)));
+   const flat=vals.flat(),c=chartBox('fLine',Math.max(...flat),Math.min(...flat));
+   const {X,Y,L,R,B,T,W}=c;
+   let html=c.svg;
+   for(let j=0;j<=4;j++)html+=plain(X(j/4),B+17,+((j/4)*opts.h).toPrecision(3)+(j===4?' h':''),'#516b78',j===4?'end':'middle',500,10);
+   vals.forEach((arr,i)=>{
+     const pts=arr.map((v,j)=>X(series[i][j].h/opts.h).toFixed(2)+','+Y(v).toFixed(2)).join(' ');
+     html+='<polyline stroke="'+shades[i]+'" stroke-width="2.25" stroke-dasharray="'+(i?'6 3':'none')+'" points="'+pts+'" fill="none" stroke-linejoin="round"/>';
+   });
+   html+='<g id="fCursor"></g></svg>';show('fLine',html);
+   $('fLine').onclick=e=>{
+     const b=$('fLine').querySelector('svg').getBoundingClientRect();
+     const rel=Math.min(1,Math.max(0,((e.clientX-b.left)*W/b.width-L)/(R-L)));
+     seek(120*rel**(1/1.55));
+   };
+   const max=Math.max(...series.flatMap(arr=>arr.map(row=>Math.max(...row.parts.map((v,j)=>phase<0||phase===j?v.bins.at(-1)?.d||0:0)))));
+   const width=[.25,.5,1,2,4,5,10,20,40,100].find(x=>16*x>=max)||Math.ceil(max/16);
+   plotLine.state={...c,k,vals,width};
+ }
+ function distribution(frames){
+   const {width}=plotLine.state;
+   const bins=frames.map(r=>{
+     const counts=Array(16).fill(0);
+     r.parts.forEach((q,j)=>{
+       if(phase>=0&&phase!==j)return;
+       for(const b of q.bins)counts[Math.min(15,Math.floor(b.d/width))]+=b.n*1e-23;
+     });
+     return counts;
+   });
+   const {X,Y,L,R,B,svg}=chartBox('fBars',Math.max(.01,...bins.flat()));
+   let html=svg;const dx=(R-L)/16;
+   for(let j=0;j<=4;j++)html+=plain(X(j/4),B+17,j*4*width+(j===4?' nm':''),'#516b78',j===4?'end':'middle',500,10);
+   bins.forEach((arr,i)=>arr.forEach((v,j)=>{
+      if(!v)return;
+      html+='<rect x="'+(L+dx*(j+.04+i*.47))+'" y="'+Y(v)+'" width="'+(.45*dx)+'" height="'+(B-Y(v))+'" rx="1" fill="'+shades[i]+'"><title>'+names[i]+' · '+(j*width)+'–'+((j+1)*width)+' nm　'+fmt(v,4)+' ×10²³ m⁻³</title></rect>';
+   }));
+   show('fBars',html+'</svg>');
+ }
+ function draw(){
+   if(page!=='forge'||!series||invalid||!plotLine.state)return;
+   const frames=series.map(a=>a[idx]),h=frames[0].h;
+   $('fTime').value=idx;$('fTime').setAttribute('aria-valuetext',fmt(h,3)+' 小时');
+   const current=h>0&&h<.1?fmt(h*60,2)+' min':fmt(h,2)+' h';
+   word('fClock',current+' / '+opts.h+' h　·　'+opts.temp+' ℃');word('fAt',current);word('fNow',current+' · '+frames[0].steps+' 步');
+   all('#fPhases button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.f)===phase));
+   frames.forEach((r,i)=>{
+     const canvas=$('fView'+i),q=paintForge(canvas,r.parts.map(b=>b.bins),phase);
+     word('fCount'+i,q.sampled?'抽样 '+q.shown+'/'+q.count:q.count+' 颗');
+     canvas.dataset.count=q.count;canvas.dataset.density=group(r).n;
+     for(const [k,,,digits] of measures){
+       const v=k==='sol'&&phase===1?100*r.x[3]:metric(r,k);
+       word('f'+i+'-'+k,k==='d'&&!v?'—':txtNum(v,digits));
+     }
+   });
+   show('fm-sol',(phase===1?'基体余 Mo':'基体余 Ti')+'<i>at %</i>');
+   const {X,Y,B,T,vals}=plotLine.state,xx=X(h/opts.h);
+   show('fCursor',path(xx,T,xx,B,'#667c89',1,'3 3')+frames.map((r,i)=>'<circle cx="'+xx+'" cy="'+Y(vals[i][idx])+'" r="4" fill="'+shades[i]+'" stroke="white" />').join(''));
+   distribution(frames);
+   show('fNumbers',table(['组别','相','驱动力 kJ/mol','临界半径 nm','D₁₀ nm','D₃₀ nm','Nᵥ ×10²³/m³','体积分数 %','本步新增 /m³/s'],frames.flatMap((r,i)=>r.parts.map((v,j)=>[names[i],j?'μ':'η',fmt(v.dg/1e3,3),txtNum(v.rc,3),v.n?txtNum(v.meanD):'—',v.n?txtNum(v.d):'—',txtNum(v.n/1e23,3),txtNum(v.f*100,3),v.flux?v.flux.toExponential(2):'0']))));
+   txt('fDiag','本工况有效扩散率　η '+frames[0].parts[0].D.toExponential(2)+'，μ '+frames[0].parts[1].D.toExponential(2)+' m²/s。Fe₂Mo 端元驱动力　A '+fmt(frames[0].laves/1000,3)+'，B '+fmt(frames[1].laves/1000,3)+' kJ/mol，仅作对照。');
+   txt('fBalance',frames.map((r,i)=>names[i]+' 组基体　Ni '+fmt(r.x[4]*100,3)+' · Ti '+fmt(r.x[5]*100,4)+' · Mo '+fmt(r.x[3]*100,3)+' at%').join('　｜　'));
+ }
+ function download(name,contents,type='text/csv;charset=utf-8'){
+   const el=document.createElement('a'),url=URL.createObjectURL(new Blob([contents],{type}));
+   el.href=url;el.download=name;document.body.append(el);el.click();el.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),40000);
+ }
+ function exportCSV(psd){
+   if(invalid||!series)return;
+   pause();
+   const fields=['组别','Co_wt%','Ni_wt%','Mo_wt%','Ti_wt%','Al_wt%','温度_C','时效_h','相','界面能_eta','界面能_mu','位错密度_1e15','扩散倍率'];
+   const params=['D10_nm','D30_nm','Nv_per_m3','vol_pct','dG_J_per_mol','rCritical_nm','birth_per_m3_s','D_m2_per_s','基体Ti_at%','基体Mo_at%','基体Ni_at%','合计屈服_MPa','合计抗拉_MPa','标定来源','标定Co','标定温度','标定时长','固溶屈服','固溶抗拉','时效屈服','时效抗拉'];
+   const lines=[fields.concat(psd?['分组等效直径_nm','组数密度_per_m3','分组vol_pct']:params)];
+   const a=anchor||plateAnchors;
+   series.forEach((arr,i)=>(psd?[arr[idx]]:arr).forEach(r=>{
+     const parts=psd?r.parts:[...r.parts,r.total];
+     parts.forEach((v,j)=>{
+       const base=[names[i],i?opts.b:opts.a,opts.ni,opts.mo,opts.ti,opts.al,opts.temp,r.h,['ETA','MU','Total'][j],opts.gTi,opts.gMo,opts.rho,opts.transport];
+       if(psd){
+         if(!v.bins.length)lines.push([...base,'',0,0]);
+         for(const b of v.bins)lines.push([...base,b.d,b.n,b.n*Math.PI/6*(1e-9*b.d)**3*100]);
+       }else lines.push([...base,v.n?v.meanD:'',v.n?v.d:'',v.n,v.f*100,v.dg,v.rc,v.flux,v.D,r.x[5]*100,r.x[3]*100,r.x[4]*100,r.ys,r.uts,anchor?'用户标定':'NASA',...manual.map(k=>a[k])]);
+     });
+   }));
+   download('18Ni_KWN_'+(psd?'粒径_'+series[0][idx].h.toFixed(4)+'h':'时效_'+opts.h+'h')+'.csv','\uFEFF'+lines.map(line=>line.join(',')).join('\r\n'));
+ }
+ function references(){
+   const q=forgeValidation();
+   show('fTests',table(['材料','Co %','时效','实测屈服','计算屈服','偏差','实测抗拉','计算抗拉','偏差'],q.tensile.map(r=>[r.name,r.name.startsWith('热')?9.35:8.63,r.h?r.temp+' ℃ × '+r.h+' h':'未时效',fmt(r.ys),fmt(r.calc.ys),signed(r.calc.ys-r.ys,1),fmt(r.uts),fmt(r.calc.uts),signed(r.calc.uts-r.uts,1)])));
+   txt('fHvText','8 h 富 Ti 相数密度约 4 × 10²³ m⁻³，计算 '+fmt(q.bar.parts[0].n*1e-23,2)+' × 10²³ m⁻³，该点参与调参。其余四个时刻的硬度对照平均绝对偏差约 '+fmt(q.mae,1)+' HV。硬度使用同一强化量单独缩放。');
+   show('fHard',table(['时效 min','图读 HV','计算 HV','偏差 HV','用途'],q.hv.map(r=>[r.min,r.value,fmt(r.pred),signed(r.pred-r.value,1),r.used?'定标或调参':'对照'])));
+   show('fFIM',table(['时效 h','图读表观直径 nm','计算 D₁₀ nm','差值 nm'],forgeFIM().map(([t,m,y])=>[t,fmt(m,1),fmt(y,1),signed(y-m,1)])));
+   const thermo=thermodynamicCheck();
+   txt('fCheck','用 pycalphad 0.13.0 对同一热力学子集独立求导。12 组工况、36 个端元驱动力的最大绝对差为 '+fmt(Math.max(...thermo.map(r=>r.error)),5)+' J/mol 原子。这项检查仅衡量程序间一致性。Fe₂Mo 仅作热力学对照，没有与 μ 相重复计入析出。');
+   show('fThermo',table(['℃','Co wt%','η 网页 / 参考','μ 网页 / 参考','Fe₂Mo 网页 / 参考','最大绝对差 J/mol'],thermo.filter(r=>r.temp===482.2).map(r=>[r.temp,r.co,...r.calc.map((c,i)=>fmt(c,3)+' / '+fmt(r.ref[i],3)),fmt(r.error,5)])));
+ }
+ function copyFromCompare(){
+   if(!config){toast('请先修正成分输入。');return}
+   const next={...forgeDefaults};
+   for(const k of keys.slice(0,8)){
+     if(!inRange(config[k],forgeRange[k])){toast(labels[k]+' 仅支持 '+forgeRange[k].join('–')+'，未带入。');return}
+     next[k]=config[k];
+   }
+   load(next,null,'manual',true);go('forge');toast('已带入成分、时效温度和时间。初态仍假定充分固溶。');
+ }
+ $('fFeed').onclick=copyFromCompare;$('fImport').onclick=copyFromCompare;
+ $('fApply').onclick=()=>{
+   try{
+     if(invalid)throw Error('先检查主参数。');
+     const data=validAnchor(Object.fromEntries(manual.map(k=>[k,val('fa-'+k)])));
+     makeForgeScale(opts,data);anchor=data;changed();solve();txt('fIssue','本炉强度标定已应用。');
+   }catch(e){txt('fIssue',e.message)}
+ };
+ for(const k of manual)$('fa-'+k).oninput=()=>txt('fIssue','输入待应用，当前结果和保存项目仍使用已生效的标定。');
+ $('fClear').onclick=()=>{anchor=null;writeAnchor();changed();if(!invalid)solve()};
+ $('fPreset').onchange=()=>{
+   const k=$('fPreset').value;
+   if(k==='manual')return;
+   if(k==='default'){load(forgeDefaults,null,k,true);return}
+   const {co,...rest}=forgeChem[k];
+   load({...forgeDefaults,...rest,a:co,temp:k==='plate'?482.2:480,h:k==='bar'?8:3},null,k,true);
+   toast('A 组采用文献成分与工艺，B 组仅将 Co 改为 5%。');
+ };
+ $('fReset').onclick=()=>load(forgeDefaults,null,'default',true);
+ $('fSwap').onclick=()=>{if(!invalid)load({...opts,b:opts.a,a:opts.b},anchor,'manual',true)};
+ $('fSeries').onclick=()=>exportCSV(false);$('fPSD').onclick=()=>exportCSV(true);
+ $('fDatabase').onclick=()=>download('MatCalc_mc_fe_18Ni_ODbL.json',JSON.stringify(mcSteel,null,2),'application/json');
+ $('fPlay').onclick=()=>raf?pause():play(false);$('fStart').onclick=()=>play(true);
+ $('fTime').oninput=()=>seek(val('fTime'));
+ $('fCurve').onchange=()=>{pause();plotLine();draw()};
+ $('fAuto').onchange=()=>{if(!$('fAuto').checked)seek(120);else play(true)};
+ $('fJump').onclick=()=>$('fVerification').scrollIntoView({block:'start'});
+ $('fDismiss').onclick=()=>{$('fStressReport').hidden=true};
+ $('fStress').onclick=()=>{
+   if(invalid||!series)return;
+   pause();
+   const measure=makeForgeScale(opts,anchor);
+   const row=(label,[a,b])=>[label,a.ys,b.ys,b.ys-a.ys,b.uts-a.uts];
+   const results=[row('当前参数',series.map(ar=>ar.at(-1)))];
+   const times=forgeTimes(opts.h);
+   for(const k of ['gTi','gMo','rho','transport']){
+     for(const mult of k.startsWith('g')?[.95,1.05]:[.8,1.2]){
+       const value=+(opts[k]*mult).toFixed(8);
+       if(!inRange(value,forgeRange[k]))continue;
+       const test={...opts,[k]:value};
+       const pair=[opts.a,opts.b].map(co=>measure(runForge(test,co,times).at(-1)));
+       results.push(row(labels[k]+' '+signed(100*(mult-1))+'% · '+value,pair));
+     }
+   }
+   const most=results.slice(1).sort((x,y)=>Math.abs(y[3]-results[0][3])-Math.abs(x[3]-results[0][3]))[0];
+   txt('fStressText','在本次试算中，屈服差值对这项改动最敏感　'+most[0]+'。屈服差值由 '+signed(results[0][3])+' 变为 '+signed(most[3])+' MPa。');
+   show('fStressTable',table(['单项变化','A 屈服 MPa','B 屈服 MPa','屈服差 MPa','抗拉差 MPa'],results.map(([name,a,b,y,u])=>[name,fmt(a),fmt(b),signed(y),signed(u)])));
+   $('fStressReport').hidden=false;$('fStressReport').scrollIntoView({block:'nearest'});
+ };
+ $('fConverge').onclick=()=>{
+   if(invalid||!series)return;
+   pause();const fine=runForgePair(opts,anchor,2);
+   $('fConv').hidden=false;
+   txt('fConv','步长减半，终点差值（细步长减原步长）　'+fine.map((arr,i)=>{
+      const a=arr.at(-1),b=series[i].at(-1);
+      return names[i]+' 组屈服 '+signed(a.ys-b.ys,2)+' MPa，D₃₀ '+signed(a.total.d-b.total.d,3)+' nm，总体积分数 '+signed(100*(a.total.f-b.total.f),3)+' 个百分点';
+   }).join('。')+'。这是数值收敛检查，不能推断试验误差。');
+ };
+ for(const b of all('#fPhases button'))b.onclick=()=>{pause();phase=Number(b.dataset.f);plotLine();draw()};
+ reduced.addEventListener?.('change',e=>{if(e.matches){$('fAuto').checked=false;seek(120)}});
+ document.addEventListener('visibilitychange',()=>{stamp=0});
+ new ResizeObserver(()=>{if(page==='forge'&&series&&!invalid){plotLine();draw()}}).observe($('fLine').parentNode);
+ load(forgeDefaults,null,'default');references();
+ return {render,load,pause,get params(){return invalid?null:{...opts}},get anchor(){return anchor?{...anchor}:null}};
+})();
+fill(defaults);external();go(['compare','precip','age','lab','refs'].includes(location.hash.slice(1))?location.hash.slice(1):'forge');
 
 })();</script>
 </body></html>
