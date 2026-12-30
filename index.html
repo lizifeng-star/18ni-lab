@@ -116,6 +116,96 @@ footer{padding:23px 0 30px;font-size:12px}
 @media(min-width:576px) and (max-width:850px){#mainFields,#processFields{display:flex}#mainFields .fields,#processFields .fields{flex:1}}
 #cChart text[font-weight="650"]{paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
 #toast{pointer-events:none}
+
+.sim{color:#e6f4fa;background:#102c3e;border-radius:14px;overflow:hidden;min-width:0;box-shadow:0 4px 12px #112f3b15;line-height:1.45}
+#compare .grid,#age .grid,#lab .grid{row-gap:17px}
+@media(min-width:851px){
+ .grid>.sim{grid-column:2;grid-row:1}
+ .grid>.controls{grid-row:1/3;grid-column:1}
+ .grid>.stack{grid-row:2;grid-column:2}
+ .grid{grid-template-rows:max-content auto}
+}
+.simHeader,.transport,.simModes,.auto,.transport button,#simSteps{display:flex;align-items:center}
+.simHeader{justify-content:space-between;gap:6px;padding:11px 16px}
+.simModes{gap:3px}
+.simModes button{padding:5px 11px;font-size:13px;color:#b6cdda;border-radius:6px}
+.simModes button[aria-pressed=true],.simModes button:hover{background:#305062;color:white}
+#simName{letter-spacing:.04em;font-size:14px;padding:4px 0}
+.auto{font-size:12px;gap:6px;color:#ceedf0;cursor:pointer;white-space:nowrap}
+.auto input{margin:0;accent-color:#5bd6bb;height:14px;width:14px}
+.simBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(208px,32%);background:#0c2433}
+#picture{display:block;width:100%;min-width:0;height:172px;align-self:center}
+.simText{min-width:0;padding:12px 17px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.simText strong{font-size:21px;line-height:1.25;letter-spacing:-.025em;color:white}
+#eventName{color:#6de3d1;font-size:12px;word-break:break-word;font-weight:580}
+#frameNote{font-size:13px;color:#d7e6ef}
+#frameLimit{font-size:11px;color:#ffca8e;margin-top:3px}
+#simSteps{padding:10px 15px 0;gap:6px}
+#simSteps button{justify-content:center;font-size:12px;font-weight:540;display:flex;align-items:center;gap:7px;color:#aec6d4;position:relative;flex:1;white-space:nowrap;padding:5px 0;background:#ffffff08;border-radius:5px}
+#simSteps button em{font:500 11px/1.2 ui-monospace,monospace;color:#8eaab9}
+#simSteps button[aria-current=step]{color:#93f5df;background:#1c514f}
+#simSteps button[aria-current=step] em{color:#73ddc7}
+#simSteps button:hover{color:white;background:#36596b}
+.transport{padding:10px 16px 12px;gap:13px;color:#deeff5}
+.transport button{gap:5px;font-size:12px;font-weight:530;justify-content:center;white-space:nowrap;min-height:29px}
+.transport button:hover{color:#82e6d7}
+#playing{color:#122f40;background:#87e0cf;border-radius:5px;min-width:64px}
+#playing:hover{background:#bff8ee}
+#seek{flex:1;margin:0;padding:0;background:transparent;cursor:pointer;min-width:34px;accent-color:#71d9c1;border:0;height:25px;box-shadow:none}
+#simTime{font-size:11px;min-width:34px;text-align:right}
+#rate{margin:0;border:1px solid #4e6a7a;width:66px;border-radius:5px;background:#183647;color:#ecf7fb;font-size:12px;height:29px;padding:2px 5px;cursor:pointer}
+#seek:focus-visible{outline:1px solid #79dfcc}
+input.coMove{padding:0;margin:8px 0 0;width:100%;background:transparent;accent-color:var(--teal);cursor:pointer;height:13px;border:0}
+#cos label:last-child .coMove{accent-color:var(--amber)}
+#age .choices{margin-bottom:10px}
+.simTiny{font-size:12px;color:var(--muted);margin-top:7px}
+#focusMotion{position:fixed;bottom:16px;right:14px;z-index:8;border-radius:24px;box-shadow:0 3px 18px #132f4760;background:#103e4d;color:white;padding:9px 16px;font-size:13px;border:1px solid #68cfbd}
+@media(min-width:851px) and (max-width:1000px){
+ .simBody{grid-template-columns:minmax(0,1fr) 190px}
+ .simText{padding:9px 11px}.simText strong{font-size:18px}#frameNote{font-size:12px}
+}
+@media(max-width:850px){
+ .grid>.sim{grid-row:1;grid-column:1;z-index:2}
+ .grid>.controls{grid-row:2;grid-column:1}
+ .grid>.stack{grid-row:3;grid-column:1}
+ .simModes button{font-size:12px;padding:4px 8px}
+ .simHeader{padding:7px 12px}
+ #simSteps{padding:8px 12px 0}
+ .transport{padding:8px 12px;gap:9px}
+}
+@media(max-width:850px) and (min-height:615px){.grid>.sim{position:sticky;top:0}}
+@media(max-width:620px){
+ .simBody{display:block}
+ #picture{height:146px}
+ .simText{padding:7px 12px 8px;display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:center}
+ #frameNote,#frameLimit{grid-column:1/3;font-size:11px;line-height:1.35}
+ #eventName{font-size:11px}
+ #frameLimit{margin:0;font-size:10.5px}
+ .simText strong{font-size:14px}
+ #simSteps button{font-size:11px;padding:5px 1px}
+ #simSteps button em{display:none}
+ .simHeader{padding:6px 9px}#simName{font-size:12px}.simModes button{font-size:11px;padding:5px}
+ .auto{font-size:10px;gap:4px}
+ .auto input{width:12px;height:12px}
+ #rate{width:55px;font-size:11px;padding:0 2px}
+ #playing{min-width:50px}.transport button{font-size:11px;gap:3px}
+ .transport{gap:8px;padding:7px 10px}
+ #simSteps{padding:6px 10px 0}
+ #simTime{display:none}
+ #compare,#age,#lab{scroll-margin-top:5px}
+ input,select,button,summary{scroll-margin-top:345px}
+}
+@media(max-width:370px){
+ .simHeader{flex-wrap:wrap;gap:3px}.simModes button{padding:4px}.simModes{gap:0}
+ #picture{height:132px}.transport{gap:6px}
+}
+@media(max-height:614px){input,select,button,summary{scroll-margin-top:20px}}
+
+#cos>div{min-width:0;flex:1}
+#cos>div:last-child input.coMove{accent-color:var(--amber)}
+#cos>div:last-child label{color:var(--amber)}
+#cos>div:first-child input.coMove{accent-color:var(--teal)}
+#cos input.coMove{height:16px}
 </style></head><body>
 <header><div class="shell bar">
  <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11ZM4 11l16 9 16-9M20 20v18M12 7l16 9v18M12 34V16L28 7" stroke="#85c4bf" stroke-width="1.7" fill="none"/><circle cx="20" cy="20" r="4.4" fill="#ffbd76"/></svg><div>18Ni 试验台<small>马氏体时效钢</small></div></div>
@@ -161,9 +251,9 @@ footer{padding:23px 0 30px;font-size:12px}
     <p>Ni 18.53%　Co 8.63%<br>Mo 4.77%　Ti 0.65%　Al 0.12%</p>
     <p class="small">815 ℃ 固溶后空冷。此页独立于成分对比，不随 A、B 两组变化。</p><hr>
     <label class="inputlabel" for="ageT">时效温度（℃）</label><input id="ageT" type="number" min="426.7" max="537.8" step="any" value="482.2">
-    <div id="temps" class="choices"><button>426.7</button><button class="chosen">482.2</button><button>537.8</button></div>
+    <input type="range" min="426.7" max="537.8" step="0.1" id="rangeT" class="coMove" aria-label="连续调整时效温度"><div id="temps" class="choices"><button>426.7</button><button class="chosen">482.2</button><button>537.8</button></div>
     <label class="inputlabel" for="ageH">保温时间（h）</label><input id="ageH" type="number" min="0.16" max="234" step="any" value="3">
-    <div id="hours" class="choices"><button>1</button><button class="chosen">3</button><button>6</button><button>12</button><button>24</button></div>
+    <input type="range" min="0" max="1000" id="rangeH" class="coMove" aria-label="按对数刻度调整保温时间"><div id="hours" class="choices"><button>1</button><button class="chosen">3</button><button>6</button><button>12</button><button>24</button></div>
     <div class="small">共用读图区间为 0.16–234 h。温度介于两条曲线之间时，对同一时刻的硬度进行线性内插。</div>
     <hr><h3>计算检查</h3><div id="numerics"></div>
    </aside>
@@ -202,8 +292,12 @@ footer{padding:23px 0 30px;font-size:12px}
   </div>
  </section>
  <section id="refs" hidden>
-  <div class="heading"><div><div class="eyebrow">04　/　模型依据</div><h1>数据来源与计算边界</h1></div><span class="headnote">18Ni 试验台　/　v0.1.0</span></div>
+  <div class="heading"><div><div class="eyebrow">04　/　模型依据</div><h1>数据来源与计算边界</h1></div><span class="headnote">18Ni 试验台　/　v0.2.0</span></div>
   <div class="stack">
+   <article class="panel compact"><h2>动画怎样对应你的操作</h2>
+    <p>改成分会重新对比两根试样。加载共用一把应力标尺，试样各自在公式估算的屈服值处停止。夹具位移仅为演示，不能据此读取应变。切换到热处理炉可以查看固溶、转运冷却、时效和出炉。步长按演示需要压缩，画面不用于判断实际温度场或冷却速度。</p>
+    <p>时效页使用固定的 8.63% Co 参考钢。从约 30 HRC 的固溶态直接切换到 0.16 h，再沿对数时间推进。每帧按同一硬度模型求值。板条与析出相为定性示意，未计算粒径、数量或真实相分数。可点击任一阶段暂停查看、拖动时间轴或调整倍速。</p>
+   </article>
    <article class="panel compact"><h2>01　屈服强度经验式</h2>
     <div class="formula">R<sub>p0.2</sub> (MPa) = 6.894757 × (15.1 + 9.1 Co + 28.3 Mo + 80.1 Ti)</div>
     <p>元素以质量百分数输入，例如含钴 10% 输入 10。每增加 1 个百分点 Co，模型固定增加约 62.74 MPa。该式没有 Co 与 Mo 的交互项，也未包含时效时间、温度或初始组织。输入框范围用于防止录入错误，原始拟合范围未核实。</p>
@@ -234,8 +328,34 @@ footer{padding:23px 0 30px;font-size:12px}
    </article>
   </div>
  </section>
- <footer><span>18Ni 试验台　v0.1.0</span><span id="status">本地离线运行　·　项目需手动保存</span></footer>
+ <footer><span>18Ni 试验台　v0.2.0</span><span id="status">本地离线运行　·　项目需手动保存</span></footer>
  </main><div id="toast" role="status" hidden></div>
+ <button id="focusMotion" hidden>↑ 查看动画</button>
+ <div id="sim" class="sim" hidden aria-label="操作联动动画">
+ <div class="simHeader">
+  <div class="simModes" id="simModes"><button data-mode="tensile">配比与拉伸</button><button data-mode="furnace">热处理炉</button><button data-mode="probe">查曲线</button></div>
+  <strong id="simName" hidden></strong>
+  <label class="auto"><input type="checkbox" id="automatic" checked>调整时自动播放</label>
+ </div>
+ <div class="simBody">
+  <canvas id="picture" role="img" aria-label="动画模拟"></canvas>
+  <div class="simText">
+   <div id="eventName"></div>
+   <strong id="frameRead"></strong>
+   <div id="frameNote"></div>
+   <div id="frameLimit"></div>
+  </div>
+ </div>
+ <div id="simSteps"></div>
+ <div class="transport">
+  <button id="playing" aria-label="暂停"></button>
+  <button id="replay" title="从第一步重新播放" aria-label="重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9a8.5 8.5 0 1 1 .8 8M4 3v6h6"/></svg>重播</button>
+  <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="拖动动画进度">
+  <span id="simTime"></span>
+  <select aria-label="动画倍速" id="rate"><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+ </div>
+</div>
+
  <script>(function(){'use strict';
 // Psioda & Low, NASA CR-135288. Fig. 1, manually read from the logarithmic time axis.
 // Approximate pairs [h, HRC]. Solution baseline ≈30 HRC (text p.7) is not a fit point.
@@ -397,6 +517,474 @@ function temperature(models,temp,h,step=.125){
  return {value:l.value*(1-w)+r.value*w,count:l.count+(lo===hi?0:r.count), exact:lo===hi,lo,hi,w};
 }
 
+const clip01=n=>Math.max(0,Math.min(1,n));
+function ease01(n){const q=clip01(n);return q*q*(3-2*q)}
+function stepState(ends,progress){
+ const p=clip01(progress),i=ends.findIndex(n=>p<n),stage=i<0?ends.length-1:i;
+ const from=stage?ends[stage-1]:0;
+ return {progress:p,stage,local:clip01((p-from)/(ends[stage]-from))};
+}
+const tracks={
+ tensile:{ends:[.22,.53,.82,1],steps:['核对配比','同步加载','到达屈服点','比较差值'],ms:6500},
+ furnace:{ends:[.29,.48,.81,1],steps:['固溶保温','转运冷却','时效保温','出炉核对'],ms:7100},
+ micro:{ends:[.14,.52,.9,1],steps:['固溶态','早期时效','继续保温','读取硬度'],ms:8100},
+ probe:{ends:[.22,.77,1],steps:['定位含量','沿线查询','读取强度'],ms:1800},
+ ledger:{ends:[.24,.62,1],steps:['定位试样','核对记录','同条件对照'],ms:3300}
+};
+// One common stress dial. Each sample stops at its estimated proof stress.
+// Display travel is illustrative and does not represent a stress-strain law.
+function loadingState(c,p){
+ const a=yieldModel(c.a,c.mo,c.ti),b=yieldModel(c.b,c.mo,c.ti);
+ const max=Math.max(a,b),min=Math.min(a,b);
+ const stress=p<.53 ? min*clip01((p-.22)/(.53-.22)) : min+(max-min)*clip01((p-.53)/(.82-.53));
+ return {a,b,stress,max,va:Math.min(stress,a),vb:Math.min(stress,b)};
+}
+// Time zero has a separate qualitative view. Do not interpolate in the unobserved 0–0.16 h gap.
+function agingState(models,t,h,p){
+ const core=stepState(tracks.micro.ends,p);
+ if(core.stage===0)return {...core,temp:t,hours:0,v:30,hard:0,soft:0};
+ const u=clip01((p-.14)/(.90-.14));
+ const hours=u>=1?h:Math.min(h,Math.max(.16,.16*(h/.16)**u));
+ const z=temperature(models,t,hours);
+ const fraction=(q,j)=>q[j]===undefined?0:1-Math.exp(-((hours/q[j])**q[j+1]));
+ function combine(j){return (1-z.w)*fraction(models[z.lo].p,j)+z.w*fraction(models[z.hi].p,j)}
+ return {...core,temp:t,hours,v:z.value,hard:combine(1),soft:combine(4)};
+}
+function sampleBars(c,co){
+ const fe=100-co-c.mo-c.ti-c.ni-c.al;
+ return [['Fe',fe,'#8ea6b8'],['Ni',c.ni,'#67c7e5'],['Mo',c.mo,'#a59bea'],['Ti',c.ti,'#ffd68a'],['Al',c.al,'#eaeff2'],['Co',co,'#f5a04d']];
+}
+
+
+// Illustrative laths and precipitates. Response variables never represent particle
+// counts, dimensions, phase fractions, or an inferred micrograph of a real heat.
+function paintMicro(ctx,w,h,state){
+  if(!(w>0 && h>0)) return;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  const cache=paintMicro.cache||(paintMicro.cache=new WeakMap());
+  const density=Math.min(2,Math.max(1,ctx.getTransform().a));
+  const R=Math.min(h*.40,w*.214),mx=w-R-16,my=h*.5;
+  const sx=(mx-R)*.57,sy=h*.5,zoom=2.8,r=R/zoom;
+  let field=cache.get(ctx);
+  if(!field||field.w!==w||field.h!==h||field.density!==density){
+    let seed=428317;
+    const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    const base=document.createElement('canvas'),g=base.getContext('2d');
+    base.width=Math.ceil(w*density);base.height=Math.ceil(h*density);
+    g.scale(base.width/w,base.height/h);
+    g.fillStyle='#0b2634';g.fillRect(0,0,w,h);
+    // A clipped region per packet, with related lath orientations in each region.
+    const cells=[],sites=[];
+    for(let j=0;j<3;j++)for(let i=0;i<w/83;i++){
+      const a=([-.66,.71,-1.28,.25][(i+2*j)%4])+(rand()-.5)*.38;
+      cells.push({x:(i+.19+rand()*.65)*83,y:(j+.15+rand()*.7)*h/3,a});
+    }
+    for(const c of cells){
+      let poly=[[0,0],[w,0],[w,h],[0,h]];
+      for(const n of cells){
+        if(n===c)continue;
+        const d=p=>(p[0]-(n.x+c.x)/2)*(n.x-c.x)+(p[1]-(n.y+c.y)/2)*(n.y-c.y);
+        const next=[];
+        for(let i=0;i<poly.length;i++){
+          const p=poly[i],q=poly[(i+1)%poly.length],a=d(p),b=d(q);
+          if(a<=0)next.push(p);
+          if((a<=0)!==(b<=0))next.push(p.map((v,k)=>v+(q[k]-v)*a/(a-b)));
+        }
+        poly=next;
+      }
+      if(poly.length<3)continue;
+      g.save();g.beginPath();
+      for(const p of poly)g.lineTo(...p);
+      g.closePath();g.clip();g.translate(c.x,c.y);g.rotate(c.a);
+      const t=rand()*28;
+      for(let y=-110;y<110;){
+        const dy=2.7+rand()*7,a=(rand()-.5)*.11;
+        g.save();g.translate(0,y);g.rotate(a);
+        const b=rand()*34+t;
+        const grad=g.createLinearGradient(0,0,0,dy);
+        grad.addColorStop(0,'rgb('+(b+48)+','+(b+79)+','+(b+90)+')');
+        grad.addColorStop(.13,'rgb('+(b+5)+','+(b+39)+','+(b+53)+')');
+        grad.addColorStop(1,'#102c3b');
+        g.fillStyle=grad;g.fillRect(-110,0,220,dy);
+        for(let k=0;k<11;k++){
+          const y1=rand()*dy,x1=rand()*163-107,len=14+rand()*88;
+          g.fillStyle=rand()<.38?'rgba(170,215,225,.23)':'rgba(4,21,33,.55)';
+          g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+len,y1+(rand()-.5)*3);
+          g.lineTo(x1+len*.25,y1+rand()*.93);g.fill();
+        }
+        g.restore();y+=dy*.88;
+      }
+      g.restore();
+    }
+    // Fine surface contrast and field illumination are cached, not resampled per frame.
+    for(let i=0;i<w*h*.105;i++){
+      g.fillStyle=rand()<.7?'rgba(163,216,227,.24)':'rgba(0,15,27,.58)';
+      g.fillRect(rand()*w,rand()*h,.25+rand()*.8,.25+rand()*.7);
+    }
+    const shade=g.createRadialGradient(sx,sy,r,sx,sy,Math.max(h*.94,mx-sx));
+    shade.addColorStop(0,'rgba(8,34,48,.08)');shade.addColorStop(1,'rgba(0,15,26,.8)');
+    g.fillStyle=shade;g.fillRect(0,0,w,h);
+    // Fixed sites and growth order make timeline scrubbing deterministic.
+    function site(x,y,rank,loss){
+      let nearest=Infinity,angle=0;
+      for(const c of cells){
+        const d=(x-c.x)**2+(y-c.y)**2;
+        if(d<nearest){nearest=d;angle=c.a}
+      }
+      angle+=(rand()<.22?1.1:0)+(rand()-.5)*.43;
+      sites.push({x,y,rank,loss,angle,size:4+rand()*5,warm:rand()<.31,depth:.52+rand()*.48});
+    }
+    for(let i=0;i<w*h/260;i++){
+      const x=rand()*w,y=rand()*h;
+      if((x-sx)**2+(y-sy)**2>r*r)site(x,y,rand()*.89,rand());
+    }
+    for(let i=0;i<17;i++){
+      const a=i*2.4,l=r*Math.sqrt((i+.2)/17);
+      site(sx+Math.cos(a)*l,sy+Math.sin(a)*l,(i*7%17)/19,(i*11%17)/16);
+    }
+    // A tapered needle sprite with a silver or amber specular edge.
+    function needle(warm){
+      const el=document.createElement('canvas');el.width=96;el.height=30;
+      const p=el.getContext('2d'),grad=p.createLinearGradient(0,6,0,23);
+      grad.addColorStop(0,warm?'#f5ad56':'#96c4d7');
+      grad.addColorStop(.27,warm?'#fff5bf':'#f4ffff');
+      grad.addColorStop(.64,warm?'#ffc15c':'#97dce1');
+      grad.addColorStop(1,warm?'#a7521e':'#4b859e');
+      p.shadowColor='#031a29';p.shadowBlur=5;p.shadowOffsetY=3;
+      p.fillStyle=grad;p.beginPath();p.moveTo(4,15);
+      p.bezierCurveTo(21,3,67,7,92,15);p.bezierCurveTo(70,22,23,26,4,15);p.fill();
+      return el;
+    }
+    field={w,h,density,base,sites,needles:[needle(false),needle(true)]};
+    cache.set(ctx,field);
+  }
+  const hard=clamp(state.hard||0),soft=clamp(state.soft||0);
+  const stage=hard**1.8;
+  function particles(zoomed){
+    for(const p of field.sites){
+      if(zoomed&&((p.x-sx)**2+(p.y-sy)**2>(r+15)**2))continue;
+      const grown=smooth((stage-p.rank)/.16);
+      const keep=1-smooth((.87*soft-p.loss)/.19);
+      if(grown*keep<.002)continue;
+      const len=p.size*(.38+.62*stage+1.04*soft)*(.32+.68*grown);
+      const ht=(.88+.45*stage+2.25*soft)*(.8+.12*p.size);
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+      ctx.globalAlpha=grown*keep*p.depth;
+      ctx.drawImage(field.needles[+p.warm],-len/2,-ht/2,len,ht);
+      ctx.restore();
+    }
+  }
+  const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2)};
+  ctx.save();ctx.drawImage(field.base,0,0,w,h);particles(false);
+  // The inset is a second rendering of exactly the selected patch.
+  ctx.lineWidth=1;ctx.strokeStyle='rgba(174,234,235,.73)';
+  circle(sx,sy,r);ctx.stroke();
+  for(const side of [-1,1]){
+    ctx.beginPath();ctx.moveTo(sx+r*.6,sy+side*r*.8);
+    ctx.lineTo(mx-R*.65,my+side*R*.74);ctx.stroke();
+  }
+  circle(mx,my,R+3);ctx.fillStyle='#0a2232';ctx.fill();
+  circle(mx,my,R);ctx.save();ctx.clip();ctx.translate(mx,my);ctx.scale(zoom,zoom);
+  ctx.translate(-sx,-sy);ctx.drawImage(field.base,0,0,w,h);particles(true);ctx.restore();
+  circle(mx,my,R);ctx.lineWidth=1.55;ctx.strokeStyle='#a8dada';ctx.stroke();
+  ctx.restore();
+}
+
+// Side cutaway of a roller hearth and a transfer / cooling station.
+// Colour is symbolic. This renderer never estimates a cooling curve or a property.
+function paintFurnace(ctx,w,h,s) {
+  if(!(w>0&&h>0)) return;
+  const c=ctx, W=165*w/h, tau=2*Math.PI, S=s.stage, t=s.local;
+  const ramp=(a,b,x)=>{
+    const u=Math.max(0,Math.min(1,(x-a)/(b-a)));
+    return u*u*(3-2*u);
+  };
+  const load=S===1?ramp(.075,.365,t)-ramp(.65,.93,t):S===3?ramp(.1,.64,t):0;
+  const door=S===1?ramp(0,.105,t)-ramp(.9,1,t):S===3?ramp(0,.13,t)-ramp(.66,.84,t):0;
+  const air=S===1?ramp(.21,.37,t)-ramp(.65,.8,t):S===3?ramp(.51,.8,t):0;
+  const sol=.76+.24*ramp(700,1000,s.sol), age=.24+.35*ramp(300,650,s.temp);
+  const intensity=S===0?sol:S===1?sol+(age-sol)*ramp(.24,.85,t):age;
+  const steel=S===0?sol:S===1?sol*(1-ramp(.23,.68,t)):S===2?age*ramp(0,.18,t):age*(1-ramp(.45,.98,t));
+  const hotPulse=S===0?t*(1+Math.log1p(s.hold)):S===2?t*(1+Math.log1p(s.h)):0;
+  const k=.98+.02*Math.sin(hotPulse*tau)*Math.sin(Math.PI*t);
+  const L=.036*W,R=.601*W,F=.812*W, center=(L+R)/2, cx=center+(F-center)*load;
+  const box=(x,y,a,b,fill)=>{c.fillStyle=fill;c.fillRect(x,y,a,b)};
+  function line(x,y,u,v,col,l=1){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=l;c.stroke()}
+  function poly(points,fill){
+    c.beginPath();
+    for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);
+    c.closePath();c.fillStyle=fill;c.fill();
+  }
+  function oval(x,y,a,b,fill){
+    c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=fill;c.fill();
+  }
+  const grad=(x,y,a,b,colors)=>{
+    const g=c.createLinearGradient(x,y,a,b);
+    colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g;
+  };
+  const hor=(x,l,...v)=>grad(x,0,x+l,0,v), vert=(y,l,...v)=>grad(0,y,0,y+l,v);
+  function halo(x,y,a,b,rgb,alpha) {
+    if(alpha<=0)return;
+    c.save();c.translate(x,y);c.scale(a,b);
+    const g=c.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,'rgba('+rgb+','+alpha+')');g.addColorStop(1,'rgba('+rgb+',0)');
+    box(-1,-1,2,2,g);c.restore();
+  }
+  c.save();c.scale(h/165,h/165);
+  box(0,0,W,165,vert(0,165,'#102735','#234455','#19303b','#061421'));
+  // Service bay, duct, and two guarded impellers.
+  for(let x=4;x<W;x+=28){line(x,1,x,127,'#92d6ef12');line(x+1,0,x+1,123,'#05202e60')}
+  for(let y=9;y<130;y+=20)line(0,y,W,y,'#98c8de0f');
+  box(F-.11*W,0,.22*W,29,hor(F-.11*W,.22*W,'#0a202c','#31566a','#0c202b'));
+  const fw=W*.28, fx=F-fw/2;
+  box(fx,17,fw,35,vert(17,35,'#80a8b7','#364f5c','#152c38','#334f5d'));
+  box(fx+3,20,fw-6,29,'#081b27');
+  for(let z=0;z<2;z++){
+    const x=F+(z-.5)*fw*.45;
+    for(let i=-3;i<=3;i++)line(x+i*3,21,x+i*3,48,'#193640');
+    c.save();c.translate(x,34.5);c.rotate((z?1:-1)*tau*5*(S===1?ramp(.19,.83,t):S===3?ramp(.44,1,t):0));
+    for(let a=0;a<6;a++){
+      c.rotate(tau/6);
+      c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(0,-11,9,-8);c.quadraticCurveTo(14,-3,8,-4);c.closePath();
+      c.fillStyle=air>.05?'#83d6e5':'#587f90';c.fill();
+    }
+    oval(0,0,3,3,'#b5d2d9');oval(0,0,1.7,1.7,'#20384a');c.restore();
+  }
+  box(fx-2,50,fw+4,4,vert(50,4,'#749aac','#162633'));
+  halo(F,57,fw*.69,55,'43,223,249',.10+air*.23);
+  box(fx+4,53,fw-8,1.8,air>.05?'#9cf5ff':'#538596');
+
+  // Insulated oven shell and chamfered refractory lining.
+  box(L-5,9,R-L+12,124,vert(9,124,'#a0b9be','#526d7c','#293e4a','#0b202b'));
+  box(L-5,11,R-L+12,8,vert(11,8,'#425b68','#152937'));
+  box(L,19,R-L,101,'#121a22');
+  poly([L,19,R,19,R-15,33,L+15,33],vert(19,14,'#59443a','#39281f'));
+  poly([L,19,L+15,33,L+15,106,L,122],hor(L,15,'#664639','#392822'));
+  poly([R,19,R-15,33,R-15,106,R,122],hor(R-15,15,'#392822','#664639'));
+  const span=R-L-30;
+  box(L+15,33,span,75,vert(33,75,'#201b20','#46302a','#25191a'));
+  for(let y=33;y<=105;y+=12){
+    line(L+15,y,R-15,y,'#140f16',1.3);line(L+14,y+1.1,R-14,y+1.1,'#b3886544');
+    for(let x=L+15+(y%24<12?14:28);x<R-15;x+=28) line(x,y,x,y+12,'#211412',1);
+  }
+  for(let x=0;x<=12;x++){
+    const u=x/12;
+    line(L+(R-L)*u,19,L+15+span*u,33,'#170d1060',1);
+  }
+  for(const y of [31,52,72,92]){
+    halo(center,y,(R-L)*.8,25,'255,83,8',intensity*.58*k);
+    line(L+12,y+1,R-12,y+1,'#25181a',6.5);
+    line(L+13,y,R-13,y,'#a33816',4);
+    c.save();c.globalAlpha=intensity*k;
+    line(L+13,y,R-13,y,'#ff851e',3.4);
+    line(L+13,y-.35,R-13,y-.35,'#fff6b7',1.35);
+    c.restore();
+    for(let i=0;i<5;i++){
+      const x=L+11+i*(R-L-22)/4;
+      box(x-2.2,y-3.2,4.4,7.8,hor(x-2,4,'#7c3723','#ebad72','#622d23'));
+    }
+  }
+  halo(center,69,(R-L)*.62,75,'255,101,20',.52*intensity*k);
+  for(let i=0;i<6;i++){
+    const x=center+(.5-i/5)*span*.74;
+    c.beginPath();c.moveTo(x,76);
+    c.bezierCurveTo(x+8*Math.sin(hotPulse*tau+i),62,x-8*Math.sin(hotPulse*tau+i),56,x,42);
+    c.strokeStyle='rgba(255,213,149,'+(.13*intensity)+')';c.lineWidth=1.8;c.stroke();
+  }
+  // Rollers rest on a common axis, turning with the billet's translation.
+  poly([L,101,W-14,101,W-3,131,L-5,131],vert(101,30,'#324b5a','#12232a'));
+  const count=Math.floor((W-L)/17),pitch=(W-L-8)/count,rad=pitch*.43;
+  for(let i=0;i<count;i++){
+    const x=L+(i+.5)*pitch;
+    box(x-rad,110-rad,rad*2,13,hor(x-rad,2*rad,'#22333e','#abc3c8','#394a52'));
+    oval(x,122,rad,rad,vert(122-rad,2*rad,'#a5bfca','#324a56','#112835'));
+    oval(x,122,rad*.74,rad*.74,'#112330');
+    oval(x,122,rad*.46,rad*.46,'#668495');
+    const a=(cx-center)/rad;
+    line(x-2*Math.cos(a),122-2*Math.sin(a),x+2*Math.cos(a),122+2*Math.sin(a),'#1e3745',1.3);
+  }
+  for(let i=0;i<5;i++){
+    const x=L+(.5+i)*(W-L)/5;
+    box(x-6,138,12,18,hor(x-6,12,'#395664','#668091','#193342'));box(x-11,155,22,4,'#0d1c26');
+  }
+  box(L-5,130,W-L+1,11,vert(130,11,'#8199a3','#355364','#0c202c'));
+  for(let x=L;x<W-6;x+=19){oval(x,135,1.6,1.6,'#142631');oval(x,134.5,.75,.75,'#94b2bb')}
+  // One billet, cylindrical end face and mirrored highlight on the rollers.
+  const d=W*.247, x=cx-d/2, y=90, r=14.6, cap=5.8;
+  halo(cx,106,d*.89,30,'254,99,10',.68*steel);
+  halo(cx,y,d,48,'253,78,4',.52*steel);
+  oval(cx,107,d*.65,4,'#03131990');
+  function billet(body,face,edge){
+    oval(x,y,cap,r,body);box(x,y-r,d,2*r,body);
+    oval(x+d,y,cap,r,edge);oval(x+d+.5,y,cap-.7,r-1,face);
+    line(x,y-r+.55,x+d,y-r+.55,edge,1.1);
+  }
+  billet(vert(y-r,2*r,'#5d7889','#d0dfe3','#6c8b9e','#3a5367','#162e40','#385567'),
+    hor(x+d-cap,2*cap,'#a0bbc4','#4d697c','#233b4b'),'#bbd1d7');
+  c.save();c.globalAlpha=steel;
+  billet(vert(y-r,2*r,'#ffb03b','#fff3a5','#ffc139','#ff801b','#ed4708','#ff8521'),
+    hor(x+d-cap,2*cap,'#ffe685','#ff9622','#d44709'),'#fff0ad');
+  c.restore();
+  // Retractable refractory door is in front of the workpiece.
+  const dy=-88*door;
+  c.save();c.beginPath();c.rect(R-4,12,19,94);c.clip();
+  box(R-3,14+dy,14,91,hor(R-3,14,'#23394a','#91a6ae','#344a55','#102431'));
+  for(let i=0;i<8;i++)line(R-1,20+dy+i*10,R+9,20+dy+i*10,'#172632',1);
+  box(R-4,98+dy,16,6,'#a5752e');
+  for(let i=0;i<3;i++)line(R-4+i*5,104+dy,R-1+i*5,98+dy,'#212c34',2.3);
+  c.restore();
+  box(R-6,6,20,11,vert(6,11,'#96b1bc','#4a6472','#162f3e'));
+  for(let x=L;x<R-6;x+=21)oval(x,14.5,1.3,1.3,'#9cb0b4');
+  if(air>0){
+    c.save();c.globalAlpha=air;
+    for(let i=0;i<9;i++){
+      const u=(i-4)/4,x=F+u*fw*.42;
+      c.beginPath();c.moveTo(x,55);c.quadraticCurveTo(x,71,x+u*11,76);
+      c.strokeStyle='#8bfaff80';c.lineWidth=1.1;c.stroke();
+      const p=(t*6+i*.31)%1;
+      line(x+u*p*p*11,55+p*16,x+u*p*p*12,59+p*16,'#cdfaff',1.45);
+    }
+    c.restore();
+  }
+  c.restore();
+}
+
+// Canvas instrument scenes. No imports, remote textures or clocks: a frame is
+// fully determined by the active inputs, viewport and position on the timeline.
+function paintInstrument(ctx,w,h,state) {
+ const {mode,c,stage,progress:p}=state, ink='#e4f1f8',muted='#a3c1d3',mint='#5ce3c5',warm='#ffbb74';
+ const Y=h/172;
+ function colorBand(y,r,palette){
+  const g=ctx.createLinearGradient(0,y-r,0,y+r);
+  palette.forEach((c,i)=>g.addColorStop(i/(palette.length-1),c));return g;
+ }
+ function rect(x,y,a,b,fill,r=0){
+  if(a<=0||b<=0)return;
+  ctx.fillStyle=fill;
+  if(!r){ctx.fillRect(x,y,a,b);return}
+  ctx.beginPath();ctx.roundRect(x,y,a,b,r);ctx.fill();
+ }
+ function line(x,y,a,b,col,width=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke()}
+ function text(x,y,s,col=ink,size=12,align='left',weight=540){
+  ctx.font=weight+' '+size+'px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+  ctx.fillStyle=col;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y);
+ }
+ function dot(x,y,r,col){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
+ function arrow(x,y,dir,color,len){
+  line(x,y,x+dir*len,y,color,1.5);
+  for(const k of [-1,1])line(x+dir*len,y,x+dir*(len-5),y+k*3,color,1.5);
+ }
+ const bg=ctx.createRadialGradient(w*.47,h*.48,10,w*.47,h*.50,w*.61);
+ bg.addColorStop(0,'#1c4257');bg.addColorStop(1,'#091e2d');rect(0,0,w,h,bg);
+ for(let i=1;i<w;i+=22)line(i,0,i,h,'#91bfd00c');
+ for(let i=1;i<h;i+=22)line(0,i,w,i,'#91bfd00c');
+ function grip(x,y,side,sz,accent){
+  ctx.save();ctx.translate(x,y);ctx.scale(side,Math.min(1,Y));
+  rect(0,-12,sz,24,colorBand(0,12,['#314557','#a6bdca','#dde8ee','#556978','#13293c']),2);
+  rect(0,-20,sz*.61,40,colorBand(0,20,['#53687c','#acbcca','#4d697b','#334756','#192c3e','#63798b']),3);
+  rect(0,-17,sz*.55,34,'#233d50',1.6);
+  rect(2,-15,sz*.46,30,colorBand(0,15,['#788999','#233947','#6e8190']),1.5);
+  for(let i=4;i<sz*.45;i+=3)line(i,-13,i,13,'#0e2838ab',1);
+  rect(sz*.6,-18,2.5,36,accent);
+  for(const k of [-9,9]){dot(sz*.32,k,3.4,'#0c2333');dot(sz*.32,k,2.6,'#b7c9d4');line(sz*.32-1,k+1,sz*.32+1,k-1,'#283f53',1.4)}
+  ctx.restore();
+ }
+ function specimen(y,v,threshold,max,co,letter,color){
+  const q=clip01(v/threshold), hit=q>=1,alpha=ease01(p/.22);
+  const L=16,R=w-16,span=R-L,mid=w/2;
+  const len=span*(.485+.034*q),radius=5.7*Y*(1-.08*q),half=len/2;
+  const gSize=span*.18;
+  const y0=y-27*Y,ybar=y+25*Y,head=11*Y;
+  text(L,y0,letter+'  ·  '+co+'% Co',color,12,'left',670);
+  text(R,y0,(hit?'已达  ':'')+fmt(v)+' / '+fmt(threshold)+' MPa',hit?color:ink,w<340?10.5:12,'right',620);
+  const left=mid-half,right=mid+half;
+  ctx.save();ctx.translate(mid,y);
+  // Symmetric round tensile specimen with machined shoulders.
+  ctx.beginPath();
+  for(let side=0;side<2;side++){
+   const s=side?1:-1;
+   if(side===0)ctx.moveTo(-half,s*head);else ctx.lineTo(half,s*head);
+   ctx.lineTo(s*half*.76,s*head);
+   ctx.bezierCurveTo(s*half*.62,s*head,s*half*.64,s*radius,s*half*.49,s*radius);
+   ctx.lineTo(-s*half*.49,s*radius);
+   ctx.bezierCurveTo(-s*half*.64,s*radius,-s*half*.62,s*head,-s*half*.76,s*head);
+   ctx.lineTo(-s*half,s*head);
+  }
+  ctx.closePath();
+  ctx.fillStyle=colorBand(0,head,['#304960','#b5c6d5','#62798c','#e5f4fc','#f3fcff','#92aab8','#33485b','#7993a6','#2e4356']);ctx.fill();
+  ctx.strokeStyle='#d6ebf0a3';ctx.lineWidth=.7;ctx.stroke();ctx.clip();
+  for(let i=-half;i<half;i+=2.2)line(i,-head,i,head,'#eef6fe16',.7);
+  for(const s of [-1,1]){
+   rect(s*half*.43-1,-head,2,2*head,'#203c55c9');
+   rect(s*half*.43+1,-head,1,2*head,color);
+  }
+  if(stage===0){
+   const x=-half+alpha*len;
+   rect(x-2,-head,4,2*head,'#fed59c');rect(-half,-head,alpha*len,2*head,color+'37');
+  }else{
+   rect(-half*.4,-radius,len*.4,radius*2,color+((hit?'a2':'4a')));
+  }
+  ctx.restore();
+  for(const dir of [-1,1]){
+   const pos=dir<0?left:right;
+   grip(pos,y,dir,gSize,color);
+   if(q>0)arrow(pos+dir*gSize*.70,y,dir,color,span*(.028+.022*q));
+  }
+  if(stage===0){
+   let x=L;
+   for(const [name,percent,col] of sampleBars(c,co)){
+    const width=span*percent/100;
+    rect(x,ybar,Math.min(width,Math.max(0,L+span*alpha-x)),4,col);
+    x+=width;
+   }
+  }else{
+   rect(L,ybar,span,4,'#355264',2);rect(L,ybar,span*v/max,4,color,2);
+   const t=L+span*threshold/max;
+   line(t,ybar-3,t,ybar+7,ink,1.5);
+   if(hit){ctx.save();ctx.shadowColor=color;ctx.shadowBlur=8;dot(t,ybar+2,3.2,color);ctx.restore()}
+  }
+ }
+ if(mode==='tensile'){
+  specimen(45*Y,state.va,state.a,state.max,c.a,'A',mint);
+  line(16,h/2,w-16,h/2,'#87a7b02e');
+  specimen(130*Y,state.vb,state.b,state.max,c.b,'B',warm);
+  return;
+ }
+ const d=state,probe=mode==='probe',minX=d.minX,maxX=d.maxX,unit=d.unit,L=21,R=w-19,base=h-26,top=36;
+ const mapX=x=>L+(R-L)*(x-minX)/(maxX-minX);
+ const mapY=y=>base-(base-top)*clip01((y-d.minY)/(d.maxY-d.minY));
+ text(L,17,probe?'Co  ·  经验式查询':d.title,mint,12,'left',620);
+ text(R,17,d.label,ink,12,'right',600);
+ for(let n=0;n<=4;n++) {
+  const x=L+(R-L)*n/4,y=top+(base-top)*n/4;
+  line(x,top,x,base,'#49677970');line(L,y,R,y,'#49677970');
+  text(x,base+14,Number((minX+(maxX-minX)*n/4).toFixed(2))+'%',muted,10.5,'center');
+ }
+ if(d.ref){
+  line(L,mapY(d.ref(minX)),R,mapY(d.ref(maxX)),'#78b8d1',2);
+  text(L+5,top+4,'经验式',muted,10);
+ }
+ const scan=mapX(d.x),front=L+(R-L)*ease01(p/.6);
+ let prev=null;
+ for(const pt of d.points){
+  const x=mapX(pt.x),y=mapY(pt.v);
+  if(x>front)continue;
+  if(prev)line(prev.x,prev.y,x,y,mint,1.8);
+  dot(x,y,4.5,mint);prev={x,y};
+ }
+ const y=d.value===null?base:mapY(d.value);
+ line(scan,top-3,scan,base,warm,1.3);
+ if(d.value!==null){
+  line(L,y,scan,y,'#ffbb7477');
+  dot(scan,y,10,warm+'28');dot(scan,y,4,warm);
+  if(d.draft){dot(scan,y,2,'#183b4c')}
+ }
+ if(!probe&&!d.points.length&&!d.ref&&!d.value)text(w/2,h/2,'等待同条件数据',muted,12,'center');
+ text(scan+(scan>w/2?-6:6),Math.min(base-8,Math.max(top+10,y-13)),Number(d.x.toFixed(2))+'% Co',warm,11,scan>w/2?'right':'left',650);
+}
+
+
 'use strict';
 const $=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel));
 const show=(id,v)=>$(id).innerHTML=v, txt=(id,v)=>$(id).textContent=v;
@@ -418,7 +1006,7 @@ function go(p){
  if(p==='compare') recalc();
  if(p==='age') ageView();
  if(p==='lab') { $('rH').value=config.h;$('rCo').value=config.a;labView() }
- window.scrollTo(0,0);
+ motion.page();window.scrollTo(0,0);
 }
 all('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function plain(x,y,v,color='#576e7b',anchor='middle',weight=450,size=12){
@@ -455,6 +1043,12 @@ function field(k){
  return `<label>${fields[k]}<input id="${k}" type="number" min="${l}" max="${r}" required step="any" title="输入范围 ${l}–${r}"></label>`;
 }
 show('cos',['a','b'].map(field).join(''));
+for(const k of ['a','b']){
+ const label=$(k).parentNode,wrap=document.createElement('div');
+ label.before(wrap);wrap.append(label);
+ wrap.insertAdjacentHTML('beforeend','<input class="coMove" id="drag'+k+'" aria-label="拖动'+k.toUpperCase()+'组钴含量" type="range" min="0" max="15" step="0.1">');
+ $('drag'+k).oninput=()=>{ $(k).value=$('drag'+k).value;$(k).oninput() };
+}
 show('mainFields','<div class="fields">'+['mo','ti'].map(field).join('')+'</div><div class="fields">'+['ni','al'].map(field).join('')+'</div>');
 show('processFields','<div class="fields">'+['sol','hold'].map(field).join('')+'</div><div class="fields">'+['temp','h'].map(field).join('')+'</div>');
 function fill(c){for(const [k,v] of Object.entries(c)) $(k).value=v;probeX=(c.a+c.b)/2;recalc()}
@@ -465,7 +1059,7 @@ function recalc(){
   const bad=Object.keys(fields).find(k=>!inRange(c[k],bounds[k]));
   txt('problem',bad?fields[bad]+' 的输入范围为 '+bounds[bad].join('–')+'。':e.message);return;
  }
- config=c;$('problem').hidden=true;$('results').hidden=false;
+ config=c;$('draga').value=c.a;$('dragb').value=c.b;$('problem').hidden=true;$('results').hidden=false;
  const iron=100-c.ni-c.mo-c.ti-c.al;
  txt('iron',`名义 Fe　A ${fmt(iron-c.a,2)}%　/　B ${fmt(iron-c.b,2)}%`);
  const z=compare(c);
@@ -499,15 +1093,15 @@ function comparisonChart(c,z,line){
    const align=right?'start':'end',shift=right?9:-9,sy=near?(label==='A'?-19:19):(right?(line.length?-20:20):-16);
    body+=path(ix,iy,ix,g.B,color,1,'4 3')+g.point(x,y,color,6)+plain(ix+shift,Math.min(g.B-5,iy+sy),label+'  '+fmt(y),color,align,650,13);
  }
- g.render(body,x=>{probeX=Math.round(x*100)/100;comparisonChart(c,z,line)});
+ graphCo=g;g.render(body,x=>{probeX=Math.round(x*100)/100;comparisonChart(c,z,line);motion.start('probe')});
  if(!$('sweep'))show('probe','<span>查询钴含量</span><input type="range" id="sweep" aria-label="查询钴含量" step="0.01"><span id="readX"></span><b id="readY"></b>');
  const input=$('sweep');input.min=x0;input.max=x1;input.value=probeX;
  txt('readX',fmt(probeX,2)+'% Co');const local=calibrated(line,probeX);
  txt('readY','公式 '+fmt(F(probeX))+' MPa'+(local?'　'+local.mode+' '+fmt(local.v)+' MPa':''));
- input.oninput=()=>{probeX=val('sweep');comparisonChart(c,z,line)};
+ input.oninput=()=>{probeX=val('sweep');comparisonChart(c,z,line);motion.start('probe')};
 }
-for(const k of Object.keys(fields))$(k).oninput=()=>{changed();if(k==='a'||k==='b')probeX=(val('a')+val('b'))/2;recalc()};
-$('reset').onclick=()=>{fill(defaults);changed();toast('已恢复默认条件，试验记录保留。')};
+for(const k of Object.keys(fields))$(k).oninput=()=>{changed();if(k==='a'||k==='b')probeX=(val('a')+val('b'))/2;recalc();motion.start(['sol','hold','temp','h'].includes(k)?'furnace':'tensile',k)};
+$('reset').onclick=()=>{fill(defaults);motion.start('tensile','恢复默认配比');changed();toast('已恢复默认条件，试验记录保留。')};
 
 function ageView(){
  if(!models){
@@ -520,6 +1114,7 @@ function ageView(){
  let z;
  try{z=temperature(models,t,h)}
  catch(e){for(const id of ['ageLegend','aChart','numerics'])show(id,'');txt('ageSummary',e.message);return}
+ $('rangeT').value=t;$('rangeH').value=1000*Math.log(h/.16)/Math.log(234/.16);
  const v=z.value,half=temperature(models,t,h,.0625),delta=Math.abs(v-half.value);
  show('ageSummary',`<div class="val">≈ ${fmt(Math.round(v*2)/2,1)}<small>HRC</small></div><div><b>${t} ℃　×　${h} h</b><div class="muted">${z.exact?'等温响应模型':'在相邻温度之间内插'}　·　按 0.5 HRC 显示</div></div>`);
  show('numerics',`<div class="row">四阶积分步数<strong>${z.count}</strong></div><div class="row">步长减半差值<strong>${delta<.0001?'&lt; 0.0001':fmt(delta,5)} HRC</strong></div><div class="small">仅检查数值积分是否稳定。读图、模型和材料误差需另行评估。</div>`);
@@ -537,12 +1132,14 @@ function ageView(){
  if(!z.exact)body+=g.line(xs.map(x=>[x,temperature(models,t,x).value]),'#755198',2.6,'5 3');
  const col=z.exact?colors[z.lo]:'#755198',sym=g.X(h);
  body+=path(sym,g.T,sym,g.B,col,1.5,'4 3')+g.point(h,v,col,6)+plain(Math.max(g.L+32,Math.min(g.R-29,sym)),g.T-13,fmt(h,2)+' h',col,'middle',640);
- g.render(body,x=>{$('ageH').value=Number(x.toFixed(2));changed();ageView()});
+ graphAge=g;g.render(body,x=>{$('ageH').value=Number(x.toFixed(2));changed();ageView();motion.start('micro','ageH')});
 }
 for(const [id,k] of [['temps','ageT'],['hours','ageH']]){
- $(k).oninput=()=>{changed();ageView()};
- for(const btn of all('#'+id+' button'))btn.onclick=()=>{$(k).value=btn.textContent;changed();ageView()};
+ $(k).oninput=()=>{changed();ageView();motion.start('micro',k)};
+ for(const btn of all('#'+id+' button'))btn.onclick=()=>{$(k).value=btn.textContent;$(k).oninput()};
 }
+$('rangeT').oninput=()=>{$('ageT').value=$('rangeT').value;$('ageT').oninput()};
+$('rangeH').oninput=()=>{$('ageH').value=Number((.16*(234/.16)**(val('rangeH')/1000)).toFixed(2));$('ageH').oninput()};
 function currentTable(c,short=false){
  const result=[];
  for(const [kind,[name,unit]] of Object.entries(metrics)){
@@ -560,7 +1157,7 @@ function context(c){return `Ni ${c.ni}%　Mo ${c.mo}%　Ti ${c.ti}%　Al ${c.al}
 function labView(){
  const c=config;txt('context',context(c));txt('timeTag',c.h+' h');
  show('quick',[c.a,Number(((c.a+c.b)/2).toFixed(4)),c.b].map((x,i)=>`<button type="button" data-co="${x}">${['A','中点','B'][i]} ${x}%</button>`).join(''));
- for(const b of all('[data-co]')) b.onclick=()=>{$('rCo').value=b.dataset.co};
+ for(const b of all('[data-co]')) b.onclick=()=>{$('rCo').value=b.dataset.co;motion.start('ledger','切换含量 · '+b.dataset.co+'% Co')};
  show('matched',currentTable(c));
  const q=audit(rows,c);
  const ys=atTime(groups(match(rows,c,'ys')),c.h),a=calibrated(ys,c.a),b=calibrated(ys,c.b);
@@ -573,18 +1170,19 @@ function labView(){
  txt('total','· '+rows.length);
  const entries=rows.map((r,i)=>[r,i]).reverse().filter(([r])=>!$('filter').checked||sameBase(r,c));
  show('ledger',entries.length?table(['炉号','Co %','时效 ℃ / h','实测','条件','操作'],entries.map(([r,i])=>[escape(r.id),r.co,r.temp+' / '+r.h,metrics[r.kind][0]+' '+r.v+' '+metrics[r.kind][1],`<details><summary>${sameBase(r,c)?'相符':'其他'}</summary>${context(r)}</details>`,`<button class="link" data-del="${i}">删除</button>`])):'<p class="empty">没有符合条件的记录。</p>');
- for(const b of all('[data-del]')) b.onclick=()=>{const n=Number(b.dataset.del);removed={n,row:rows.splice(n,1)[0]};changed();labView()};
+ for(const b of all('[data-del]')) b.onclick=()=>{const n=Number(b.dataset.del);removed={n,row:rows.splice(n,1)[0]};changed();labView();motion.start('ledger','已删除记录')};
  $('undo').hidden=!removed;
 }
-$('undo').onclick=()=>{if(removed){rows.splice(removed.n,0,removed.row);removed=null;changed();labView()}};
-$('filter').onchange=labView;
-$('kind').onchange=()=>{$('measured').max=metrics[$('kind').value][3]};
+$('undo').onclick=()=>{if(removed){rows.splice(removed.n,0,removed.row);removed=null;changed();labView();motion.start('ledger','已恢复记录')}};
+$('filter').onchange=()=>{labView();motion.start('ledger','筛选试验条件')};
+for(const key of ['rCo','rH','measured','heat'])$(key).oninput=()=>motion.start('ledger',key==='measured'?'实测值预览':key==='rCo'?'定位试样含量':key==='heat'?'录入炉号':'匹配保温时间');
+$('kind').onchange=()=>{$('measured').max=metrics[$('kind').value][3];if(page==='lab')motion.start('ledger','切换测量项目')};
 $('add').onsubmit=e=>{
  e.preventDefault();if(rows.length>=2000){toast('单项目最多 2000 行。');return}
  const r={id:$('heat').value.trim(),co:val('rCo'),h:val('rH'),kind:$('kind').value,v:val('measured')};
  for(const k of conditions)r[k]=config[k];
  try{validateRow(r)}catch(e){toast(e.message);return}
- rows.push(r);$('measured').value='';changed();labView();toast('已加入 '+r.id+' 的试验记录。');
+ rows.push(r);$('measured').value='';changed();labView();motion.start('ledger','已录入 · '+metrics[r.kind][0]);toast('已加入 '+r.id+' 的试验记录。');
 };
 function external(){
  show('checks',table(['报告','Ni %','Co %','Mo %','Ti %','Al %','公式','实测屈服','偏差','实测抗拉'],checks.map(m=>{
@@ -616,9 +1214,244 @@ $('file').onchange=async()=>{
 };
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 let resizeTimer;
-window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(page==='compare')recalc();if(page==='age')ageView()},100)});
-fill(defaults);external();
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(page==='compare')recalc();if(page==='age')ageView();motion.refresh()},100)});
 
+// A single interruptible player follows the current page. It never writes to
+// the model inputs or to the project ledger. Every seek recomputes that frame.
+let graphCo=null,graphAge=null;
+const motion=(()=>{
+ const box=$('sim'),canvas=$('picture'),ctx=canvas.getContext('2d'),auto=$('automatic');
+ let current=null,frame=0,playing=false,stamp=0,pos=0,lastConfig=null,lastProbe=null,
+     prevAge={},serial=0,w=0,h=0,device=1,stepButtons=[],prevStage=-1,drag=null;
+ const prefers=matchMedia('(prefers-reduced-motion: reduce)');
+ auto.checked=!prefers.matches;
+ // During pointer scrubbing show the target frame, then play the operation once.
+ // A captured drag may end outside the slider on touch devices.
+ document.addEventListener('pointerdown',e=>{
+  if(e.isPrimary&&e.target.matches('input.coMove,#sweep')){
+   drag={pointer:e.pointerId,sequence:serial,config:lastConfig,age:prevAge,probe:lastProbe};
+  }
+ },true);
+ function endDrag(e){
+  if(!drag||e.pointerId!==drag.pointer)return;
+  const changed=serial!==drag.sequence;
+  drag=null;
+  if(changed&&current&&auto.checked&&e.type!=='pointercancel'){pos=0;play()}
+ }
+ document.addEventListener('pointerup',endDrag,true);
+ document.addEventListener('pointercancel',endDrag,true);
+ window.addEventListener('blur',()=>{drag=null});
+ const buttons=all('[data-mode]');
+ const showIf=(id,value)=>{if($(id).textContent!==value)txt(id,value)};
+ const roundHours=x=>String(Number(x.toFixed(3)));
+ function fitCanvas(){
+  const rect=canvas.getBoundingClientRect();
+  w=Math.round(rect.width);h=Math.round(rect.height);device=Math.min(2,window.devicePixelRatio||1);
+  if(!w||!h)return;
+  if(canvas.width!==Math.round(w*device)||canvas.height!==Math.round(h*device)){
+   canvas.width=Math.round(w*device);canvas.height=Math.round(h*device);
+  }
+ }
+ function transport(){
+  const state=playing?'暂停':pos>=1?'再看':'播放';
+  show('playing',(playing?'Ⅱ':'▶')+' '+state);
+  $('playing').setAttribute('aria-label',playing?'暂停':'播放');
+  box.dataset.playing=String(playing);
+ }
+ function stop(){cancelAnimationFrame(frame);frame=0;playing=false;stamp=0;transport()}
+ function updateFlag(){
+  const f=$('focusMotion'),r=box.getBoundingClientRect();
+  f.hidden=box.hidden||page==='refs'||r.bottom>85;
+ }
+ function resetPointer(){for(const id of ['agePlayhead','coPlayhead'])$(id)?.remove()}
+ function pointer(id,g,x,y,color){
+  if(!g)return;
+  const el=$(id==='agePlayhead'?'aChart':'cChart').querySelector('svg');
+  if(!el)return;
+  let dot=$(id);
+  if(!dot){
+   dot=document.createElementNS('http://www.w3.org/2000/svg','g');
+   dot.id=id;dot.style.pointerEvents='none';
+   dot.innerHTML='<line stroke-dasharray="4 3" stroke-width="1.6" stroke="'+color+'"/><circle r="10" fill="'+color+'" opacity=".2"/><circle r="5" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+   el.appendChild(dot);
+  }
+  const X=g.X(x),Y=g.Y(y);
+  dot.setAttribute('transform','translate('+X+' '+Y+')');
+  dot.firstChild.setAttribute('y1',g.T-Y);dot.firstChild.setAttribute('y2',g.B-Y);
+ }
+ function clear(){stop();current=null;box.hidden=true;resetPointer();updateFlag()}
+ function mount(){
+  if(page==='refs'){clear();return}
+  const host=$(page).querySelector('.grid');
+  if(box.parentNode!==host)host.prepend(box);
+  box.hidden=false;
+  $('simModes').hidden=page!=='compare';$('simName').hidden=page==='compare';
+  txt('simName',page==='age'?'时效组织 · 局部放大':'试验数据对照');
+  updateFlag();
+ }
+ function plotState(data){
+  const {c,mode}=data;
+  const query=mode==='probe',kind=query?'ys':$('kind').value,meta=metrics[kind];
+  const co=query?probeX:val('rCo'),time=query?c.h:val('rH');
+  if(!inRange(co,bounds.a)||!inRange(time,bounds.h))return null;
+  const prior=query?(drag?.probe??lastProbe??c.a):co;
+  if(query)lastProbe=co;
+  const points=atTime(groups(match(rows,c,kind)),time);
+  const record=calibrated(points,co),draft=!query&&$('measured').value!==''&&$('measured').validity.valid;
+  const value=draft?val('measured'):record?.v??null;
+  const minX=Math.max(0,Math.floor(Math.min(c.a,c.b,prior,co,...points.map(q=>q.x)))-1);
+  const maxX=Math.min(15,Math.ceil(Math.max(c.a,c.b,prior,co,...points.map(q=>q.x)))+1);
+  const ref=kind==='ys'?x=>yieldModel(x,c.mo,c.ti):null;
+  const vals=points.map(q=>q.v);
+  if(ref)vals.push(ref(minX),ref(maxX));
+  if(value!==null)vals.push(value);
+  if(!vals.length)vals.push(0,meta[3]);
+  const lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max(.12*(hi-lo),hi*.035);
+  return {prior,co,time,points,value,record,draft,unit:meta[1],title:meta[0],minX,maxX,minY:lo-pad,maxY:hi+pad,ref,kind};
+ }
+ function play(){
+  if(!current)return;
+  stop();if(pos>=1)pos=0;playing=true;stamp=0;transport();draw();
+  frame=requestAnimationFrame(tick);
+ }
+ function tick(now){
+  if(!playing||!current)return;
+  if(!stamp)stamp=now;
+  const dt=now-stamp;
+  if(dt>=1000/40){
+   stamp=now;
+   pos=clip01(pos+Math.min(140,dt)*Number($('rate').value)/current.track.ms);
+   draw();
+  }
+  if(pos>=1)stop();else frame=requestAnimationFrame(tick);
+ }
+ function seek(p){stop();pos=clip01(p);transport();draw()}
+ function start(mode,action='',manual=false){
+  if(page==='refs'||(page!=='age'&&!config)){clear();return}
+  const old=drag?.config??lastConfig,c=config?{...config}:null;
+  const data={mode,c,track:tracks[mode],action};
+  if(mode==='micro'){
+   data.t=val('ageT');data.hours=val('ageH');
+   if(!models||!inRange(data.t,[426.7,537.8])||!inRange(data.hours,[.16,234])){clear();return}
+   if(action==='ageT'||action==='ageH'){
+    const valNow=val(action),prev=(drag?.age??prevAge)[action];
+    data.action=(action==='ageT'?'温度 ':'保温 ')+(prev!=null&&prev!==valNow?prev+' → ':'')+valNow+(action==='ageT'?' ℃':' h');
+   }
+   prevAge={ageT:data.t,ageH:data.hours};
+  }
+  if(mode==='probe'||mode==='ledger'){
+   const plot=plotState(data);if(!plot){clear();return}Object.assign(data,plot);
+  }
+  if(page==='compare'){
+   if(Object.hasOwn(fields,action)){
+    const unit=['sol','temp'].includes(action)?' ℃':['h','hold'].includes(action)?' h':'%';
+    data.action=fields[action].replace('　',' ').replace(' ℃','').replace(' h','')+'  '+(old&&old[action]!==c[action]?old[action]+' → ':'')+c[action]+unit;
+    data.key=action;
+   }
+   lastConfig=c;
+   if(mode!=='probe')lastProbe=null;
+  }
+  stop();resetPointer();mount();
+  current=data;prevStage=-1;
+  box.dataset.mode=mode;box.dataset.sequence=String(++serial);
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+  const steps=data.track.steps;
+  show('simSteps',steps.map((s,i)=>`<button type="button" aria-label="第${i+1}步，${s}"><em>0${i+1}</em>${s}</button>`).join(''));
+  stepButtons=all('#simSteps button');
+  stepButtons.forEach((btn,i)=>btn.onclick=()=>{
+   const lo=i?data.track.ends[i-1]:0,hi=data.track.ends[i];
+   seek(i===steps.length-1?1:lo+(hi-lo)*.58);
+  });
+  fitCanvas();pos=0;
+  if(drag&&!manual){
+   // The current geometry and labels follow the slider even before pointerup.
+   seek(auto.checked&&mode==='tensile' ? .67 : 1);
+  }else if(auto.checked||manual){
+   if(mode==='furnace'&&['temp','h'].includes(data.key))pos=.48;
+   play();
+  }else seek(1);
+ }
+ function draw(){
+  if(!current||!w||!h||box.hidden)return;
+  const a=current,{mode,c,action,track}=a;
+  const s=stepState(track.ends,pos),i=s.stage,l=s.local;
+  if(prevStage!==i){
+   prevStage=i;box.dataset.stage=String(i);
+   stepButtons.forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
+  }
+  $('seek').value=Math.round(pos*1000);
+  showIf('simTime',Math.round(pos*100)+'%');
+  let event=action,read='',note='',limit='';
+  ctx.save();ctx.setTransform(device,0,0,device,0,0);ctx.clearRect(0,0,w,h);
+  if(mode==='tensile'){
+   const z=loadingState(c,pos);
+   paintInstrument(ctx,w,h,{...s,...z,c,mode});
+   event=event||'A、B 组同步对照';
+   const first=c.a<c.b?'A':'B',next=first==='A'?'B':'A';
+   read=i===0?'Co '+c.a+'% / '+c.b+'%':i===3?signed(z.b-z.a)+' MPa':fmt(z.stress)+' MPa';
+   const amount={mo:28.3,ti:80.1}[a.key];
+   const desc=amount?'两组的 '+(a.key==='mo'?'Mo':'Ti')+' 项均为 '+fmt(amount*c[a.key]*KSI)+' MPa，钴含量差不变。':['ni','al'].includes(a.key)?'同步调整铁余量。该元素不进入屈服强度经验式。':'A、B 组按同一经验式估算，钴含量差为 '+Number(Math.abs(c.a-c.b).toFixed(3))+' 个百分点。';
+   note=[desc,'同步提高示意应力，两组各自的白线标出估算屈服点。',first+' 组先达到 '+fmt(Math.min(z.a,z.b))+' MPa，'+next+' 组继续加载。','B 组比 A 组'+(z.b>z.a?'高 ':'低 ')+fmt(Math.abs(z.b-z.a))+' MPa。'+(amount||['ni','al'].includes(a.key)?'共同成分不改变公式差值。':'差值由 Co 项决定。')][i];
+   limit='经验式对照 · 位移放大，不计算应变';
+  }else if(mode==='furnace'){
+   paintFurnace(ctx,w,h,{...s,...c});
+   event=event||'共用热处理制度';
+   read=[c.sol+' ℃ · '+roundHours(c.hold*l)+' h','转运与冷却',c.temp+' ℃ · '+roundHours(c.h*l)+' h',c.temp+' ℃ × '+c.h+' h'][i];
+   note=['固溶保温，共 '+c.hold+' h。画面按步骤压缩时间。','工件移出、冷却，再送入时效炉。','时效保温，共 '+c.h+' h。两组使用相同的温度与时间。','已按这套工艺匹配试验。成分公式不随温度或时间改变。'][i];
+   limit='工艺顺序示意 · 炉色不代表实测温度';
+  }else if(mode==='micro'){
+   const f=agingState(models,a.t,a.hours,pos);
+   paintMicro(ctx,w,h,f);
+   event=event||a.t+' ℃ · 目标 '+a.hours+' h';
+   read=roundHours(f.hours)+' h · ≈ '+fmt(Math.round(f.v*2)/2,1)+' HRC';
+   const earlier=f.hours>.16?temperature(models,a.t,Math.max(.16,f.hours*.94)).value:f.v;
+   note=!i?'从固溶态出发，放大镜跟踪同一片板条区域。':
+    i===3?'到达目标时刻。曲线光标与硬度读数对应同一步。':
+    f.v<earlier-.015?'硬度曲线下降，画面用较粗、较疏的粒子示意软化。':
+    f.v>earlier+.015?'硬度正在上升，放大区用细小析出相示意硬化。':'这一段硬度变化较小，可拖动进度对比前后状态。';
+   limit='8.63% Co 参考钢 · 粒径与数量仅作示意';
+   if(f.hours)pointer('agePlayhead',graphAge,f.hours,f.v,'#ae4a1c');else $('agePlayhead')?.remove();
+  }else if(mode==='probe'){
+   const x=a.prior+(a.co-a.prior)*ease01((pos-.12)/.65),value=a.ref(x);
+   paintInstrument(ctx,w,h,{...s,...a,x,value,label:fmt(value)+' MPa'});
+   pointer('coPlayhead',graphCo,x,value,'#08796e');
+   read=fmt(x,2)+'% Co';event='沿成分曲线查询';
+   note='当前估算 '+fmt(value)+' MPa。'+(a.record&&i===2?a.record.mode+' '+fmt(a.record.v)+' MPa。':'蓝线为成分经验式。');
+   limit='查点不改变 A、B 两组的输入';
+  }else{
+   const precision=a.kind==='hrc'?1:0,v=a.value;
+   const label=v===null?a.unit:fmt(v,precision)+' '+a.unit;
+   const x=a.minX+(a.co-a.minX)*ease01(pos/.4);
+   paintInstrument(ctx,w,h,{...s,...a,x,value:pos<.4?null:v,label});
+   event=action||'试验校准 · '+a.title;
+   read=v===null?a.co+'% Co':label;
+   note=(a.draft?'待录入，尚未计入对照。':a.record?a.record.mode+'，'+a.time+' h。':'当前点没有同条件测量或内插值。');
+   if(a.ref&&v!==null)note+='相对公式 '+signed(v-a.ref(a.co))+' MPa。';
+   limit='绿点为项目数据 · 橙色定位当前含量';
+  }
+  ctx.restore();
+  showIf('eventName',event);showIf('frameRead',read);showIf('frameNote',note);showIf('frameLimit',limit);
+  if(canvas.getAttribute('aria-label')!==note)canvas.setAttribute('aria-label',note);
+  $('seek').setAttribute('aria-valuetext',track.steps[i]+' '+Math.round(pos*100)+'%');
+ }
+ $('playing').onclick=()=>playing?stop():play();
+ $('replay').onclick=()=>{pos=0;play()};
+ $('seek').oninput=()=>seek(val('seek')/1000);
+ auto.onchange=()=>auto.checked?(pos=0,play()):seek(1);
+ prefers.addEventListener?.('change',e=>{if(e.matches){auto.checked=false;seek(1)}});
+ buttons.forEach(b=>b.onclick=()=>start(b.dataset.mode,'',true));
+ $('focusMotion').onclick=()=>{box.scrollIntoView({block:'start'});if(!playing)play()};
+ window.addEventListener('scroll',updateFlag,{passive:true});
+ document.addEventListener('visibilitychange',()=>{stamp=0});
+ new ResizeObserver(()=>{fitCanvas();draw();updateFlag()}).observe(canvas);
+ return {start,clear,refresh:()=>{fitCanvas();draw();updateFlag()},page:()=>{
+   if(page==='compare')start('tensile');
+   else if(page==='age')start('micro');
+   else if(page==='lab')start('ledger');
+   else clear();
+ }};
+})();
+fill(defaults);external();motion.page();
 
 })();</script>
 </body></html>
