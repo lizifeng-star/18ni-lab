@@ -206,14 +206,196 @@ input.coMove{padding:0;margin:8px 0 0;width:100%;background:transparent;accent-c
 #cos>div:last-child label{color:var(--amber)}
 #cos>div:first-child input.coMove{accent-color:var(--teal)}
 #cos input.coMove{height:16px}
+
+.kx-layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:20px;align-items:start}
+.kx-body{display:grid;gap:14px;min-width:0}
+.kx-controls .small{margin-top:7px}
+.kx-controls hr{margin:15px 0}
+.kx-controls .note{font-size:12px}
+.kx-set{margin:13px 0}
+.kx-set label{display:flex;align-items:center;gap:6px;justify-content:space-between;font-size:13px;font-weight:610}
+.kx-set input[type=number]{width:88px;text-align:right;height:33px;margin:0;padding:4px 6px}
+.kx-set input[type=range]{height:17px;accent-color:var(--teal);margin:5px 0 0;display:block;padding:0;border:0;background:transparent;cursor:pointer}
+.kx-set .kx-end{font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between}
+.kx-set.k-b input{accent-color:var(--amber)}
+.k-a label,.k-a input{color:var(--teal)}
+.k-b label,.k-b input{color:var(--amber)}
+.k-presets button:first-child{flex:1.7}
+#kImport{font-size:12px}
+#kError{font-weight:550;color:#ae341a}
+.kx-instrument{border-radius:14px;background:#0f2c3d;min-width:0;overflow:hidden;box-shadow:0 4px 10px #112f3b14;color:#fff}
+.kx-line,.kx-phases,.kx-legend,.kx-lab{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kx-line{padding:13px 18px}
+.kx-phases{gap:4px}
+.kx-phases button{color:#c9dce3;padding:5px 12px;font-size:13px;border-radius:6px;white-space:nowrap}
+.kx-phases button:hover,.kx-phases button[aria-pressed=true]{color:#e7fffa;background:#275360}
+#kClock{color:#cae9f1;font-size:13px;white-space:nowrap}
+.kx-fields{display:grid;grid-template-columns:1fr minmax(248px,32%) 1fr;gap:14px;align-items:center;padding:0 18px;}
+.kx-lens{min-width:0;position:relative;border:1px solid #456071;border-radius:10px;overflow:hidden;background:#132e40}
+.kx-lens canvas{width:100%;height:auto;aspect-ratio:1/1;display:block}
+.kx-lab{background:#132e40;padding:7px 11px;gap:3px;font-size:13px;white-space:nowrap}
+.kx-lab b,.kx-measure span:first-child{color:#75ebd1}
+.kx-lens:last-child .kx-lab b,.kx-measure span:last-child{color:#ffc07e}
+.kx-lab span{font-size:11px;color:#d6e8f4}
+.kx-read{display:flex;flex-direction:column;align-self:stretch;justify-content:center;gap:3px;padding:7px 0;min-width:0}
+.kx-measure{display:grid;grid-template-columns:1fr 1.45fr 1fr;align-items:center;text-align:center;flex:1;line-height:1.3;border-bottom:1px solid #ffffff18;padding:4px 0;gap:2px}
+.kx-measure:last-child{border:0}
+.kx-measure span{font-size:17px;font-weight:610;letter-spacing:-.3px}
+.kx-measure small{color:#ecf5fa;font-size:12px}
+.kx-measure i{font-style:normal;font-size:10px;color:#afc8d5;display:block}
+.kx-legend{color:#b2ccd7;font-size:11.5px;margin:10px 18px 0;line-height:1.5}
+.kx-player{padding:12px 18px 14px}
+#kPlay{color:#113445;background:#85dfcb;padding:5px 10px;border-radius:6px;min-width:65px}
+#kTime,#kSpeed{margin:0;padding:0;font-size:12px}
+#kTime{flex:1;min-width:30px;height:24px;accent-color:#81e5cc;cursor:pointer;border:0;background:transparent}
+#kSpeed,#kCurve{width:auto;padding:3px 6px;border:1px solid #69808c;background:#12344a;color:white;height:30px}
+#kCurve{font-size:13px;margin:0;background:#f4f8f9;color:var(--ink);border-color:#cadadc}
+.kx-status{background:#e3f1ef;border-radius:9px;padding:11px 16px;font-size:13px;color:#115a56;line-height:1.65}
+.kx-status[data-warn=true]{background:#fff0dc;color:#884a0e}
+.kx-keys{margin-top:12px}
+.kx-after{margin-top:18px}
+#kMethods p{font-size:13.5px;line-height:1.85;margin:8px 0;color:#49606e}
+#kMethods h3{margin-top:20px;font-size:15px}
+#kMethods details,#kBreakdown{margin:12px 0;padding:14px 15px;background:#f8fafb;border-radius:8px}
+#kMethods .formula{font-size:14px}
+#kOutcome td:nth-child(2){color:#096e64;font-weight:600}
+#kOutcome td:nth-child(3){color:#a55011;font-weight:600}
+#kPlot{touch-action:pan-y}
+@media(max-width:1100px){
+ .kx-layout{grid-template-columns:240px minmax(0,1fr);gap:13px}
+ .kx-controls{padding:16px}
+ .kx-fields{gap:9px;padding:0 12px;grid-template-columns:1fr minmax(185px,32%) 1fr}
+ .kx-measure span{font-size:14px}.kx-measure small{font-size:11px}.kx-measure i{font-size:10px}
+ .kx-line{padding:10px 12px}
+ .kx-phases button{padding:5px 7px;font-size:12px}
+ .kx-lab{font-size:12px;padding:6px 8px}
+ .kx-controls .choices{flex-wrap:wrap}
+ #nav{gap:14px}
+}
+@media(max-width:950px){
+ .kx-layout{grid-template-columns:100%}
+ .kx-layout>.controls{display:block}
+ #kinFields{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+ .kx-set label{flex-wrap:wrap}.kx-set input[type=number]{width:74px}
+ .kx-controls .choices{max-width:380px;margin:2px 0 7px}
+ .kx-controls hr{margin:8px 0}.kx-controls details{margin-top:7px}
+ .kx-controls .note{margin-top:8px}.kx-set{margin:7px 0}
+ #kTuneFields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+}
+@media(max-width:650px){
+ #nav{gap:1px}#nav button{font-size:12px;padding:2px}
+ .kx-controls .small,.kx-controls .note{font-size:11px}
+ .kx-line{padding:8px 10px;flex-wrap:wrap;gap:4px}
+ .kx-phases{justify-content:space-between;width:100%}
+ .kx-phases button{font-size:11.5px;padding:5px 6px}
+ #kClock{font-size:12px;margin:1px auto}
+ .kx-fields{grid-template-columns:1fr 1fr;gap:8px;padding:0 10px}
+ .kx-fields .kx-read{grid-row:2;grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:0}
+ .kx-measure{padding:4px 0;grid-template-columns:1fr 1.55fr 1fr}
+ .kx-measure small{font-size:10px}.kx-measure i{font-size:9px}
+ .kx-measure span{font-size:12px}.kx-lab{font-size:11px;padding:6px 7px}
+ .kx-lab span{font-size:10px}
+ .kx-legend{font-size:10.5px;display:block;margin:7px 10px 0}
+ .kx-legend span{display:block}
+ .kx-player{gap:8px;padding:8px 10px 10px;flex-wrap:wrap}#kPlay{min-width:50px;padding:4px}
+ .kx-player .auto{font-size:10px}#kSpeed{padding:0 2px;width:48px}
+ #kinFields{grid-template-columns:1fr 1fr;gap:0 15px}
+ #kTuneFields{display:block}
+ .kx-controls .choices{display:flex;margin:1px 0;max-width:none}
+ #kImport{font-size:11px}.kx-controls hr{display:none}
+ .kx-controls label{font-size:11px;gap:3px}
+ .kx-set input[type=number]{font-size:13px;height:28px;width:58px}
+ .kx-set .kx-end{display:none}
+ .kx-controls .small{line-height:1.5}
+ #jumpMethod{display:none}
+ .kx-controls .note{padding:7px 10px;line-height:1.5}
+ .kx-instrument{scroll-margin-top:6px}
+ #kCurve{font-size:11px;max-width:155px}
+ #kMethods details,#kBreakdown{padding:8px}
+ .kx-status{font-size:12px;padding:10px}
+}
+@media(max-width:385px){
+ .kx-fields .kx-read{grid-template-columns:1fr 1fr;gap:2px 5px}
+ .kx-measure span{font-size:11px}.kx-measure small{font-size:9px}
+ #nav button{font-size:11px}.kx-player{gap:4px}
+}
 </style></head><body>
 <header><div class="shell bar">
  <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11ZM4 11l16 9 16-9M20 20v18M12 7l16 9v18M12 34V16L28 7" stroke="#85c4bf" stroke-width="1.7" fill="none"/><circle cx="20" cy="20" r="4.4" fill="#ffbd76"/></svg><div>18Ni 试验台<small>马氏体时效钢</small></div></div>
- <nav id="nav"><button data-page="compare" class="active">成分对比</button><button data-page="age">时效曲线</button><button data-page="lab">试验校准</button><button data-page="refs">模型依据</button></nav>
+ <nav id="nav"><button data-page="precip" class="active">析出仿真</button><button data-page="compare">成分对比</button><button data-page="age">时效曲线</button><button data-page="lab">试验校准</button><button data-page="refs">模型依据</button></nav>
  <div class="actions"><button id="open" title="打开本工具保存的 JSON 文件">打开项目</button><input type="file" id="file" accept=".json,application/json" hidden><button id="save" class="save">保存项目 ↓</button></div>
 </div></header>
 <main class="shell">
- <section id="compare">
+ <section id="precip" hidden>
+ <div class="heading"><div><div class="eyebrow">18Ni300　/　增材钢直接时效</div><h1>析出相演变与强度对比</h1></div><button class="link" id="jumpMethod">查看计算依据和检验误差 ↓</button></div>
+ <div class="kx-layout">
+  <aside class="panel controls kx-controls">
+   <div class="row"><h2>仿真条件</h2><button id="kReset" class="link">恢复默认</button></div>
+   <p class="small">固定 Ni 18%、Mo 5%、Ti 0.70%、Al 0.10%，改变 Co 时由 Fe 补足。</p>
+   <div id="kinFields"></div>
+   <div class="choices k-presets"><button id="kRef">复算 500 ℃ 参考点</button><button id="kSwap">交换 A / B</button></div>
+   <button id="kImport" class="link">从成分对比页带入 Co、温度和时间</button>
+   <div class="small" id="kError" role="status" hidden></div>
+   <hr><details id="kTuning"><summary>调整模型假设</summary><div id="kTuneFields"></div>
+    <div class="choices"><button id="kZero">关闭钴加速</button><button id="kProxy">恢复文献估计</button></div>
+    <div class="small">β 为每个 Co 质量百分点的时间系数，Q 单位为 kJ/mol。τ 是假设的等效粗化时间，尚未用该钢试验标定。</div></details>
+   <div class="note" id="kBeta"></div>
+   <div class="small">本页用增材钢数据估算。不能直接代表锻轧钢，也不能用于验收。成分对比页保留独立经验式。</div>
+  </aside>
+  <div class="kx-body">
+   <div class="kx-instrument">
+    <div class="kx-line"><div class="kx-phases" id="kPhases"><button data-phase="-1">三相合计</button><button data-phase="0">富 Ti 相</button><button data-phase="1">富 Mo 相</button><button data-phase="2">μ 相</button></div><span id="kClock"></span></div>
+    <div class="kx-fields">
+     <div class="kx-lens"><div class="kx-lab"><b id="kLabelA"></b><span id="kCountA"></span></div><canvas id="kCanvasA" role="img" aria-label="A 组析出相投影"></canvas></div>
+     <div id="kReadings" class="kx-read"></div>
+     <div class="kx-lens"><div class="kx-lab"><b id="kLabelB"></b><span id="kCountB"></span></div><canvas id="kCanvasB" role="img" aria-label="B 组析出相投影"></canvas></div>
+    </div>
+    <div class="kx-legend"><span id="kScale">100 × 100 × 10 nm 固定体积 · 等体积球投影</span><span id="kWhich">力学性能按三相合计估算</span></div>
+    <div class="transport kx-player"><button id="kPlay">▶ 播放</button><button id="kStart">↺ 重播</button><input type="range" min="0" max="1000" value="1000" id="kTime" aria-label="当前保温进度"><select id="kSpeed" aria-label="析出动画倍速"><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="2">2.0×</option><option value="4">4.0×</option></select><label class="auto"><input type="checkbox" id="kAuto">调参后播放</label></div>
+   </div>
+   <div id="kStatus" class="kx-status"></div>
+   <div class="panel compact">
+    <div class="row"><h2>随保温时间变化</h2><select id="kCurve" aria-label="曲线指标"><option value="ys">屈服强度 · MPa</option><option value="uts">抗拉强度 · MPa</option><option value="diameter">等效球径 · nm</option><option value="density">数密度 · 10²³ m⁻³</option><option value="fraction">体积分数 · %</option><option value="gain">屈服增量 · MPa</option><option value="gap">等效障碍间距 · nm</option></select></div>
+    <div class="row kx-keys"><div id="kLegend" class="legend"></div><button class="link" id="kExport">导出时间序列 ↓</button></div>
+    <div id="kPlot" class="plot"></div><div class="small">点选曲线可定位动画。强度值按另一种增材钢时效前后的拉伸数据缩放，未经同炉验证。橙色提示表示超出微观参考样本的时间范围。</div>
+   </div>
+  </div>
+ </div>
+ <div class="panel compact kx-after"><div class="row"><h2 id="kFinal">最终性能</h2><span class="tag">半经验情景估算</span></div><div id="kOutcome"></div>
+  <div id="kExplain" class="small"></div>
+  <h3 style="margin-top:17px">钴作用系数对屈服差值的影响</h3>
+  <div id="kSensitivity"></div>
+  <p class="small">除 β 外其他条件不变。β = 0 关闭了本模型中钴改变时效速度的唯一途径，β = 0.10 是敏感性示例，β = 0.19 来自无 Ti 钢的电阻率近似。这些值不代表预测上下限。各项差值在取整前计算。</p>
+  <details><summary>各相分项与数值核对</summary><div id="kBreakdown"></div></details>
+ </div>
+ <div class="panel compact kx-after" id="kMethods">
+  <h2>模型怎样从时效条件算到强度</h2>
+  <div class="note">本页是简化的三类析出相动力学模型，未接入热力学数据库。不同文献的制备路线、试样和测试方法有差异。两组结果适合比较模型假设、选择试验条件，不能据此确定实际炉次的性能。</div>
+  <h3>01　30 分钟留点检验</h3>
+  <p>微观数据取自 <a href="https://odr.chalmers.se/server/api/core/bitstreams/90a01d82-25e7-415d-bd3a-278f102fab56/content" target="_blank" rel="noopener">Hermansson（2021）表 2.1、4.5–4.7 ↗</a>。激光粉末床熔融（LPBF）制备的 18Ni300 钢直接在 500 ℃ 时效。模型使用成形态、15 min 与 180 min 的原子探针数据。15 min 富 Mo 相选较常见区域，未使用富集区。下表单独检验 30 min 的结果，斜线分隔不同测区，不能当作置信区间。</p>
+  <div id="kHoldout"></div>
+  <p id="kValidation"></p>
+  <details><summary>原始测点、微分方程与参数来源</summary>
+   <div id="kInputs"></div>
+   <p>表内数密度以 10²³ m⁻³ 计，体积分数以 % 计。富 Ti 相为 Ni₃(Ti,Mo)，富 Mo 相为 Ni₃(Mo,Ti)，μ 相按 Fe₇Mo₆ 型处理。初始未识别的两相按零处理。各测区不同，三相相加为建模近似。粒径为总体积反算的等体积球径 D₃₀，不代表针状颗粒的实际长度或显微照片里的平均直径。</p>
+   <div class="formula">u = t exp{ 1000Q/R · [1/773.15 − 1/(T+273.15)] + β(Co − 9) }</div>
+   <p>u 为折算到 500 ℃、9% Co 的等效小时。表观活化能 Q 默认取 <a target="_blank" rel="noopener" href="https://www.sciencedirect.com/science/article/pii/S0925838804012563">Pardal 等的 132 kJ/mol ↗</a>，R 为气体常数。β 默认取 0.19。根据 <a target="_blank" rel="noopener" href="https://www.scielo.br/j/mr/a/xvwjxLqcWGWrMSx3sSYpZqd/?format=pdf&amp;lang=en#page=3">电阻率曲线图 4a ↗</a>及 <a target="_blank" rel="noopener" href="https://www.asminternational.org/one-minute-mentor-resistivity-of-maraging-steels/">ASM 试验说明 ↗</a>，在约 455 ℃ 下，18Ni–5Mo 无 Ti 合金的 0% 和 8% Co 样本完成各自电阻率降幅一半约需 10 与 2.1 h。取 ln(10/2.1)/8 的近似值作跨材料假设。它只改变等效时间，不改变平衡相量、基体强度或析出相种类。这是本模型对钴效应的重要限制。</p>
+   <div class="formula">dy/du = p k uᵖ⁻¹ (y₀ + A − y)　　 D₃₀ = [6f/(πNᵥ)]⅓</div>
+   <p>对每一相分别积分体积分数和数密度。两类 Ni₃ 相取 p=1，μ 相用 p=2 表示迟滞。按两个非零时刻反解 A、k。富 Ti 相的数密度先升后降，另用 dN/du = [A k exp(−ku) − λN]/(1+λu)，其中 k 取同相的体积分数参数。采用四阶龙格－库塔积分，等效步长上限 15 秒。等效 3 h 后各相体积分数固定，数密度按 N₃/[1+(u−3)/τ] 下降，对应立方粒径线性增加。默认 τ=12 h 仅是示例，未实测。未模拟高温逆转奥氏体或相的再溶解。</p>
+   <div id="kFitted"></div>
+   <p>视野粒子数为 Nᵥ × 10⁻²² m³ 后四舍五入。球心在视野内即计数，允许投影重叠。两组使用相同随机种子。粒子位置、深浅和基体纹理只作示意，三维体积分数不等于二维亮点面积占比。切换相只影响颗粒视野和相应微观读数。</p>
+  </details>
+  <h3>02　怎样估算力学性能</h3>
+  <p>以总数密度与总体积分数计算 D₃₀。用切过与绕过两种强化关系的归一化较小值描述阻力。<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.matdes.2025.114114">Ali 等的切过与绕过模型 ↗</a> 和 <a target="_blank" rel="noopener" href="https://www.mdpi.com/1996-1944/16/13/4749">Materials 2023 的式 4 及表 5 ↗</a> 提供关系形式、柏氏矢量和拉伸标度参考。</p>
+  <details><summary>查看强度映射与两端数据</summary>
+   <div class="formula">L ≈ (NᵥD)⁻¹ᐟ² − D　　 C ∝ √(fD)　　 O ∝ ln[L/(2b)] / L</div>
+   <p>D、L、b 统一使用 nm，Nᵥ 换算为 nm⁻³，b = 0.249 nm。假设切过和绕过在 3 等效小时交叉，取 I = min(C/C₃, O/O₃)。这会使曲线在该点附近转折，不能据此认定最佳时效时间。切换时刻、样品形貌和热处理路线都会影响强度。</p>
+   <p>同类增减材复合制造钢 240 W 组的成形态屈服与抗拉强度分别为 1006、1158 MPa，490 ℃ 直接时效 6 h 后为 1884、1950 MPa。按名义 9% Co 将这两个状态转移至当前模型，令 S=(I−I₀)/(I₄₉₀℃×₆ₕ−I₀)。屈服取 1006+878S，抗拉取 1158+792S，单位为 MPa。抗拉与屈服共用同一映射，未独立拟合。模型不能预测断裂韧度、疲劳寿命和延伸率。</p>
+  </details>
+ </div>
+</section>
+
+ <section id="compare" hidden>
   <div class="heading"><div><div class="eyebrow">01　/　成分对比</div><h1>钴含量对屈服强度的影响</h1></div><div class="headnote"><span class="dot"></span> 单变量对照　·　铁补足余量</div></div>
   <div class="grid">
    <aside class="panel controls">
@@ -225,7 +407,8 @@ input.coMove{padding:0;margin:8px 0 0;width:100%;background:transparent;accent-c
     <hr><div class="row"><h3>共同试验条件</h3><span class="subtag">用于匹配实测</span></div>
     <div class="fields" id="processFields"></div>
     <p class="small">Ni、Al 和热处理条件用于筛选你的试验记录。成分公式只使用 Co、Mo、Ti。</p>
-    <button class="primary" data-page="lab">录入同条件试验 <span>→</span></button>
+    <button class="primary" id="kFeed">按本页钴含量与时效做析出仿真 →</button>
+    <button class="link" data-page="lab" style="margin-top:12px">录入同条件试验 <span>→</span></button>
    </aside>
    <div class="stack">
     <div class="panel bigpane">
@@ -292,9 +475,10 @@ input.coMove{padding:0;margin:8px 0 0;width:100%;background:transparent;accent-c
   </div>
  </section>
  <section id="refs" hidden>
-  <div class="heading"><div><div class="eyebrow">04　/　模型依据</div><h1>数据来源与计算边界</h1></div><span class="headnote">18Ni 试验台　/　v0.2.0</span></div>
+  <div class="heading"><div><div class="eyebrow">04　/　模型依据</div><h1>数据来源与计算边界</h1></div><span class="headnote">18Ni 试验台　/　v0.3.0</span></div>
   <div class="stack">
    <article class="panel compact"><h2>动画怎样对应你的操作</h2>
+    <p><button class="link" data-page="precip">析出仿真页</button>使用增材钢参考数据。请在该页底部查看微观测点、迁移假设及留点检验。下文说明其余模块。</p>
     <p>改成分会重新对比两根试样。加载共用一把应力标尺，试样各自在公式估算的屈服值处停止。夹具位移仅为演示，不能据此读取应变。切换到热处理炉可以查看固溶、转运冷却、时效和出炉。步长按演示需要压缩，画面不用于判断实际温度场或冷却速度。</p>
     <p>时效页使用固定的 8.63% Co 参考钢。从约 30 HRC 的固溶态直接切换到 0.16 h，再沿对数时间推进。每帧按同一硬度模型求值。板条与析出相为定性示意，未计算粒径、数量或真实相分数。可点击任一阶段暂停查看、拖动时间轴或调整倍速。</p>
    </article>
@@ -328,7 +512,7 @@ input.coMove{padding:0;margin:8px 0 0;width:100%;background:transparent;accent-c
    </article>
   </div>
  </section>
- <footer><span>18Ni 试验台　v0.2.0</span><span id="status">本地离线运行　·　项目需手动保存</span></footer>
+ <footer><span>18Ni 试验台　v0.3.0</span><span id="status">本地离线运行　·　项目需手动保存</span></footer>
  </main><div id="toast" role="status" hidden></div>
  <button id="focusMotion" hidden>↑ 查看动画</button>
  <div id="sim" class="sim" hidden aria-label="操作联动动画">
@@ -555,6 +739,241 @@ function sampleBars(c,co){
  return [['Fe',fe,'#8ea6b8'],['Ni',c.ni,'#67c7e5'],['Mo',c.mo,'#a59bea'],['Ti',c.ti,'#ffd68a'],['Al',c.al,'#eaeff2'],['Co',co,'#f5a04d']];
 }
 
+
+// Three effective populations for a nominal LPBF maraging 300 alloy.
+// All times in hours. Internal number density unit 10^23 m^-3, f as a fraction.
+// Hermansson (2021), Tables 4.5–4.7. At 15 min the common Mo region is used.
+// No 30 min data are used in parameter identification.
+const phaseInputs=[
+ {key:'ti',name:'富 Ti 相',power:1,n:[3.7,5,3.4],f:[.001,.0032,.0086],checkN:[1,5.8],checkF:[1.8,.06]},
+ {key:'mo',name:'富 Mo 相',power:1,n:[0,1.7,2.6],f:[0,.019,.036],checkN:[1.4,1.1],checkF:[2.5,5.4]},
+ {key:'mu',name:'μ 相',power:2,n:[0,.19,1],f:[0,.0002,.0086],checkN:[.19],checkF:[.18]}
+];
+const kineticDefaults={a:10,b:5,temp:482,h:3,beta:.19,q:132,decay:12};
+const kineticLimits={a:[5,10],b:[5,10],temp:[440,520],h:[.05,12],beta:[0,.3],q:[122,142],decay:[3,60]};
+function checkKinetic(d) {
+ if(!d||Object.entries(kineticLimits).some(([k,[min,max]])=>!Number.isFinite(d[k])||d[k]<min||d[k]>max))throw Error('输入超出仿真区间');
+ return Object.fromEntries(Object.keys(kineticDefaults).map(k=>[k,d[k]]));
+}
+function ageFactor(co,temp,beta,q){
+ return Math.exp(q*1000/8.314462618*(1/773.15-1/(temp+273.15))+beta*(co-9));
+}
+// Fit y0 + A(1 - exp(-k u^p)) through 0, 0.25, 3 equivalent hours.
+function saturationLaw(values,p){
+ const [start,early,last]=values,ratio=(early-start)/(last-start);
+ const x=.25**p,y=3**p;
+ if(!(ratio>x/y&&ratio<1))throw Error('无法识别饱和参数');
+ let low=0,high=128;
+ for(let i=0;i<65;i++){
+  const k=(low+high)*.5;
+  if(Math.expm1(-k*x)/Math.expm1(-k*y)<ratio)low=k;else high=k;
+ }
+ const k=(low+high)*.5,A=(last-start)/(-Math.expm1(-k*y));
+ return {k,A,p,start,loss:0};
+}
+function populationLaw(spec){
+ const f=saturationLaw(spec.f,spec.power);
+ if(spec.key!=='ti')return {n:saturationLaw(spec.n,spec.power),f};
+ // The Ti-rich number density rises then falls. Use the same formation
+ // exposure as the Ti-rich fraction, plus a fitted loss term.
+ const [n0,n1,n2]=spec.n,k=f.k,x=-Math.expm1(-k*.25),y=-Math.expm1(-k*3);
+ const loss=((n1-n0)*y-(n2-n0)*x)/(3*n2*x-.25*n1*y);
+ const A=(n1*(1+.25*loss)-n0)/x;
+ return {n:{k,A,p:1,start:n0,loss},f};
+}
+const kineticsFit=phaseInputs.map(populationLaw);
+// Each pair has a soluble-pool relaxation equation and an effective source/loss
+// balance. RK4 is used to advance both moments; the independent closed form is
+// kept for tests and for checking time-step error.
+function rhs(law,u,x){
+ const g=law.p===1?1:2*u;
+ if(!law.loss)return g*law.k*(law.start+law.A-x);
+ return (law.A*law.k*Math.exp(-law.k*u)-law.loss*x)/(1+law.loss*u);
+}
+function stepMoment(law,u,x,h){
+ const k1=rhs(law,u,x),k2=rhs(law,u+h/2,x+h*k1/2),k3=rhs(law,u+h/2,x+h*k2/2),k4=rhs(law,u+h,x+h*k3);
+ return x+h*(k1+2*k2+2*k3+k4)/6;
+}
+function buildMoments(perHour){
+ const step=1/perHour;
+ return kineticsFit.map(({n,f})=>{
+  const N=[n.start],F=[f.start];
+  for(let j=0;j<3*perHour;j++){
+   N.push(stepMoment(n,j*step,N[j],step));F.push(stepMoment(f,j*step,F[j],step));
+  }
+  return u=>{
+   const j=Math.min(Math.floor(perHour*u),3*perHour),t=j*step;
+   return [stepMoment(n,t,N[j],u-t),stepMoment(f,t,F[j],u-t)];
+  };
+ });
+}
+const momentTables=buildMoments(240);
+function population(density,fraction){
+ const diameter=density>0?Math.cbrt(6*fraction/(Math.PI*density))*1e9:0;
+ return {density,fraction,diameter};
+}
+function microMoments(u,decay,analytic=false) {
+ if(!Number.isFinite(u)||u<0||!Number.isFinite(decay)||decay<=0)throw Error('无效等效时间');
+ const t=Math.min(3,u),late=1+Math.max(0,u-3)/decay;
+ const exact=law=>(law.start-law.A*Math.expm1(-law.k*t**law.p))/(1+law.loss*t);
+ const phases=kineticsFit.map((m,i)=>{
+  const [n,f]=analytic?[exact(m.n),exact(m.f)]:momentTables[i](t);
+  return population(n*1e23/late,f);
+ });
+ const total=population(phases.reduce((s,p)=>s+p.density,0),phases.reduce((s,p)=>s+p.fraction,0));
+ return {phases,total};
+}
+// Normalized competing obstacle laws, not a full dislocation model.
+// d is the cubic mean equivalent diameter. Planar spacing approximated with
+// (Nv*d)^(-1/2). All distances in nm. Crossover at the 3 h reference is assumed.
+function obstacle(z){
+ const gap=1/Math.sqrt(z.density*1e-27*z.diameter)-z.diameter;
+ const cutting=Math.sqrt(z.fraction*z.diameter),bypass=Math.log(gap/(2*.249))/gap;
+ return {gap,cutting,bypass};
+}
+const crossover=obstacle(microMoments(3,12).total);
+function resistance(total){
+ const {gap,cutting,bypass}=obstacle(total);
+ const cut=cutting/crossover.cutting,loop=bypass/crossover.bypass;
+ return {gap,cut,loop,strength:Math.min(cut,loop)};
+}
+const initialResistance=resistance(microMoments(0,12).total).strength;
+// Separate ASHM tensile reference. Its measured AB -> DA increments are used
+// only as a scale. A nominal 9% Co is assumed for transfer to the APT curve.
+function makeKineticRun(options){
+ const params=checkKinetic(options),{q,beta,decay,temp,a,b}=params;
+ const refU=6*ageFactor(9,490,beta,q);
+ const refIndex=resistance(microMoments(refU,decay).total).strength;
+ const pa=ageFactor(a,temp,beta,q),pb=ageFactor(b,temp,beta,q);
+ function at(u){
+  const moments=microMoments(u,decay),r=resistance(moments.total);
+  const net=(r.strength-initialResistance)/(refIndex-initialResistance);
+  return {...moments,...r,u,net,ys:1006+878*net,uts:1158+792*net,gain:878*net};
+ }
+ function pair(time){
+  if(!Number.isFinite(time)||time<0||time>12)throw Error('无效时刻');
+  return {a:at(time*pa),b:at(time*pb),time};
+ }
+ return {params,pa,pb,refU,at,pair};
+}
+
+
+// Fixed-depth projection. Only centers within the slab count. Particles can
+// overlap in projection or be clipped by the window, so area is NOT a phase assay.
+function paintVolume(ctx,w,h,{diameter,density,fraction,seed=18}){
+  const side=100,depth=10,limit=4096;
+  const expected=Number.isFinite(density)&&density>0?density*(side*side*depth*1e-27):0;
+  const total=Math.round(expected),count=Math.min(total,limit);
+  const result={count,expected,side,depth,sampled:total>limit};
+  if(!(w>0&&h>0))return result;
+  const uid=seed>>>0;
+  // The cached texture, sites and depth order are independent of the time,
+  // magnification and display pixel ratio. A and B may share one seed.
+  const cache=paintVolume.cache||(paintVolume.cache=new Map());
+  let field=cache.get(uid);
+  if(!field){
+    let s=uid^0x89cba15d;
+    const rnd=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);
+    const image=n=>{
+      const el=document.createElement('canvas');
+      el.width=el.height=n;return el;
+    };
+    const size=680,base=image(size),g=base.getContext('2d');
+    g.fillStyle='#112f42';g.fillRect(0,0,size,size);
+    // Stylized, fixed matrix relief. Its markings carry no particle data.
+    function packet(pts,angle,shade){
+      g.save();g.beginPath();
+      for(const [x,y] of pts)g.lineTo(x,y);
+      g.closePath();g.clip();g.translate(340,340);g.rotate(angle);
+      for(let y=-520;y<520;){
+        const dy=20+52*rnd(),a=rnd()*0.06-.03;
+        g.save();g.translate(0,y);g.rotate(a);
+        const grad=g.createLinearGradient(0,0,0,dy);
+        grad.addColorStop(0,'#728c96');grad.addColorStop(.045,'#37596a');
+        grad.addColorStop(.22,'#214354');grad.addColorStop(.76,'#143346');
+        grad.addColorStop(1,'#091c2e');
+        g.fillStyle=grad;g.fillRect(-530,0,1060,dy+15);
+        g.fillStyle='rgba(2,17,33,'+rnd()*.44+')';g.fillRect(-530,0,1060,dy+15);
+        for(let j=0;j<dy*3;j++){
+          const x=960*rnd()-580,fy=rnd()*dy,len=45+340*rnd();
+          g.fillStyle=rnd()<.45?'rgba(165,227,227,.12)':'rgba(2,17,25,.37)';
+          g.beginPath();g.moveTo(x,fy);
+          g.lineTo(x+len*.24,fy+rnd()*2.1);
+          g.lineTo(x+len,fy+9*(rnd()-.5));g.fill();
+        }
+        g.restore();y+=dy*.87;
+      }
+      g.fillStyle=shade;g.fillRect(-520,-520,1040,1040);g.restore();
+    }
+    packet([[0,0],[680,0],[680,680],[0,680]],-.64,'rgba(2,24,41,.17)');
+    packet([[0,0],[440,0],[271,80],[78,142],[0,179]],.64,'rgba(12,55,68,.22)');
+    packet([[680,181],[582,340],[446,500],[313,680],[680,680]],.83,'rgba(4,17,41,.35)');
+    const vignette=g.createRadialGradient(265,260,45,320,325,480);
+    vignette.addColorStop(0,'rgba(50,155,166,.07)');vignette.addColorStop(1,'rgba(1,14,25,.72)');
+    g.fillStyle=vignette;g.fillRect(0,0,size,size);
+    for(let i=0;i<24000;i++){
+      g.fillStyle=rnd()<.55?'rgba(177,231,232,.14)':'rgba(0,13,27,.42)';
+      g.fillRect(rnd()*size,rnd()*size,.6+rnd(),.55+rnd());
+    }
+    // One lit sprite per depth band. Disk edges are exactly the image bounds.
+    const layers=Array.from({length:5},(_,k)=>{
+      const ball=image(64),b=ball.getContext('2d');
+      const light=b.createRadialGradient(21,18,1,32,32,32);
+      light.addColorStop(0,'#fffef0');light.addColorStop(.16,'#fff3ac');
+      light.addColorStop(.42,'#ffca68');light.addColorStop(.7,'#f29437');
+      light.addColorStop(.91,'#9c4c19');light.addColorStop(1,'#ffb954');
+      b.fillStyle=light;b.beginPath();b.arc(32,32,32,0,Math.PI*2);b.fill();
+      return {ball,opacity:.58+.105*k,sites:[]};
+    });
+    // Fixed point order for nucleation and disappearance. A small best-candidate
+    // sample discourages coincident sites in 3D without fixing a lattice spacing.
+    const sites=[];
+    for(let i=0;i<limit;i++){
+      let best=-1,point;
+      for(let test=0;test<(i<500?4:1);test++){
+        const x=rnd(),y=rnd(),z=rnd();
+        let d=Infinity;
+        for(let j=0;i<500&&j<i;j++){
+          const q=sites[j];
+          d=Math.min(d,(q.x-x)**2+(q.y-y)**2+((q.z-z)*depth/side)**2);
+          if(d<best)break;
+        }
+        if(d>best){best=d;point={i,x,y,z}}
+      }
+      sites.push(point);layers[Math.floor(point.z*layers.length)].sites.push(point);
+    }
+    field={base,layers};
+    if(cache.size>=4)cache.delete(cache.keys().next().value);
+    cache.set(uid,field);
+  }
+  const span=Math.min(w,h),px=span/side;
+  ctx.save();ctx.translate((w-span)/2,(h-span)/2);
+  ctx.beginPath();ctx.rect(0,0,span,span);ctx.clip();
+  ctx.drawImage(field.base,0,0,span,span);
+  const d=diameter*px;
+  if(d>0&&Number.isFinite(d)){
+    ctx.imageSmoothingEnabled=true;
+    for(const layer of field.layers){
+      ctx.globalAlpha=layer.opacity;
+      for(const q of layer.sites){
+        if(q.i>=count)break;
+        ctx.drawImage(layer.ball,q.x*span-d/2,q.y*span-d/2,d,d);
+      }
+    }
+  }
+  ctx.globalAlpha=1;
+  const x=13,y=span-15,bar=20*px;
+  const contrast=ctx.createLinearGradient(0,y-20,0,span);
+  contrast.addColorStop(0,'rgba(1,16,28,0)');contrast.addColorStop(1,'rgba(1,16,28,.88)');
+  ctx.fillStyle=contrast;ctx.fillRect(0,y-20,span,35);
+  ctx.shadowColor='#00121f';ctx.shadowBlur=4;
+  ctx.fillStyle='#f5fffd';ctx.fillRect(x,y-1,bar,2);
+  ctx.fillRect(x,y-4,1.4,8);ctx.fillRect(x+bar-1.4,y-4,1.4,8);
+  ctx.font='600 11px -apple-system,BlinkMacSystemFont,sans-serif';
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('20 nm',x+bar+7,y);
+  ctx.restore();
+  return result;
+}
 
 // Illustrative laths and precipitates. Response variables never represent particle
 // counts, dimensions, phase fractions, or an inferred micrograph of a real heat.
@@ -1000,13 +1419,13 @@ function toast(s){txt('toast',s);$('toast').hidden=false;clearTimeout(timer);tim
 function changed(v=true){dirty=v;txt('status',v?'项目有改动　·　请手动保存':'本地离线运行　·　项目需手动保存')}
 function go(p){
  if(p==='lab'&&!config){toast('请先修正成分或工艺输入。');return}
- page=p;
+ if(page==='precip')kineticPanel.pause();page=p;
  for(const s of all('main section'))s.hidden=s.id!==p;
  for(const b of all('nav button')){b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-pressed',b.dataset.page===p)}
  if(p==='compare') recalc();
  if(p==='age') ageView();
  if(p==='lab') { $('rH').value=config.h;$('rCo').value=config.a;labView() }
- motion.page();window.scrollTo(0,0);
+ motion.page();if(p==='precip')kineticPanel.render();window.scrollTo(0,0);
 }
 all('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function plain(x,y,v,color='#576e7b',anchor='middle',weight=450,size=12){
@@ -1193,7 +1612,8 @@ function external(){
 $('save').onclick=()=>{
  if(!config){toast('先修正成分输入再保存。');return}
  if(!inRange(val('ageT'),[426.7,537.8])||!inRange(val('ageH'),[.16,234])){toast('请先修正时效曲线参数。');return}
- const file={schema:'lab18-1',config,rows,age:[val('ageT'),val('ageH')]};
+ if(!kineticPanel.params){toast('请先修正析出仿真参数。');return}
+ const file={schema:'lab18-1',config,rows,precip:kineticPanel.params,openPage:page==='precip'?'precip':'compare',age:[val('ageT'),val('ageH')]};
  const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='18Ni_试验项目_'+config.a+'Co_'+config.b+'Co_'+Date.now()+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),40000);
@@ -1204,12 +1624,12 @@ $('file').onchange=async()=>{
  const f=$('file').files[0];$('file').value='';if(!f)return;
  try{
   if(f.size>3e6)throw Error('项目文件超过 3 MB。');
-  const data=JSON.parse(await f.text()),clean=readProject(data);
+  const data=JSON.parse(await f.text()),clean=readProject(data),scenario=checkKinetic(data.precip??kineticDefaults);
   if(dirty&&!confirm('打开项目会替换当前页面未保存的改动，继续吗？'))return;
   rows=clean.rows;removed=null;$('filter').checked=false;$('add').reset();$('kind').onchange();
   $('ageT').value=inRange(data.age?.[0],[426.7,537.8])?data.age[0]:482.2;
   $('ageH').value=inRange(data.age?.[1],[.16,234])?data.age[1]:3;
-  fill(clean.config);go('compare');changed(false);toast('项目已打开，共 '+rows.length+' 条试验记录。');
+  kineticPanel.load(scenario);fill(clean.config);go(data.openPage==='precip'?'precip':'compare');changed(false);toast('项目已打开，共 '+rows.length+' 条试验记录。');
  }catch(e){toast(e instanceof SyntaxError?'文件格式有误，请使用本工具保存的 JSON。':e.message)}
 };
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
@@ -1451,7 +1871,224 @@ const motion=(()=>{
    else clear();
  }};
 })();
-fill(defaults);external();motion.page();
+
+const kineticPanel=(()=>{
+ let opts={...kineticDefaults},run=makeKineticRun(opts),ratio=1,which=-1,raf=0,last=0,playing=false,job=0,curve=null,invalid=false;
+ const kk=['a','b','temp','h','beta','q','decay'],rowspec=[
+  ['diameter','等效球径','nm',2],['density','数密度','10²³ m⁻³',2],['fraction','体积分数','vol %',2],
+  ['u','等效时长','500 ℃ · h',2],['ys','屈服强度','MPa',0],['uts','抗拉强度','MPa',0]
+ ];
+ const labels=['A · Co %','B · Co %','时效温度 ℃','保温时间 h','钴系数 β','表观能垒 Q','粗化时长 τ (h)'];
+ const phases=['三相合计','富 Ti 相','富 Mo 相','μ 相'];
+ const matchRed=matchMedia('(prefers-reduced-motion: reduce)');
+ $('kAuto').checked=!matchRed.matches;
+ const names=['A','B'],sel=(v,j=which)=>j<0?v.total:v.phases[j];
+ const value=(v,k,j=which)=>k==='density'?sel(v,j).density/1e23:k==='fraction'?sel(v,j).fraction*100:k==='diameter'?sel(v,j).diameter:v[k];
+ const fnum=(x,n=2)=>x>0&&x<.5*10**(-n)?'<'+(10**(-n)).toFixed(n):fmt(x,n);
+ const watch=(id,s)=>{if($(id).textContent!==s)txt(id,s)};
+ const phaseButtons=all('#kPhases button');
+ const makeField=k=>{
+   const index=kk.indexOf(k),[min,max]=kineticLimits[k],step=[.1,.1,1,.05,.01,1,.5][index];
+   return `<div class="kx-set k-${k}"><label for="kin-${k}">${labels[index]}<input required type="number" step="any" min="${min}" max="${max}" id="kin-${k}"></label><input aria-label="${labels[index]} 滑条" min="${min}" max="${max}" step="${step}" id="ks-${k}" type="range"><div class="kx-end"><span>${min}</span><span>${max}</span></div></div>`;
+ };
+ show('kinFields',kk.slice(0,4).map(makeField).join(''));
+ show('kTuneFields',kk.slice(4).map(makeField).join(''));
+ show('kReadings',rowspec.map(([k,title,unit])=>`<div class="kx-measure"><span id="liveA-${k}"></span><small>${title}<i>${unit}</i></small><span id="liveB-${k}"></span></div>`).join(''));
+ const views=names.map(id=>{const el=$('kCanvas'+id);return {el,ctx:el.getContext('2d'),id}});
+ function paintLens(view,v) {
+  const {id,el,ctx}=view;
+  const w=el.getBoundingClientRect().width;if(!w)return;
+  const px=Math.round(w*Math.min(2,window.devicePixelRatio||1));
+  if(el.width!==px||el.height!==px){el.width=px;el.height=px}
+  ctx.setTransform(px/w,0,0,px/w,0,0);
+  const m=sel(v),stats=paintVolume(ctx,w,w,{...m,seed:18});
+  watch('kCount'+id,stats.sampled?'抽样 '+stats.count+' 颗':stats.count+' 颗');
+  el.dataset.count=stats.count;el.dataset.diameter=m.diameter;el.dataset.density=m.density;el.dataset.fraction=m.fraction;
+  el.setAttribute('aria-label',id+' 组 '+phases[which+1]+'，视野 '+stats.count+' 颗，等效球径 '+fmt(m.diameter,2)+' nm');
+  for(const [key,,,digits] of rowspec)watch('live'+id+'-'+key,key==='diameter'&&!m.density?'—':fnum(value(v,key),digits));
+ }
+ function chart(){
+  const el=$('kPlot'),k=$('kCurve').value;
+  const width=Math.max(246,Math.round(el.clientWidth)),height=225,L=48,R=width-12,T=13,B=height-42;
+  const scenarios=Array.from({length:161},(_,i)=>run.pair(opts.h*i/160));
+  const vals=scenarios.flatMap(pt=>[value(pt.a,k),value(pt.b,k)]);
+  const hi=Math.max(...vals),lo=Math.min(...vals),diff=hi-lo||1;
+  const pow=10**Math.floor(Math.log10(diff/4)),step=([1,2,2.5,5,10].find(m=>m*pow>=diff/4)||10)*pow;
+  const ymin=Math.max(0,Math.floor(lo/step)*step),ymax=Math.ceil(hi/step)*step||1;
+  const X=r=>L+(R-L)*r,Y=y=>B-(y-ymin)/(ymax-ymin)*(B-T);
+  let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="两组时效响应随时间变化">`;
+  const nd=Math.max(0,Math.min(4,-Math.floor(Math.log10(step))+(Math.abs(step/pow-2.5)<.01?1:0)));
+  for(let i=0;i<=8;i++){
+   const y=ymin+i*step;if(y>ymax+1e-9)break;
+   svg+=path(L,Y(y),R,Y(y),'#dfe8eb')+plain(L-7,Y(y)+4,fmt(y,nd),'#526775','end',450,11);
+  }
+  const ticks=width<420?4:6;
+  for(let i=0;i<=ticks;i++){
+   const x=X(i/ticks);
+   svg+=path(x,B,x,B+4,'#9aaeb5')+plain(x,B+17,Number((opts.h*i/ticks).toFixed(opts.h<.1?3:2)),'#526775',i===ticks?'end':'middle',450,11);
+  }
+  svg+=plain((R+L)/2,height-1,'保温时间（h）');
+  for(const [group,col] of [['a',teal],['b',orange]]){
+    const ps=scenarios.map((pt,i)=>X(i/160)+','+Y(value(pt[group],k))).join(' ');
+    svg+=`<polyline points="${ps}" stroke="${col}" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-dasharray="${group==='b'?'6 3':'none'}"/>`;
+  }
+  svg+=`<line id="kMarker" y1="${T}" y2="${B}" stroke="#587382" stroke-dasharray="3 3"/><circle id="kMarkA" r="5.6" stroke="white" stroke-width="2" fill="${teal}"/><circle id="kMarkB" r="4" stroke="white" stroke-width="1.4" fill="${orange}"/></svg>`;
+  show('kPlot',svg);
+  const title=['diameter','fraction','density'].includes(k)?phases[which+1]:'三相合计';
+  show('kLegend',key(teal,'A · '+opts.a+'% Co')+key(orange,'B · '+opts.b+'% Co')+'<span>'+title+'</span>');
+  curve={X,Y,k};
+  el.onclick=e=>{
+   const dim=el.firstChild.getBoundingClientRect();
+   seek(((e.clientX-dim.left)*width/dim.width-L)/(R-L));
+  };
+ }
+ function draw(){
+  if(page!=='precip'||invalid)return;
+  const pt=run.pair(ratio*opts.h);
+  paintLens(views[0],pt.a);paintLens(views[1],pt.b);
+  watch('kClock',fmt(pt.time,opts.h<.1?3:2)+' / '+opts.h+' h　·　'+opts.temp+' ℃');
+  $('kTime').value=Math.round(ratio*1000);
+  $('kTime').setAttribute('aria-valuetext',fmt(pt.time,3)+' 小时');
+  const over=[pt.a.u,pt.b.u].flatMap((n,i)=>n>3.00000001?[names[i]]:[]);
+  const more=over.length>0;
+  const extra=more?over.join('、')+' 组超过 3 等效小时，已进入假设的粗化段。':(opts.a===9&&opts.b===9&&opts.temp===500?'按原子探针参考条件复算。':'跨成分或温度推算，钴效应尚未在本钢种验证。');
+  const intro=ratio>=1?'保温结束':'当前帧';
+  const str=intro+'　B − A 屈服差 '+signed(pt.b.ys-pt.a.ys)+' MPa，抗拉差 '+signed(pt.b.uts-pt.a.uts)+' MPa。'+extra;
+  $('kStatus').dataset.warn=String(more);watch('kStatus',str);
+  if(curve){
+   const x=curve.X(ratio);
+   $('kMarker').setAttribute('x1',x);$('kMarker').setAttribute('x2',x);
+   for(const [id,v] of [['kMarkA',pt.a],['kMarkB',pt.b]]){
+    $(id).setAttribute('cx',x);$(id).setAttribute('cy',curve.Y(value(v,curve.k)));
+   }
+  }
+ }
+ function results(){
+  const {a,b}=run.pair(opts.h);
+  txt('kFinal','保温结束 · '+opts.temp+' ℃ × '+opts.h+' h');
+  const head=['三相合计','A · '+opts.a+'% Co','B · '+opts.b+'% Co','差值 B − A'];
+  const lines=[['ys','屈服强度','MPa',0],['uts','抗拉强度','MPa',0],['gain','相对成形态屈服增量','MPa',0],...rowspec.slice(0,3),['gap','等效障碍间距','nm',2]];
+  show('kOutcome',table(head,lines.map(([key,title,unit,d])=>{
+   const A=value(a,key,-1),B=value(b,key,-1);
+   return [title+' / '+unit,fmt(A,d),fmt(B,d),signed(B-A,d)+(key==='fraction'?' 个百分点':'')];
+  })));
+  const material=(s,n)=>s+' 组折算 '+fmt(n.u,2)+' h，'+(n.u>3.00000001?'采用粗化外推':Math.abs(n.u-3)<1e-6?'位于假设交叉点':'切过关系控制');
+  const simple=yieldModel(opts.b,5,.7)-yieldModel(opts.a,5,.7);
+  txt('kExplain',material('A',a)+'。'+material('B',b)+'。旧成分公式给出 '+signed(simple)+' MPa 屈服差，不随时间改变。本页只用钴改变等效时间；两种估算不能相加。');
+  show('kBreakdown',table(['组别 / 析出相','D₃₀ (nm)','Nᵥ (10²³ m⁻³)','体积分数 (%)','期望颗粒数 / 视野'],[a,b].flatMap((v,i)=>v.phases.map((q,j)=>[names[i]+' · '+phaseInputs[j].name,fmt(q.diameter,2),fmt(q.density/1e23,3),fmt(q.fraction*100,4),fmt(q.density/1e22,2)]))));
+  const variations=[...new Set([0,.1,.19,opts.beta])].sort((x,y)=>x-y);
+  show('kSensitivity',table(['钴时间系数 β','A 屈服 / MPa','B 屈服 / MPa','B − A / MPa'],variations.map(beta=>{
+   const p=makeKineticRun({...opts,beta}).pair(opts.h);
+   return [fmt(beta,2)+(beta===opts.beta?' · 当前':''),fmt(p.a.ys),fmt(p.b.ys),signed(p.b.ys-p.a.ys)];
+  })));
+  const equal=Math.abs(run.pa/run.pb-1)<1e-9;
+  txt('kBeta','A / B 等效时长比为 '+fmt(run.pa/run.pb,2)+' 倍。'+(equal?'两组时间相同，所以计算结果重合。':'由无钛钢的电阻率曲线估得 β，可改为 0 检查假设。').replace('由无钛钢的电阻率曲线估得 β',opts.beta===.19?'β 来自无钛钢电阻率曲线':'使用自定义 β'));
+  txt('kLabelA','A · '+opts.a+'% Co');txt('kLabelB','B · '+opts.b+'% Co');
+ }
+ function transport(){
+  txt('kPlay',playing?'Ⅱ 暂停':ratio>=1?'▶ 播放':'▶ 继续');
+  $('kPlay').setAttribute('aria-pressed',String(playing));
+ }
+ function pause(){
+  cancelAnimationFrame(raf);clearTimeout(job);playing=false;raf=0;last=0;transport();
+ }
+ function tick(now){
+  if(!playing||page!=='precip')return;
+  if(!last)last=now;
+  if(now-last>32){
+   ratio=Math.min(1,ratio+Math.min(100,now-last)*Number($('kSpeed').value)/11500);
+   last=now;draw();
+  }
+  if(ratio>=1)pause();else raf=requestAnimationFrame(tick);
+ }
+ function play(start=false){
+  if(invalid)return;
+  pause();if(start||ratio>=1)ratio=0;
+  playing=true;draw();transport();raf=requestAnimationFrame(tick);
+ }
+ function seek(r){pause();ratio=clip01(r);draw();transport()}
+ function error(message){
+  $('kError').hidden=!message;txt('kError',message||'');
+ }
+ function render(){
+  if(page!=='precip'||invalid)return;
+  for(const b of phaseButtons)b.setAttribute('aria-pressed',String(Number(b.dataset.phase)===which));
+  results();chart();draw();transport();
+ }
+ function load(next,user=false){
+   const clean=checkKinetic(next);pause();error('');invalid=false;
+   opts=clean;ratio=1;
+   for(const k of kk){$('kin-'+k).value=opts[k];$('ks-'+k).value=opts[k]}
+   run=makeKineticRun(opts);
+   if(user)changed();render();
+ }
+ function edit(k,slider){
+  pause();if(slider)$('kin-'+k).value=$('ks-'+k).value;
+  const candidate=Object.fromEntries(kk.map(j=>[j,val('kin-'+j)]));
+  for(const j of kk){
+   if(!inRange(candidate[j],kineticLimits[j])){
+    invalid=true;error(labels[kk.indexOf(j)]+' 范围为 '+kineticLimits[j].join('–')+'。图表保留上一次有效结果。');
+    return;
+   }
+  }
+  invalid=false;error('');opts=candidate;
+  $('ks-'+k).value=opts[k];run=makeKineticRun(opts);changed();ratio=1;render();
+  if($('kAuto').checked)job=setTimeout(()=>{if(page==='precip')play(true)},800);
+ }
+ function fromCompare(){
+   if(!config){error('请先修正成分对比页输入。');return}
+   const {a,b,temp,h}=config;
+   try{load({...opts,a,b,temp,h},true);toast('已带入两组 Co、时效温度和时间。其余成分固定。')}
+   catch{error('成分对比页的输入超出范围。需要 Co 5–10%、440–520 ℃、0.05–12 h。保留当前设置。')}
+ }
+ function references(){
+  const middle=microMoments(.5,12);
+  show('kHoldout',table(['析出相','Nᵥ 模型','Nᵥ 文献','体积分数模型 / %','体积分数文献 / %'],phaseInputs.map((z,i)=>[z.name,fmt(middle.phases[i].density/1e23,2),z.checkN.join(' / '),fmt(middle.phases[i].fraction*100,3),z.checkF.join(' / ')])));
+  txt('kValidation','数密度单位为 10²³ m⁻³。μ 相体积分数预测约 0.077%，文献约 0.18%，低估约 57%。富 Ti 和富 Mo 相的不同测区也有明显差别。该检验只反映 500 ℃ 参考样本的表现。');
+  show('kInputs',table(['原始输入','初始 Nᵥ / f %','15 min Nᵥ / f %','180 min Nᵥ / f %'],phaseInputs.map(s=>[s.name,...s.n.map((n,i)=>n+' / '+fmt(s.f[i]*100,2))])));
+  show('kFitted',table(['相与状态变量','p','k','A','λ'],kineticsFit.flatMap((v,i)=>['f','n'].map(k=>[phaseInputs[i].name+' · '+(k==='f'?'f':'Nᵥ'),v[k].p,fmt(v[k].k,5),fmt(v[k].A,6),fmt(v[k].loss,5)])))+'<p>这里 f 和对应的 A 均按 0–1 的比例表示。Nᵥ 仍以 10²³ m⁻³ 计，时间以 h 计。</p>');
+ }
+ function exportTime(){
+  if(invalid){toast('请先修正输入。');return}
+  const lines=['时间_h,组别,Co_wt%,温度_C,保温设定_h,β,Q_kJ_mol,τ_h,等效时长_h,粗化外推,统计对象,等效球径_nm,数密度_m-3,体积分数_pct,视野期望颗粒数,三相屈服情景_MPa,三相抗拉情景_MPa,模型'];
+  for(let i=0;i<=120;i++){
+   const t=opts.h*i/120,p=run.pair(t);
+   for(const k of ['a','b']){
+    const v=p[k];[v.total,...v.phases].forEach((z,j)=>lines.push([t.toFixed(7),k.toUpperCase(),opts[k],opts.temp,opts.h,opts.beta,opts.q,opts.decay,v.u.toFixed(7),v.u>3.00000001?'是':'否',phases[j],z.density?z.diameter.toFixed(5):'',z.density.toExponential(7),(z.fraction*100).toFixed(7),(z.density/1e22).toFixed(5),j?'':v.ys.toFixed(2),j?'':v.uts.toFixed(2),'LPBF三相半经验0.3.0'].join(',')));
+   }
+  }
+  const link=document.createElement('a');link.download='18Ni_析出仿真_'+opts.temp+'C_'+opts.h+'h.csv';
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  link.href=url;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),40000);
+ }
+ for(const k of kk){
+   $('kin-'+k).oninput=()=>edit(k,false);$('ks-'+k).oninput=()=>edit(k,true);
+ }
+ $('kReset').onclick=()=>{which=-1;$('kCurve').value='ys';load(kineticDefaults,true)};
+ $('kRef').onclick=()=>load({...kineticDefaults,a:9,b:9,temp:500,h:3},true);
+ $('kSwap').onclick=()=>load({...opts,a:opts.b,b:opts.a},true);
+ $('kZero').onclick=()=>load({...opts,beta:0},true);
+ $('kProxy').onclick=()=>load({...opts,beta:.19},true);
+ $('kImport').onclick=fromCompare;
+ $('kPlay').onclick=()=>playing?pause():play();$('kStart').onclick=()=>play(true);
+ $('kTime').oninput=()=>seek(val('kTime')/1000);
+ $('kCurve').onchange=()=>{chart();draw()};
+ $('kAuto').onchange=()=>{if($('kAuto').checked)play(true);else seek(1)};
+ $('jumpMethod').onclick=()=>$('kMethods').scrollIntoView({block:'start'});
+ $('kExport').onclick=exportTime;
+ for(const b of phaseButtons)b.onclick=()=>{
+   which=Number(b.dataset.phase);if(which>=0&&!['diameter','fraction','density'].includes($('kCurve').value))$('kCurve').value='diameter';
+   render();
+ };
+ matchRed.addEventListener?.('change',e=>{if(e.matches){$('kAuto').checked=false;seek(1)}});
+ document.addEventListener('visibilitychange',()=>{last=0});
+ new ResizeObserver(()=>{if(page==='precip'){chart();draw()}}).observe($('kPlot').parentNode);
+ load(kineticDefaults);references();
+ return {load,render,pause,fromCompare,get params(){return invalid?null:{...opts}}};
+})();
+
+$('kFeed').onclick=()=>{go('precip');kineticPanel.fromCompare()};
+fill(defaults);external();go(location.hash==='#compare'?'compare':'precip');
 
 })();</script>
 </body></html>
